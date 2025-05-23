@@ -9,31 +9,31 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 - [Overview](#overview)
 - [/](#/)
 - [System Architecture](#system-architecture)
-- [Installation and Setup](#installation-and-setup)
-- [Overview](#overview)
-- [Streamlit Dashboard](#streamlit-dashboard)
 - [Strategy Recommendations View](#strategy-recommendations-view)
-- [Radio Analysis View](#radio-analysis-view)
-- [Time Predictions View](#time-predictions-view)
+- [Streamlit Dashboard](#streamlit-dashboard)
+- [Installation and Setup](#installation-and-setup)
 - [Gap Analysis View](#gap-analysis-view)
+- [Radio Analysis View](#radio-analysis-view)
+- [Overview](#overview)
 - [Strategy Chat Interface](#strategy-chat-interface)
 - [Machine Learning Models](#machine-learning-models)
 - [Lap Time Prediction](#lap-time-prediction)
-- [Vision-based Gap Calculation](#vision-based-gap-calculation)
-- [NLP Pipeline](#nlp-pipeline)
 - [Tire Degradation Modeling](#tire-degradation-modeling)
+- [Time Predictions View](#time-predictions-view)
+- [NLP Pipeline](#nlp-pipeline)
 - [Radio Transcription](#radio-transcription)
 - [Sentiment and Intent Analysis](#sentiment-and-intent-analysis)
-- [Named Entity Recognition](#named-entity-recognition)
+- [Vision-based Gap Calculation](#vision-based-gap-calculation)
 - [Expert System](#expert-system)
+- [Named Entity Recognition](#named-entity-recognition)
 - [Degradation Rules](#degradation-rules)
 - [Gap Analysis Rules](#gap-analysis-rules)
-- [Radio Message Rules](#radio-message-rules)
-- [/private-repo](#/private-repo)
-- [Integrated Rule Engine](#integrated-rule-engine)
 - [Developer Guide](#developer-guide)
+- [Integrated Rule Engine](#integrated-rule-engine)
 - [API Reference](#api-reference)
 - [Integration Guide](#integration-guide)
+- [Radio Message Rules](#radio-message-rules)
+- [/private-repo](#/private-repo)
 
 ---
 
@@ -2787,6 +2787,679 @@ This architecture enables the system to provide comprehensive strategy recommend
 
 ---
 
+# Strategy Recommendations View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Strategy Recommendations View
+
+- [scripts/app/assets/style.css](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/assets/style.css)
+- [scripts/app/components/recommendations\_module/\_\_init\_\_.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/__init__.py)
+- [scripts/app/components/recommendations\_module/optimal\_strategy\_generator.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/optimal_strategy_generator.py)
+- [scripts/app/components/recommendations\_module/recommendations\_helpers.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/recommendations_helpers.py)
+- [scripts/app/components/recommendations\_module/strategy\_comparator.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/strategy_comparator.py)
+- [scripts/app/components/recommendations\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_view.py)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+## Purpose and Scope
+
+The Strategy Recommendations View is a critical component of the F1 Strategy Manager dashboard that presents AI-powered race strategy recommendations to users. This view enables teams to analyze, filter, and visualize strategic recommendations generated by the expert system, explore optimal strategy plans, and compare alternative approaches. For information about the underlying expert system that generates these recommendations, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md) and [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
+
+## Component Overview
+
+This component serves as the primary interface for interacting with the strategy recommendations generated by the expert system. It processes recommendation data, provides filtering capabilities, and offers multiple visualizations to help users understand and evaluate potential race strategies.
+
+```
+```
+
+## Main Components
+
+### 1. Statistics Dashboard
+
+The top section displays key metrics of the recommendations:
+
+- Total number of recommendations
+- Number of unique action types
+- Average confidence score
+- Maximum priority level
+
+```
+```
+
+### 2. Filtering and Sorting Controls
+
+The view provides extensive filtering capabilities:
+
+- Confidence threshold slider
+- Priority level multiselect
+- Race phase filtering
+- Sorting options (lap-based, confidence-based, or priority-based)
+
+The filters affect all visualizations and cards displayed below.
+
+### 3. Visualization Components
+
+#### 3.1 Recommendation Timeline
+
+A scatter plot visualization where:
+
+- X-axis represents lap numbers
+- Y-axis represents different recommendation types
+- Point size represents confidence level
+- Color represents action type
+
+This timeline provides a race-wide overview of when different recommendations are triggered.
+
+```
+```
+
+#### 3.2 Distribution Charts
+
+Two charts that show:
+
+1. **Priority Distribution** - Pie chart showing the distribution of recommendations by priority level
+2. **Confidence Distribution** - Histogram showing the distribution of confidence scores
+
+These visualizations help users understand the overall characteristics of the recommendations dataset.
+
+### 4. Recommendation Cards
+
+Detailed cards displaying specific recommendation information:
+
+- Action type and lap number
+- Explanation text
+- Confidence score and priority level
+- Rule that fired the recommendation
+- Additional context (tire compound, race phase)
+- Simulation capability for impact analysis
+
+The cards can be viewed in two modes:
+
+- Grouped by action type
+- Chronological view (sorted by lap number)
+
+## Optimal Strategy Generation
+
+The view includes functionality to generate an optimal race strategy by selecting a compatible subset of recommendations. The algorithm resolves conflicts between incompatible actions that occur within a short time span.
+
+```
+```
+
+### Conflict Resolution Logic
+
+The optimal strategy generator identifies and resolves conflicts using an incompatibility matrix. Actions that are mutually exclusive (like pit\_stop and extend\_stint) cannot both be included if they occur within 2 laps of each other. The algorithm prioritizes recommendations based on:
+
+1. Lap number (ascending)
+2. Priority (descending)
+3. Confidence (descending)
+
+It ensures at least one pit stop is included in the final strategy, even if it needs to be added separately.
+
+### Strategy Visualizations
+
+The optimal strategy is visualized through:
+
+1. **Step Chart** - Shows the sequence of actions across laps
+2. **Swimlane Chart** - Displays actions organized by type across laps
+3. **Summary Table** - Tabular data with all recommendation details
+
+## Strategy Comparison
+
+The strategy comparison section allows users to compare different strategy approaches:
+
+1. **Optimal Strategy** - Balanced approach based on priority, confidence, and timing
+2. **Aggressive Strategy** - Higher priority actions earlier in the race
+3. **Conservative Strategy** - Lower priority actions later in the race
+
+```
+```
+
+### Key Comparison Metrics
+
+The comparison extracts and displays:
+
+- First pit stop lap
+- Number of pit stops
+- Shortest and longest stint durations
+- Action counts by type
+- Total number of actions
+- Action sequence visualization
+
+These metrics help teams evaluate the trade-offs between aggressive and conservative approaches.
+
+### Alternative Strategy Generation
+
+The component can generate alternative strategies using modified selection algorithms:
+
+1. **Aggressive Strategy** - Prioritizes:
+
+   - Highest priority actions
+   - Earliest intervention
+   - Higher confidence scores
+
+2. **Conservative Strategy** - Prioritizes:
+
+   - Lowest priority actions
+   - Later interventions
+   - Higher confidence scores
+
+Both alternatives use the same conflict resolution approach as the optimal strategy but with different sorting priorities.
+
+## Data Flow and Integration
+
+The Strategy Recommendations View integrates with other components in the F1 Strategy Manager system:
+
+```
+```
+
+The view receives recommendation data from the expert system, processes it using helper functions, generates optimal strategies, and renders the UI components through Streamlit.
+
+## Styling and Visual Design
+
+The component uses custom CSS styling defined in the application's style.css file for:
+
+- Stat cards
+- Recommendation cards
+- Charts and visualizations
+- Filters and controls
+
+The styling follows a dark theme with consistent color coding for different action types.
+
+| Action Type             | Color Code |
+| ----------------------- | ---------- |
+| pit\_stop               | #FF5733    |
+| extend\_stint           | #33FF57    |
+| prepare\_pit            | #5733FF    |
+| perform\_undercut       | #33FFEC    |
+| defensive\_pit          | #FF33EB    |
+| prioritize\_pit         | #FFBD33    |
+| prepare\_rain\_tires    | #3385FF    |
+| reevaluate\_pit\_window | #FF3333    |
+| recovery\_push          | #FCFF33    |
+| push\_strategy          | #33FFBD    |
+| perform\_overcut        | #BD33FF    |
+| consider\_pit           | #FF8833    |
+| adjust\_pit\_window     | #33FFC1    |
+
+### On this page
+
+- [Strategy Recommendations View](#strategy-recommendations-view.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [Component Overview](#component-overview.md)
+- [Main Components](#main-components.md)
+- [1. Statistics Dashboard](#1-statistics-dashboard.md)
+- [2. Filtering and Sorting Controls](#2-filtering-and-sorting-controls.md)
+- [3. Visualization Components](#3-visualization-components.md)
+- [3.1 Recommendation Timeline](#31-recommendation-timeline.md)
+- [3.2 Distribution Charts](#32-distribution-charts.md)
+- [4. Recommendation Cards](#4-recommendation-cards.md)
+- [Optimal Strategy Generation](#optimal-strategy-generation.md)
+- [Conflict Resolution Logic](#conflict-resolution-logic.md)
+- [Strategy Visualizations](#strategy-visualizations.md)
+- [Strategy Comparison](#strategy-comparison.md)
+- [Key Comparison Metrics](#key-comparison-metrics.md)
+- [Alternative Strategy Generation](#alternative-strategy-generation.md)
+- [Data Flow and Integration](#data-flow-and-integration.md)
+- [Styling and Visual Design](#styling-and-visual-design.md)
+
+---
+
+# Streamlit Dashboard
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Streamlit Dashboard
+
+- [scripts/app/app.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app.py)
+- [scripts/app/components/degradation\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/degradation_view.py)
+- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
+- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
+- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
+- [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
+- [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+The Streamlit Dashboard serves as the primary user interface for the F1 Strategy Manager system. It provides an interactive environment where race engineers can analyze data, visualize insights, and receive strategic recommendations. This central hub integrates output from various subsystems including tire degradation models, gap analysis, lap time predictions, and team radio analysis.
+
+For information about the expert system generating recommendations, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md), and for details on the machine learning models powering the predictions, see [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md).
+
+## Dashboard Architecture
+
+The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
+
+```
+```
+
+## Navigation and User Interface
+
+The dashboard provides a consistent navigation structure through a sidebar that allows users to switch between different analysis views. The main application file handles the routing logic and maintains the application state.
+
+### Main Navigation Structure
+
+The navigation is implemented as a sidebar with radio buttons for different views:
+
+```
+- Overview
+- Tire Analysis
+- Gap Analysis
+- Lap Time Predictions
+- Team Radio Analysis
+- Strategy Recommendations
+- Competitive Analysis
+- Vision Gap Extraction
+- Strategy Chat
+- Export Strategy Report
+```
+
+### Data Selection
+
+The sidebar also contains controls for data selection, allowing users to:
+
+- View race information (currently fixed to "Spain 2023")
+- Select a driver to analyze (from available drivers in the dataset)
+
+When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
+
+## Data Flow
+
+The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
+
+```
+```
+
+## Main View Components
+
+The dashboard consists of several key view components, each focusing on a specific aspect of race strategy analysis.
+
+### Overview View
+
+The Overview view provides a high-level summary of the race performance for the selected driver. It includes:
+
+- Key metrics (average degradation, pit stops, final position)
+- Lap time evolution chart with tire compound visualization
+- Multi-driver lap time comparison
+
+### Tire Analysis View
+
+The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
+
+1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
+2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
+3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
+
+The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
+
+### Gap Analysis View
+
+The Gap Analysis view examines the gaps between cars throughout the race. It includes:
+
+1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
+2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
+3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
+4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
+
+This view helps race engineers identify strategic opportunities based on car position.
+
+### Lap Time Predictions View
+
+This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
+
+- Visualization of predicted lap times
+- Comparison between actual and predicted performance
+- Fuel-adjusted lap time analysis
+
+The predictions are generated using XGBoost models trained on historical race data.
+
+### Team Radio Analysis View
+
+This view analyzes team radio communications for strategic insights, including:
+
+- Radio-based strategic recommendations
+- Radio message sentiment analysis
+- Key communications that might impact race strategy
+
+The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant UI as Streamlit UI
+    participant P as Processing
+    participant ML as ML Models
+    participant ES as Expert System
+    participant D as Data Sources
+    
+    U->>UI: Request Analysis
+    UI->>P: Process Data Request
+    P->>D: Fetch Raw Data
+    D-->>P: Return Data
+    P->>ML: Run Predictions
+    ML-->>P: Return Predictions
+    P->>ES: Apply Rules
+    ES-->>P: Return Recommendations
+    P-->>UI: Processed Results
+    UI-->>U: Display Analysis
+```
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+### Strategy Recommendations View
+
+This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
+
+- Confidence levels
+- Action types
+- Strategic urgency
+
+### Strategy Chat Interface
+
+A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
+
+- Provides conversational access to strategy insights
+- Explains reasoning behind recommendations
+- Allows exploration of alternative strategies
+
+## Data Visualization
+
+The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
+
+### Key Visualization Functions
+
+| Function                                    | Purpose                                    | Source                                                                                                              |
+| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
+| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
+| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
+| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
+| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
+| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
+
+Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
+
+## Integration with Other Subsystems
+
+The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
+
+```
+```
+
+## Performance Considerations
+
+The dashboard implements several performance optimizations:
+
+1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
+2. **Selective Data Loading**: Only data for the selected driver is processed when possible
+3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
+
+## Key Files and Functions
+
+The dashboard is implemented across several key files:
+
+| File                     | Purpose                                        |
+| ------------------------ | ---------------------------------------------- |
+| `app.py`                 | Main application entry point and routing logic |
+| `utils/processing.py`    | Data processing functions                      |
+| `utils/visualization.py` | Visualization functions                        |
+| `utils/data_loader.py`   | Data loading functions                         |
+| `components/*.py`        | Individual view components                     |
+
+The modular structure allows for easy maintenance and extension of dashboard functionality.
+
+## Conclusion
+
+The Streamlit Dashboard provides a comprehensive interface for the F1 Strategy Manager system, integrating data from various sources and presenting it through intuitive visualizations. The dashboard connects ML models, the expert system, and raw data to deliver actionable insights for race engineers.
+
+Future enhancements may include additional views, more advanced visualizations, and deeper integration with live data sources during races.
+
+### On this page
+
+- [Streamlit Dashboard](#streamlit-dashboard.md)
+- [Dashboard Architecture](#dashboard-architecture.md)
+- [Navigation and User Interface](#navigation-and-user-interface.md)
+- [Main Navigation Structure](#main-navigation-structure.md)
+- [Data Selection](#data-selection.md)
+- [Data Flow](#data-flow.md)
+- [Main View Components](#main-view-components.md)
+- [Overview View](#overview-view.md)
+- [Tire Analysis View](#tire-analysis-view.md)
+- [Gap Analysis View](#gap-analysis-view.md)
+- [Lap Time Predictions View](#lap-time-predictions-view.md)
+- [Team Radio Analysis View](#team-radio-analysis-view.md)
+- [Strategy Recommendations View](#strategy-recommendations-view.md)
+- [Strategy Chat Interface](#strategy-chat-interface.md)
+- [Data Visualization](#data-visualization.md)
+- [Key Visualization Functions](#key-visualization-functions.md)
+- [Integration with Other Subsystems](#integration-with-other-subsystems.md)
+- [Performance Considerations](#performance-considerations.md)
+- [Key Files and Functions](#key-files-and-functions.md)
+- [Conclusion](#conclusion.md)
+
+---
+
 # Installation and Setup
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -3097,6 +3770,651 @@ If this command executes without errors, the core dependencies are correctly ins
 - [Troubleshooting](#troubleshooting.md)
 - [Common Issues](#common-issues.md)
 - [Checking Installation](#checking-installation.md)
+
+---
+
+# Gap Analysis View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Gap Analysis View
+
+- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
+- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
+- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
+- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
+- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
+- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+## Purpose and Scope
+
+The Gap Analysis View is a critical component of the F1 Strategy Manager dashboard that provides comprehensive visualization and analysis of the gaps between cars throughout a race. This view enables strategists to identify potential undercut and overcut opportunities, analyze gap consistency, and detect strategic windows for pit stops. For information about strategy recommendations derived from gap analysis, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+## System Architecture
+
+The Gap Analysis View integrates with the overall F1 Strategy Manager system as a component of the Streamlit dashboard. It processes gap data collected through telemetry and vision-based gap calculation to provide strategic insights.
+
+### Integration with F1 Strategy Manager
+
+```
+```
+
+### Data Flow Process
+
+```
+```
+
+## Core Components
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+### 1. Gap Evolution Visualization
+
+The Gap Evolution visualization shows how the gaps to cars ahead and behind changed throughout the race. This helps identify critical phases where relative performance shifted and potential passing opportunities arose.
+
+```
+```
+
+### 2. Undercut Opportunities Detection
+
+The Undercut Opportunities visualization identifies specific windows in the race where undercut or overcut strategies were possible based on gap profiles and tire performance.
+
+```
+```
+
+### 3. Gap Consistency Analysis
+
+The Gap Consistency Analysis measures how consistently gaps were maintained over multiple laps, which indicates driver performance and tire management capabilities.
+
+```
+```
+
+### 4. Strategic Insights Dashboard
+
+The Strategic Insights dashboard provides a summary of identified opportunities based on the gap analysis, including counts of undercut, overcut, and defensive windows.
+
+```
+```
+
+## User Interface Structure
+
+The Gap Analysis View is organized into four tabs that provide different perspectives on the gap data:
+
+1. **Gap Evolution**: Visualizes how gaps to cars ahead and behind evolved throughout the race
+2. **Undercut Opportunities**: Shows windows where undercut or overcut strategies were possible
+3. **Gap Consistency**: Analyzes how consistently gaps were maintained over multiple laps
+4. **Strategic Insights**: Provides a summary of strategic opportunities identified from gap analysis
+
+### Tab Structure Implementation
+
+```
+```
+
+## Strategic Windows Calculation
+
+The Gap Analysis View relies on the `calculate_strategic_windows` function to identify potential strategic opportunities based on gap data. This function processes raw gap data and adds the following derived fields:
+
+- `consistent_gap_ahead_laps`: Number of consecutive laps with a consistent gap to the car ahead
+- `consistent_gap_behind_laps`: Number of consecutive laps with a consistent gap to the car behind
+- `undercut_opportunity`: Boolean flag indicating a potential undercut opportunity
+- `overcut_opportunity`: Boolean flag indicating a potential overcut opportunity
+- `defensive_needed`: Boolean flag indicating a need for defensive strategy
+
+### Strategic Window Data Structure
+
+| Field                         | Type  | Description                                 |
+| ----------------------------- | ----- | ------------------------------------------- |
+| LapNumber                     | int   | Lap number in the race                      |
+| GapToCarAhead                 | float | Gap to car ahead in seconds                 |
+| GapToCarBehind                | float | Gap to car behind in seconds                |
+| consistent\_gap\_ahead\_laps  | int   | Consecutive laps with consistent gap ahead  |
+| consistent\_gap\_behind\_laps | int   | Consecutive laps with consistent gap behind |
+| undercut\_opportunity         | bool  | Potential undercut opportunity exists       |
+| overcut\_opportunity          | bool  | Potential overcut opportunity exists        |
+| defensive\_needed             | bool  | Defensive strategy needed                   |
+
+## Integration with Export Functionality
+
+The Gap Analysis View integrates with the report export functionality, allowing users to include gap analysis visualizations in exported strategy reports.
+
+```
+```
+
+## Performance Considerations
+
+The Gap Analysis View is designed to handle potentially large datasets efficiently by:
+
+1. Limiting displayed laps to a valid range (1-66)
+2. Using efficient Plotly visualizations for interactive charts
+3. Error handling to gracefully manage missing or incomplete data
+4. Conditional rendering of components based on data availability
+
+## Practical Application
+
+The Gap Analysis View is particularly useful for:
+
+1. **Race Strategists**: To identify optimal pit stop windows and passing opportunities
+2. **Performance Engineers**: To analyze consistent gap maintenance as a driver performance metric
+3. **Team Principals**: To understand race dynamics and strategic decision points
+4. **Post-Race Analysis**: To evaluate if all strategic opportunities were correctly identified and executed
+
+### On this page
+
+- [Gap Analysis View](#gap-analysis-view.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [System Architecture](#system-architecture.md)
+- [Integration with F1 Strategy Manager](#integration-with-f1-strategy-manager.md)
+- [Data Flow Process](#data-flow-process.md)
+- [Core Components](#core-components.md)
+- [1. Gap Evolution Visualization](#1-gap-evolution-visualization.md)
+- [2. Undercut Opportunities Detection](#2-undercut-opportunities-detection.md)
+- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
+- [4. Strategic Insights Dashboard](#4-strategic-insights-dashboard.md)
+- [User Interface Structure](#user-interface-structure.md)
+- [Tab Structure Implementation](#tab-structure-implementation.md)
+- [Strategic Windows Calculation](#strategic-windows-calculation.md)
+- [Strategic Window Data Structure](#strategic-window-data-structure.md)
+- [Integration with Export Functionality](#integration-with-export-functionality.md)
+- [Performance Considerations](#performance-considerations.md)
+- [Practical Application](#practical-application.md)
+
+---
+
+# Radio Analysis View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Radio Analysis View
+
+- [scripts/app/app\_modules/nlp\_radio\_processing/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/nlp_radio_processing/N03_bert_sentiment.py)
+- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
+- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
+- [scripts/app/components/radio\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/radio_analysis_view.py)
+- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+## Purpose and Scope
+
+The Radio Analysis View provides capabilities for analyzing Formula 1 team radio communications to extract strategic insights. This component allows users to upload team radio audio files, transcribe them, analyze the content for sentiment and strategic significance, and integrate findings into the F1 Strategy Manager's recommendation system. For information about NLP models that power this functionality, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md).
+
+## Component Architecture
+
+The Radio Analysis View consists of two main components that work together to provide complete team radio analysis functionality:
+
+1. **Radio Analysis Upload Component** - Allows users to upload and process MP3 audio files
+2. **Team Radio Analysis Component** - Displays radio-based strategic recommendations
+
+These components integrate with the broader NLP pipeline that processes team radio communications through multiple stages of analysis.
+
+### Radio Analysis System Architecture
+
+```
+```
+
+## Radio Upload Interface
+
+The Radio Analysis Upload component allows users to upload MP3 files containing team radio communications. The component handles the complete processing pipeline from audio to structured data:
+
+1. File upload via Streamlit's file uploader
+2. Audio playback for user verification
+3. Transcription using Whisper-based speech recognition
+4. Analysis of transcribed text for sentiment, intent and entities
+5. Display of analysis results in JSON format
+
+### Implementation Workflow
+
+```
+```
+
+## Team Radio Analysis View
+
+The Team Radio Analysis component displays strategic recommendations derived from radio communications. It filters the overall recommendation set to show only those based on radio analysis, such as:
+
+- Weather-related pit stop decisions (`prepare_rain_tires`)
+- Strategy adjustments (`reevaluate_pit_window`)
+- Pit stop prioritization (`prioritize_pit`)
+
+Each recommendation includes:
+
+- The strategic action to take
+- The lap where the recommendation applies
+- A detailed explanation of the reasoning
+- A confidence score for the recommendation
+
+### Radio Recommendations Display
+
+```
+```
+
+## NLP Pipeline for Radio Analysis
+
+The Radio Analysis component is powered by a sophisticated natural language processing pipeline that extracts valuable insights from team radio communications. This multi-stage pipeline processes audio files through:
+
+1. **Audio Transcription** - Using Whisper model to convert speech to text
+2. **Sentiment Analysis** - Using RoBERTa to classify the emotional tone
+3. **Intent Classification** - Identifying the purpose of the message
+4. **Named Entity Recognition** - Extracting key entities like drivers, components, and conditions
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+### RoBERTa Sentiment Analysis Model
+
+The sentiment analysis uses a fine-tuned RoBERTa model specifically adapted for Formula 1 team radio communications. The model:
+
+- Classifies messages as positive, neutral, or negative
+- Was trained on a dataset of 530 labeled F1 radio messages
+- Achieves 87.50% accuracy on test data
+- Handles F1-specific terminology and communication patterns
+
+```
+```
+
+### Sentiment Analysis Performance
+
+The RoBERTa model for sentiment analysis delivers strong performance despite challenges of domain-specific language and class imbalance:
+
+| Sentiment Class | Precision  | Recall     | F1-Score   | Support |
+| --------------- | ---------- | ---------- | ---------- | ------- |
+| Positive        | 66.67%     | 75.00%     | 70.59%     | 8       |
+| Neutral         | 91.38%     | 92.98%     | 92.17%     | 57      |
+| Negative        | 84.62%     | 73.33%     | 78.57%     | 15      |
+| **Overall**     | **87.65%** | **87.50%** | **87.46%** | **80**  |
+
+## Integration with Strategy Recommendations
+
+The Radio Analysis View integrates with the F1 Strategy Manager's recommendation system through:
+
+1. Creating `RadioFact` objects from analyzed team radio
+2. Feeding these facts into the `F1RadioRules` component of the expert system
+3. Generating strategy recommendations based on radio insights
+4. Displaying radio-specific recommendations in the Team Radio View
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+### Radio-Based Strategy Generation
+
+```
+```
+
+## Technical Implementation Details
+
+### Audio Processing Workflow
+
+The main workflow for audio processing is implemented in the `render_radio_analysis_view()` function, which:
+
+1. Creates a temporary directory for uploaded files
+2. Saves the uploaded MP3 file to this directory
+3. Calls `transcribe_audio()` to convert speech to text
+4. Passes the transcription to `analyze_radio_message()` for NLP analysis
+5. Displays the analysis results and cleans up temporary files
+
+Key implementation details:
+
+- Uses Streamlit's file upload widget for the user interface
+- Handles errors during transcription and analysis
+- Manages temporary file cleanup to prevent storage bloat
+
+### Radio-Based Recommendations
+
+The `render_radio_analysis()` function in `team_radio_view.py` processes strategy recommendations and filters them to display only those related to radio communications:
+
+```
+```
+
+These recommendations are then displayed with detailed explanations to provide race strategy context derived from team radio communications.
+
+## Best Practices for Radio Analysis
+
+For optimal results when using the Radio Analysis View:
+
+1. **Audio Quality** - Use clear audio recordings with minimal background noise
+2. **Complete Messages** - Upload complete radio messages for proper context analysis
+3. **Multiple Sources** - Analyze messages from both the team and driver for full context
+4. **Time Context** - Consider race conditions at the time of the radio message
+5. **Strategic Verification** - Use radio analysis as supporting information, not the sole decision factor
+
+### On this page
+
+- [Radio Analysis View](#radio-analysis-view.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [Component Architecture](#component-architecture.md)
+- [Radio Analysis System Architecture](#radio-analysis-system-architecture.md)
+- [Radio Upload Interface](#radio-upload-interface.md)
+- [Implementation Workflow](#implementation-workflow.md)
+- [Team Radio Analysis View](#team-radio-analysis-view.md)
+- [Radio Recommendations Display](#radio-recommendations-display.md)
+- [NLP Pipeline for Radio Analysis](#nlp-pipeline-for-radio-analysis.md)
+- [RoBERTa Sentiment Analysis Model](#roberta-sentiment-analysis-model.md)
+- [Sentiment Analysis Performance](#sentiment-analysis-performance.md)
+- [Integration with Strategy Recommendations](#integration-with-strategy-recommendations.md)
+- [Radio-Based Strategy Generation](#radio-based-strategy-generation.md)
+- [Technical Implementation Details](#technical-implementation-details.md)
+- [Audio Processing Workflow](#audio-processing-workflow.md)
+- [Radio-Based Recommendations](#radio-based-recommendations.md)
+- [Best Practices for Radio Analysis](#best-practices-for-radio-analysis.md)
 
 ---
 
@@ -3554,1570 +4872,6 @@ For detailed setup instructions, see [Installation and Setup](VforVitorio/F1_Str
 - [Data Flow](#data-flow.md)
 - [Dependencies and Requirements](#dependencies-and-requirements.md)
 - [Getting Started](#getting-started.md)
-
----
-
-# Streamlit Dashboard
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Streamlit Dashboard
-
-- [scripts/app/app.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app.py)
-- [scripts/app/components/degradation\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/degradation_view.py)
-- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
-- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
-- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
-- [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
-- [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-The Streamlit Dashboard serves as the primary user interface for the F1 Strategy Manager system. It provides an interactive environment where race engineers can analyze data, visualize insights, and receive strategic recommendations. This central hub integrates output from various subsystems including tire degradation models, gap analysis, lap time predictions, and team radio analysis.
-
-For information about the expert system generating recommendations, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md), and for details on the machine learning models powering the predictions, see [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md).
-
-## Dashboard Architecture
-
-The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
-
-```
-```
-
-## Navigation and User Interface
-
-The dashboard provides a consistent navigation structure through a sidebar that allows users to switch between different analysis views. The main application file handles the routing logic and maintains the application state.
-
-### Main Navigation Structure
-
-The navigation is implemented as a sidebar with radio buttons for different views:
-
-```
-- Overview
-- Tire Analysis
-- Gap Analysis
-- Lap Time Predictions
-- Team Radio Analysis
-- Strategy Recommendations
-- Competitive Analysis
-- Vision Gap Extraction
-- Strategy Chat
-- Export Strategy Report
-```
-
-### Data Selection
-
-The sidebar also contains controls for data selection, allowing users to:
-
-- View race information (currently fixed to "Spain 2023")
-- Select a driver to analyze (from available drivers in the dataset)
-
-When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
-
-## Data Flow
-
-The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
-
-```
-```
-
-## Main View Components
-
-The dashboard consists of several key view components, each focusing on a specific aspect of race strategy analysis.
-
-### Overview View
-
-The Overview view provides a high-level summary of the race performance for the selected driver. It includes:
-
-- Key metrics (average degradation, pit stops, final position)
-- Lap time evolution chart with tire compound visualization
-- Multi-driver lap time comparison
-
-### Tire Analysis View
-
-The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
-
-1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
-2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
-3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
-
-The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
-
-### Gap Analysis View
-
-The Gap Analysis view examines the gaps between cars throughout the race. It includes:
-
-1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
-2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
-3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
-4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
-
-This view helps race engineers identify strategic opportunities based on car position.
-
-### Lap Time Predictions View
-
-This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
-
-- Visualization of predicted lap times
-- Comparison between actual and predicted performance
-- Fuel-adjusted lap time analysis
-
-The predictions are generated using XGBoost models trained on historical race data.
-
-### Team Radio Analysis View
-
-This view analyzes team radio communications for strategic insights, including:
-
-- Radio-based strategic recommendations
-- Radio message sentiment analysis
-- Key communications that might impact race strategy
-
-The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant P as Processing
-    participant ML as ML Models
-    participant ES as Expert System
-    participant D as Data Sources
-    
-    U->>UI: Request Analysis
-    UI->>P: Process Data Request
-    P->>D: Fetch Raw Data
-    D-->>P: Return Data
-    P->>ML: Run Predictions
-    ML-->>P: Return Predictions
-    P->>ES: Apply Rules
-    ES-->>P: Return Recommendations
-    P-->>UI: Processed Results
-    UI-->>U: Display Analysis
-```
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-### Strategy Recommendations View
-
-This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
-
-- Confidence levels
-- Action types
-- Strategic urgency
-
-### Strategy Chat Interface
-
-A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
-
-- Provides conversational access to strategy insights
-- Explains reasoning behind recommendations
-- Allows exploration of alternative strategies
-
-## Data Visualization
-
-The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
-
-### Key Visualization Functions
-
-| Function                                    | Purpose                                    | Source                                                                                                              |
-| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
-| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
-| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
-| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
-| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
-| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
-
-Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
-
-## Integration with Other Subsystems
-
-The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
-
-```
-```
-
-## Performance Considerations
-
-The dashboard implements several performance optimizations:
-
-1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
-2. **Selective Data Loading**: Only data for the selected driver is processed when possible
-3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
-
-## Key Files and Functions
-
-The dashboard is implemented across several key files:
-
-| File                     | Purpose                                        |
-| ------------------------ | ---------------------------------------------- |
-| `app.py`                 | Main application entry point and routing logic |
-| `utils/processing.py`    | Data processing functions                      |
-| `utils/visualization.py` | Visualization functions                        |
-| `utils/data_loader.py`   | Data loading functions                         |
-| `components/*.py`        | Individual view components                     |
-
-The modular structure allows for easy maintenance and extension of dashboard functionality.
-
-## Conclusion
-
-The Streamlit Dashboard provides a comprehensive interface for the F1 Strategy Manager system, integrating data from various sources and presenting it through intuitive visualizations. The dashboard connects ML models, the expert system, and raw data to deliver actionable insights for race engineers.
-
-Future enhancements may include additional views, more advanced visualizations, and deeper integration with live data sources during races.
-
-### On this page
-
-- [Streamlit Dashboard](#streamlit-dashboard.md)
-- [Dashboard Architecture](#dashboard-architecture.md)
-- [Navigation and User Interface](#navigation-and-user-interface.md)
-- [Main Navigation Structure](#main-navigation-structure.md)
-- [Data Selection](#data-selection.md)
-- [Data Flow](#data-flow.md)
-- [Main View Components](#main-view-components.md)
-- [Overview View](#overview-view.md)
-- [Tire Analysis View](#tire-analysis-view.md)
-- [Gap Analysis View](#gap-analysis-view.md)
-- [Lap Time Predictions View](#lap-time-predictions-view.md)
-- [Team Radio Analysis View](#team-radio-analysis-view.md)
-- [Strategy Recommendations View](#strategy-recommendations-view.md)
-- [Strategy Chat Interface](#strategy-chat-interface.md)
-- [Data Visualization](#data-visualization.md)
-- [Key Visualization Functions](#key-visualization-functions.md)
-- [Integration with Other Subsystems](#integration-with-other-subsystems.md)
-- [Performance Considerations](#performance-considerations.md)
-- [Key Files and Functions](#key-files-and-functions.md)
-- [Conclusion](#conclusion.md)
-
----
-
-# Strategy Recommendations View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Strategy Recommendations View
-
-- [scripts/app/assets/style.css](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/assets/style.css)
-- [scripts/app/components/recommendations\_module/\_\_init\_\_.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/__init__.py)
-- [scripts/app/components/recommendations\_module/optimal\_strategy\_generator.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/optimal_strategy_generator.py)
-- [scripts/app/components/recommendations\_module/recommendations\_helpers.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/recommendations_helpers.py)
-- [scripts/app/components/recommendations\_module/strategy\_comparator.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/strategy_comparator.py)
-- [scripts/app/components/recommendations\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_view.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-## Purpose and Scope
-
-The Strategy Recommendations View is a critical component of the F1 Strategy Manager dashboard that presents AI-powered race strategy recommendations to users. This view enables teams to analyze, filter, and visualize strategic recommendations generated by the expert system, explore optimal strategy plans, and compare alternative approaches. For information about the underlying expert system that generates these recommendations, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md) and [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
-
-## Component Overview
-
-This component serves as the primary interface for interacting with the strategy recommendations generated by the expert system. It processes recommendation data, provides filtering capabilities, and offers multiple visualizations to help users understand and evaluate potential race strategies.
-
-```
-```
-
-## Main Components
-
-### 1. Statistics Dashboard
-
-The top section displays key metrics of the recommendations:
-
-- Total number of recommendations
-- Number of unique action types
-- Average confidence score
-- Maximum priority level
-
-```
-```
-
-### 2. Filtering and Sorting Controls
-
-The view provides extensive filtering capabilities:
-
-- Confidence threshold slider
-- Priority level multiselect
-- Race phase filtering
-- Sorting options (lap-based, confidence-based, or priority-based)
-
-The filters affect all visualizations and cards displayed below.
-
-### 3. Visualization Components
-
-#### 3.1 Recommendation Timeline
-
-A scatter plot visualization where:
-
-- X-axis represents lap numbers
-- Y-axis represents different recommendation types
-- Point size represents confidence level
-- Color represents action type
-
-This timeline provides a race-wide overview of when different recommendations are triggered.
-
-```
-```
-
-#### 3.2 Distribution Charts
-
-Two charts that show:
-
-1. **Priority Distribution** - Pie chart showing the distribution of recommendations by priority level
-2. **Confidence Distribution** - Histogram showing the distribution of confidence scores
-
-These visualizations help users understand the overall characteristics of the recommendations dataset.
-
-### 4. Recommendation Cards
-
-Detailed cards displaying specific recommendation information:
-
-- Action type and lap number
-- Explanation text
-- Confidence score and priority level
-- Rule that fired the recommendation
-- Additional context (tire compound, race phase)
-- Simulation capability for impact analysis
-
-The cards can be viewed in two modes:
-
-- Grouped by action type
-- Chronological view (sorted by lap number)
-
-## Optimal Strategy Generation
-
-The view includes functionality to generate an optimal race strategy by selecting a compatible subset of recommendations. The algorithm resolves conflicts between incompatible actions that occur within a short time span.
-
-```
-```
-
-### Conflict Resolution Logic
-
-The optimal strategy generator identifies and resolves conflicts using an incompatibility matrix. Actions that are mutually exclusive (like pit\_stop and extend\_stint) cannot both be included if they occur within 2 laps of each other. The algorithm prioritizes recommendations based on:
-
-1. Lap number (ascending)
-2. Priority (descending)
-3. Confidence (descending)
-
-It ensures at least one pit stop is included in the final strategy, even if it needs to be added separately.
-
-### Strategy Visualizations
-
-The optimal strategy is visualized through:
-
-1. **Step Chart** - Shows the sequence of actions across laps
-2. **Swimlane Chart** - Displays actions organized by type across laps
-3. **Summary Table** - Tabular data with all recommendation details
-
-## Strategy Comparison
-
-The strategy comparison section allows users to compare different strategy approaches:
-
-1. **Optimal Strategy** - Balanced approach based on priority, confidence, and timing
-2. **Aggressive Strategy** - Higher priority actions earlier in the race
-3. **Conservative Strategy** - Lower priority actions later in the race
-
-```
-```
-
-### Key Comparison Metrics
-
-The comparison extracts and displays:
-
-- First pit stop lap
-- Number of pit stops
-- Shortest and longest stint durations
-- Action counts by type
-- Total number of actions
-- Action sequence visualization
-
-These metrics help teams evaluate the trade-offs between aggressive and conservative approaches.
-
-### Alternative Strategy Generation
-
-The component can generate alternative strategies using modified selection algorithms:
-
-1. **Aggressive Strategy** - Prioritizes:
-
-   - Highest priority actions
-   - Earliest intervention
-   - Higher confidence scores
-
-2. **Conservative Strategy** - Prioritizes:
-
-   - Lowest priority actions
-   - Later interventions
-   - Higher confidence scores
-
-Both alternatives use the same conflict resolution approach as the optimal strategy but with different sorting priorities.
-
-## Data Flow and Integration
-
-The Strategy Recommendations View integrates with other components in the F1 Strategy Manager system:
-
-```
-```
-
-The view receives recommendation data from the expert system, processes it using helper functions, generates optimal strategies, and renders the UI components through Streamlit.
-
-## Styling and Visual Design
-
-The component uses custom CSS styling defined in the application's style.css file for:
-
-- Stat cards
-- Recommendation cards
-- Charts and visualizations
-- Filters and controls
-
-The styling follows a dark theme with consistent color coding for different action types.
-
-| Action Type             | Color Code |
-| ----------------------- | ---------- |
-| pit\_stop               | #FF5733    |
-| extend\_stint           | #33FF57    |
-| prepare\_pit            | #5733FF    |
-| perform\_undercut       | #33FFEC    |
-| defensive\_pit          | #FF33EB    |
-| prioritize\_pit         | #FFBD33    |
-| prepare\_rain\_tires    | #3385FF    |
-| reevaluate\_pit\_window | #FF3333    |
-| recovery\_push          | #FCFF33    |
-| push\_strategy          | #33FFBD    |
-| perform\_overcut        | #BD33FF    |
-| consider\_pit           | #FF8833    |
-| adjust\_pit\_window     | #33FFC1    |
-
-### On this page
-
-- [Strategy Recommendations View](#strategy-recommendations-view.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [Component Overview](#component-overview.md)
-- [Main Components](#main-components.md)
-- [1. Statistics Dashboard](#1-statistics-dashboard.md)
-- [2. Filtering and Sorting Controls](#2-filtering-and-sorting-controls.md)
-- [3. Visualization Components](#3-visualization-components.md)
-- [3.1 Recommendation Timeline](#31-recommendation-timeline.md)
-- [3.2 Distribution Charts](#32-distribution-charts.md)
-- [4. Recommendation Cards](#4-recommendation-cards.md)
-- [Optimal Strategy Generation](#optimal-strategy-generation.md)
-- [Conflict Resolution Logic](#conflict-resolution-logic.md)
-- [Strategy Visualizations](#strategy-visualizations.md)
-- [Strategy Comparison](#strategy-comparison.md)
-- [Key Comparison Metrics](#key-comparison-metrics.md)
-- [Alternative Strategy Generation](#alternative-strategy-generation.md)
-- [Data Flow and Integration](#data-flow-and-integration.md)
-- [Styling and Visual Design](#styling-and-visual-design.md)
-
----
-
-# Radio Analysis View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Radio Analysis View
-
-- [scripts/app/app\_modules/nlp\_radio\_processing/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/nlp_radio_processing/N03_bert_sentiment.py)
-- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
-- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
-- [scripts/app/components/radio\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/radio_analysis_view.py)
-- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-## Purpose and Scope
-
-The Radio Analysis View provides capabilities for analyzing Formula 1 team radio communications to extract strategic insights. This component allows users to upload team radio audio files, transcribe them, analyze the content for sentiment and strategic significance, and integrate findings into the F1 Strategy Manager's recommendation system. For information about NLP models that power this functionality, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md).
-
-## Component Architecture
-
-The Radio Analysis View consists of two main components that work together to provide complete team radio analysis functionality:
-
-1. **Radio Analysis Upload Component** - Allows users to upload and process MP3 audio files
-2. **Team Radio Analysis Component** - Displays radio-based strategic recommendations
-
-These components integrate with the broader NLP pipeline that processes team radio communications through multiple stages of analysis.
-
-### Radio Analysis System Architecture
-
-```
-```
-
-## Radio Upload Interface
-
-The Radio Analysis Upload component allows users to upload MP3 files containing team radio communications. The component handles the complete processing pipeline from audio to structured data:
-
-1. File upload via Streamlit's file uploader
-2. Audio playback for user verification
-3. Transcription using Whisper-based speech recognition
-4. Analysis of transcribed text for sentiment, intent and entities
-5. Display of analysis results in JSON format
-
-### Implementation Workflow
-
-```
-```
-
-## Team Radio Analysis View
-
-The Team Radio Analysis component displays strategic recommendations derived from radio communications. It filters the overall recommendation set to show only those based on radio analysis, such as:
-
-- Weather-related pit stop decisions (`prepare_rain_tires`)
-- Strategy adjustments (`reevaluate_pit_window`)
-- Pit stop prioritization (`prioritize_pit`)
-
-Each recommendation includes:
-
-- The strategic action to take
-- The lap where the recommendation applies
-- A detailed explanation of the reasoning
-- A confidence score for the recommendation
-
-### Radio Recommendations Display
-
-```
-```
-
-## NLP Pipeline for Radio Analysis
-
-The Radio Analysis component is powered by a sophisticated natural language processing pipeline that extracts valuable insights from team radio communications. This multi-stage pipeline processes audio files through:
-
-1. **Audio Transcription** - Using Whisper model to convert speech to text
-2. **Sentiment Analysis** - Using RoBERTa to classify the emotional tone
-3. **Intent Classification** - Identifying the purpose of the message
-4. **Named Entity Recognition** - Extracting key entities like drivers, components, and conditions
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-### RoBERTa Sentiment Analysis Model
-
-The sentiment analysis uses a fine-tuned RoBERTa model specifically adapted for Formula 1 team radio communications. The model:
-
-- Classifies messages as positive, neutral, or negative
-- Was trained on a dataset of 530 labeled F1 radio messages
-- Achieves 87.50% accuracy on test data
-- Handles F1-specific terminology and communication patterns
-
-```
-```
-
-### Sentiment Analysis Performance
-
-The RoBERTa model for sentiment analysis delivers strong performance despite challenges of domain-specific language and class imbalance:
-
-| Sentiment Class | Precision  | Recall     | F1-Score   | Support |
-| --------------- | ---------- | ---------- | ---------- | ------- |
-| Positive        | 66.67%     | 75.00%     | 70.59%     | 8       |
-| Neutral         | 91.38%     | 92.98%     | 92.17%     | 57      |
-| Negative        | 84.62%     | 73.33%     | 78.57%     | 15      |
-| **Overall**     | **87.65%** | **87.50%** | **87.46%** | **80**  |
-
-## Integration with Strategy Recommendations
-
-The Radio Analysis View integrates with the F1 Strategy Manager's recommendation system through:
-
-1. Creating `RadioFact` objects from analyzed team radio
-2. Feeding these facts into the `F1RadioRules` component of the expert system
-3. Generating strategy recommendations based on radio insights
-4. Displaying radio-specific recommendations in the Team Radio View
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-### Radio-Based Strategy Generation
-
-```
-```
-
-## Technical Implementation Details
-
-### Audio Processing Workflow
-
-The main workflow for audio processing is implemented in the `render_radio_analysis_view()` function, which:
-
-1. Creates a temporary directory for uploaded files
-2. Saves the uploaded MP3 file to this directory
-3. Calls `transcribe_audio()` to convert speech to text
-4. Passes the transcription to `analyze_radio_message()` for NLP analysis
-5. Displays the analysis results and cleans up temporary files
-
-Key implementation details:
-
-- Uses Streamlit's file upload widget for the user interface
-- Handles errors during transcription and analysis
-- Manages temporary file cleanup to prevent storage bloat
-
-### Radio-Based Recommendations
-
-The `render_radio_analysis()` function in `team_radio_view.py` processes strategy recommendations and filters them to display only those related to radio communications:
-
-```
-```
-
-These recommendations are then displayed with detailed explanations to provide race strategy context derived from team radio communications.
-
-## Best Practices for Radio Analysis
-
-For optimal results when using the Radio Analysis View:
-
-1. **Audio Quality** - Use clear audio recordings with minimal background noise
-2. **Complete Messages** - Upload complete radio messages for proper context analysis
-3. **Multiple Sources** - Analyze messages from both the team and driver for full context
-4. **Time Context** - Consider race conditions at the time of the radio message
-5. **Strategic Verification** - Use radio analysis as supporting information, not the sole decision factor
-
-### On this page
-
-- [Radio Analysis View](#radio-analysis-view.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [Component Architecture](#component-architecture.md)
-- [Radio Analysis System Architecture](#radio-analysis-system-architecture.md)
-- [Radio Upload Interface](#radio-upload-interface.md)
-- [Implementation Workflow](#implementation-workflow.md)
-- [Team Radio Analysis View](#team-radio-analysis-view.md)
-- [Radio Recommendations Display](#radio-recommendations-display.md)
-- [NLP Pipeline for Radio Analysis](#nlp-pipeline-for-radio-analysis.md)
-- [RoBERTa Sentiment Analysis Model](#roberta-sentiment-analysis-model.md)
-- [Sentiment Analysis Performance](#sentiment-analysis-performance.md)
-- [Integration with Strategy Recommendations](#integration-with-strategy-recommendations.md)
-- [Radio-Based Strategy Generation](#radio-based-strategy-generation.md)
-- [Technical Implementation Details](#technical-implementation-details.md)
-- [Audio Processing Workflow](#audio-processing-workflow.md)
-- [Radio-Based Recommendations](#radio-based-recommendations.md)
-- [Best Practices for Radio Analysis](#best-practices-for-radio-analysis.md)
-
----
-
-# Time Predictions View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Time Predictions View
-
-- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
-- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
-- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
-- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
-- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
-- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
-
-For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
-
-## Purpose
-
-This component allows race strategists to:
-
-1. Visualize predicted vs. actual lap times for any driver
-2. Evaluate prediction accuracy through error metrics
-3. Identify laps with significant prediction errors
-4. Understand performance trends to inform strategy decisions
-
-## Component Architecture
-
-The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
-
-```
-```
-
-## Core Implementation
-
-The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
-
-```
-```
-
-## Visualization Components
-
-The Time Predictions View generates three main visual elements:
-
-### 1. Mean Absolute Error (MAE) Metric
-
-A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
-
-```
-```
-
-### 2. Top Errors Table
-
-A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
-
-| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
-| --- | ------------- | ------------------ | -------------- |
-| 24  | 84.234        | 85.012             | 0.778          |
-| 42  | 85.121        | 84.452             | 0.669          |
-| 18  | 83.998        | 84.567             | 0.569          |
-| 36  | 85.765        | 85.254             | 0.511          |
-| 11  | 84.321        | 84.789             | 0.468          |
-
-### 3. Comparison Chart
-
-An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
-
-```
-```
-
-## Data Requirements
-
-For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
-
-| Column           | Description              | Type            |
-| ---------------- | ------------------------ | --------------- |
-| DriverNumber     | Car number of the driver | integer         |
-| LapNumber        | Sequential lap number    | integer         |
-| LapTime          | Actual recorded lap time | float (seconds) |
-| PredictedLapTime | Model-predicted lap time | float (seconds) |
-
-The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
-
-## Prediction Model Integration
-
-The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
-
-```
-```
-
-Key features used for prediction include:
-
-- Tire compound and age
-- Speed at various track segments
-- Historical data from previous laps
-- Sequential features capturing trends
-
-## Integration with Other Views
-
-The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
-
-```
-```
-
-The prediction data can also be included in strategy reports via the report export functionality.
-
-## Practical Usage
-
-When using the Time Predictions View:
-
-1. Select a driver from the dashboard
-2. The view automatically filters prediction data for that driver
-3. Review the MAE to assess overall prediction quality
-4. Examine the top errors table to identify specific problematic laps
-5. Analyze the comparison chart to detect patterns or trends in performance
-6. Use these insights to inform race strategy decisions
-
-The view is particularly valuable for:
-
-- Validating the prediction model's reliability
-- Understanding how different race conditions affect performance
-- Identifying unexpected performance changes that may require strategy adjustments
-- Providing data-driven support for strategic decisions
-
-### On this page
-
-- [Time Predictions View](#time-predictions-view.md)
-- [Purpose](#purpose.md)
-- [Component Architecture](#component-architecture.md)
-- [Core Implementation](#core-implementation.md)
-- [Visualization Components](#visualization-components.md)
-- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
-- [2. Top Errors Table](#2-top-errors-table.md)
-- [3. Comparison Chart](#3-comparison-chart.md)
-- [Data Requirements](#data-requirements.md)
-- [Prediction Model Integration](#prediction-model-integration.md)
-- [Integration with Other Views](#integration-with-other-views.md)
-- [Practical Usage](#practical-usage.md)
-
----
-
-# Gap Analysis View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Gap Analysis View
-
-- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
-- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
-- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
-- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
-- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
-- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-## Purpose and Scope
-
-The Gap Analysis View is a critical component of the F1 Strategy Manager dashboard that provides comprehensive visualization and analysis of the gaps between cars throughout a race. This view enables strategists to identify potential undercut and overcut opportunities, analyze gap consistency, and detect strategic windows for pit stops. For information about strategy recommendations derived from gap analysis, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-## System Architecture
-
-The Gap Analysis View integrates with the overall F1 Strategy Manager system as a component of the Streamlit dashboard. It processes gap data collected through telemetry and vision-based gap calculation to provide strategic insights.
-
-### Integration with F1 Strategy Manager
-
-```
-```
-
-### Data Flow Process
-
-```
-```
-
-## Core Components
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-### 1. Gap Evolution Visualization
-
-The Gap Evolution visualization shows how the gaps to cars ahead and behind changed throughout the race. This helps identify critical phases where relative performance shifted and potential passing opportunities arose.
-
-```
-```
-
-### 2. Undercut Opportunities Detection
-
-The Undercut Opportunities visualization identifies specific windows in the race where undercut or overcut strategies were possible based on gap profiles and tire performance.
-
-```
-```
-
-### 3. Gap Consistency Analysis
-
-The Gap Consistency Analysis measures how consistently gaps were maintained over multiple laps, which indicates driver performance and tire management capabilities.
-
-```
-```
-
-### 4. Strategic Insights Dashboard
-
-The Strategic Insights dashboard provides a summary of identified opportunities based on the gap analysis, including counts of undercut, overcut, and defensive windows.
-
-```
-```
-
-## User Interface Structure
-
-The Gap Analysis View is organized into four tabs that provide different perspectives on the gap data:
-
-1. **Gap Evolution**: Visualizes how gaps to cars ahead and behind evolved throughout the race
-2. **Undercut Opportunities**: Shows windows where undercut or overcut strategies were possible
-3. **Gap Consistency**: Analyzes how consistently gaps were maintained over multiple laps
-4. **Strategic Insights**: Provides a summary of strategic opportunities identified from gap analysis
-
-### Tab Structure Implementation
-
-```
-```
-
-## Strategic Windows Calculation
-
-The Gap Analysis View relies on the `calculate_strategic_windows` function to identify potential strategic opportunities based on gap data. This function processes raw gap data and adds the following derived fields:
-
-- `consistent_gap_ahead_laps`: Number of consecutive laps with a consistent gap to the car ahead
-- `consistent_gap_behind_laps`: Number of consecutive laps with a consistent gap to the car behind
-- `undercut_opportunity`: Boolean flag indicating a potential undercut opportunity
-- `overcut_opportunity`: Boolean flag indicating a potential overcut opportunity
-- `defensive_needed`: Boolean flag indicating a need for defensive strategy
-
-### Strategic Window Data Structure
-
-| Field                         | Type  | Description                                 |
-| ----------------------------- | ----- | ------------------------------------------- |
-| LapNumber                     | int   | Lap number in the race                      |
-| GapToCarAhead                 | float | Gap to car ahead in seconds                 |
-| GapToCarBehind                | float | Gap to car behind in seconds                |
-| consistent\_gap\_ahead\_laps  | int   | Consecutive laps with consistent gap ahead  |
-| consistent\_gap\_behind\_laps | int   | Consecutive laps with consistent gap behind |
-| undercut\_opportunity         | bool  | Potential undercut opportunity exists       |
-| overcut\_opportunity          | bool  | Potential overcut opportunity exists        |
-| defensive\_needed             | bool  | Defensive strategy needed                   |
-
-## Integration with Export Functionality
-
-The Gap Analysis View integrates with the report export functionality, allowing users to include gap analysis visualizations in exported strategy reports.
-
-```
-```
-
-## Performance Considerations
-
-The Gap Analysis View is designed to handle potentially large datasets efficiently by:
-
-1. Limiting displayed laps to a valid range (1-66)
-2. Using efficient Plotly visualizations for interactive charts
-3. Error handling to gracefully manage missing or incomplete data
-4. Conditional rendering of components based on data availability
-
-## Practical Application
-
-The Gap Analysis View is particularly useful for:
-
-1. **Race Strategists**: To identify optimal pit stop windows and passing opportunities
-2. **Performance Engineers**: To analyze consistent gap maintenance as a driver performance metric
-3. **Team Principals**: To understand race dynamics and strategic decision points
-4. **Post-Race Analysis**: To evaluate if all strategic opportunities were correctly identified and executed
-
-### On this page
-
-- [Gap Analysis View](#gap-analysis-view.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [System Architecture](#system-architecture.md)
-- [Integration with F1 Strategy Manager](#integration-with-f1-strategy-manager.md)
-- [Data Flow Process](#data-flow-process.md)
-- [Core Components](#core-components.md)
-- [1. Gap Evolution Visualization](#1-gap-evolution-visualization.md)
-- [2. Undercut Opportunities Detection](#2-undercut-opportunities-detection.md)
-- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
-- [4. Strategic Insights Dashboard](#4-strategic-insights-dashboard.md)
-- [User Interface Structure](#user-interface-structure.md)
-- [Tab Structure Implementation](#tab-structure-implementation.md)
-- [Strategic Windows Calculation](#strategic-windows-calculation.md)
-- [Strategic Window Data Structure](#strategic-window-data-structure.md)
-- [Integration with Export Functionality](#integration-with-export-functionality.md)
-- [Performance Considerations](#performance-considerations.md)
-- [Practical Application](#practical-application.md)
 
 ---
 
@@ -6094,589 +5848,6 @@ The XGBoost model achieves strong performance metrics:
 
 ---
 
-# Vision-based Gap Calculation
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Vision-based Gap Calculation
-
-- [scripts/YOLO\_fine\_tune.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/YOLO_fine_tune.ipynb)
-- [scripts/gap\_calculation.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/gap_calculation.ipynb)
-- [scripts/yolo11n.pt](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/yolo11n.pt)
-
-This document explains the computer vision system used to accurately calculate gaps between Formula 1 cars from video footage. The system leverages YOLOv8 object detection to identify cars and their teams, then calculates real-world distances and time gaps to support strategic decision-making. This data feeds into the gap analysis rules covered in [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md) and the gap analysis view described in [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md).
-
-## 1. System Overview
-
-The gap calculation system processes F1 race footage to extract real-time information about the relative positions of cars on track. This information is crucial for identifying undercut opportunities, defensive positioning, and overall race progress.
-
-```
-```
-
-## 2. YOLOv8 Model for Team Identification
-
-The system uses a customized YOLOv8 model specifically fine-tuned to identify all 10 Formula 1 teams. This model is essential for tracking cars and ensuring gap measurements are accurate and meaningful by identifying which teams are involved.
-
-### 2.1 Model Architecture and Training
-
-The model was fine-tuned from YOLOv8m (medium) base architecture with customized hyperparameters to optimize for F1 car detection. Special attention was given to teams with similar liveries that were prone to misclassification.
-
-```
-```
-
-### 2.2 Model Performance and Thresholds
-
-The model achieves an overall mAP50 of 0.815 with varying performance across teams. To handle teams with poorer detection reliability, team-specific confidence thresholds were implemented.
-
-| Team         | mAP50 | Confidence Threshold | Notes                               |
-| ------------ | ----- | -------------------- | ----------------------------------- |
-| Williams     | 0.450 | 0.90                 | Requires very high threshold        |
-| Alpine       | 0.811 | 0.90                 | Requires very high threshold        |
-| Kick Sauber  | 0.710 | 0.40                 | Lower recall (0.5)                  |
-| Racing Bulls | 0.995 | 0.40                 | Excellent detection                 |
-| Ferrari      | 0.788 | 0.40                 | Good detection                      |
-| Mercedes     | 0.995 | 0.50                 | Excellent detection                 |
-| McLaren      | 0.775 | 0.30                 | Lower threshold, distinctive livery |
-| Haas         | 0.995 | 0.40                 | Excellent detection                 |
-
-## 3. Video Processing Pipeline
-
-The video processing system handles frame-by-frame analysis, car detection, and tracking across frames to maintain consistent car identities.
-
-### 3.1 Frame Processing and Detection
-
-For each frame, the system:
-
-1. Resizes the frame to a standard processing size
-2. Applies YOLOv8 detection with appropriate thresholds
-3. Processes detection results to extract bounding boxes
-4. Assigns car identity through tracking algorithm
-5. Calculates gaps between detected cars
-
-```
-```
-
-### 3.2 Object Tracking System
-
-The tracking system maintains car identities across frames using position-based matching and classification history to improve stability.
-
-```
-```
-
-## 4. Gap Calculation Algorithm
-
-The gap calculation component is responsible for converting pixel distances into real-world measurements in both meters and time.
-
-### 4.1 Distance Calculation Method
-
-The system uses a scale-based approach leveraging the known dimensions of F1 cars (5.63 meters) to convert pixel distances to real-world measurements.
-
-```
-```
-
-### 4.2 Implementation Details
-
-The `calculate_gap` function determines the real-world gap between cars:
-
-1. Takes two car bounding boxes as input
-2. Calculates the center points of each box
-3. Computes the Euclidean distance between centers in pixels
-4. Uses the average width of the cars as a scaling factor
-5. Converts to real-world distance in meters
-6. Calculates time gap assuming 300 km/h (83.33 m/s) speed
-
-The implementation assumes that car width in pixels is proportional to its real-world size, enabling accurate scaling even with perspective changes.
-
-## 5. Data Extraction System
-
-The gap calculation system can operate in two modes:
-
-1. **Real-time visualization**: Processes video and shows gaps between cars with visual overlays
-2. **Gap data extraction**: Systematically samples frames to build a dataset of gaps
-
-### 5.1 Sampling Approach
-
-The data extraction mode samples frames at regular intervals (typically 10 seconds) to build a comprehensive dataset of gap evolution throughout a race.
-
-```
-```
-
-### 5.2 Output Format and Integration
-
-The gap data is exported as a CSV file with the following structure:
-
-| Column           | Description                            |
-| ---------------- | -------------------------------------- |
-| frame            | Frame number in video                  |
-| timestamp        | Time in seconds from start of video    |
-| car1\_id         | ID of the first car (closer to camera) |
-| car2\_id         | ID of the second car                   |
-| car1\_team       | Team classification of first car       |
-| car2\_team       | Team classification of second car      |
-| distance\_meters | Gap distance in meters                 |
-| gap\_seconds     | Gap time in seconds at 300 km/h        |
-
-This structured data feeds directly into the F1 Strategy Engine's gap analysis rules, providing critical information for race strategy decisions.
-
-## 6. Visualization Capabilities
-
-The system includes comprehensive visualization features that assist in verification and analysis:
-
-1. **Bounding boxes**: Color-coded by team
-2. **ID tracking**: Consistent identifiers for each car
-3. **Gap overlays**: Visual display of distance and time gaps
-4. **Classification confidence**: Display of detection confidence
-
-```
-```
-
-## 7. System Integration
-
-The gap calculation system integrates with the broader F1 Strategy Manager system by providing structured gap data that feeds into the expert rule system and gap analysis visualization.
-
-```
-```
-
-## 8. Limitations and Considerations
-
-- **Detection accuracy**: While the model achieves good overall performance, certain teams (Williams, Alpine) require higher thresholds due to classification challenges.
-- **Speed estimation**: Gap time calculations assume a constant speed of 300 km/h, which is a simplification.
-- **Perspective effects**: Distances can be less accurate when cars are far from the camera or in unusual orientations.
-- **Occlusion**: Partially visible cars may affect detection and measurement accuracy.
-
-These limitations are mitigated through the classification history system and team-specific thresholds.
-
-### On this page
-
-- [Vision-based Gap Calculation](#vision-based-gap-calculation.md)
-- [1. System Overview](#1-system-overview.md)
-- [2. YOLOv8 Model for Team Identification](#2-yolov8-model-for-team-identification.md)
-- [2.1 Model Architecture and Training](#21-model-architecture-and-training.md)
-- [2.2 Model Performance and Thresholds](#22-model-performance-and-thresholds.md)
-- [3. Video Processing Pipeline](#3-video-processing-pipeline.md)
-- [3.1 Frame Processing and Detection](#31-frame-processing-and-detection.md)
-- [3.2 Object Tracking System](#32-object-tracking-system.md)
-- [4. Gap Calculation Algorithm](#4-gap-calculation-algorithm.md)
-- [4.1 Distance Calculation Method](#41-distance-calculation-method.md)
-- [4.2 Implementation Details](#42-implementation-details.md)
-- [5. Data Extraction System](#5-data-extraction-system.md)
-- [5.1 Sampling Approach](#51-sampling-approach.md)
-- [5.2 Output Format and Integration](#52-output-format-and-integration.md)
-- [6. Visualization Capabilities](#6-visualization-capabilities.md)
-- [7. System Integration](#7-system-integration.md)
-- [8. Limitations and Considerations](#8-limitations-and-considerations.md)
-
----
-
-# NLP Pipeline
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# NLP Pipeline
-
-- [scripts/NLP\_radio\_processing/N01\_radio\_transcription.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N01_radio_transcription.ipynb)
-- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
-- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
-- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
-
-This document describes the Natural Language Processing (NLP) pipeline used in the F1 Strategy Manager system to analyze team radio communications. The pipeline extracts structured information from radio messages that can be used by the strategy engine to make informed race decisions. For information about how these insights are used in the expert system, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md).
-
-## Purpose and Scope
-
-The NLP pipeline processes Formula 1 team radio messages to extract:
-
-- Overall sentiment (positive, negative, neutral)
-- Communication intent (orders, information, questions, etc.)
-- Specific racing entities (actions, incidents, track conditions, etc.)
-
-The pipeline transforms unstructured audio or text into structured JSON data that can be directly used by the F1 Strategy Engine's rule system.
-
-## Pipeline Architecture
-
-### NLP Pipeline Flow
-
-```
-```
-
-The pipeline consists of four main components that can be used together or independently:
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-1. **Radio Transcription**: Converts audio files to text using Whisper model
-2. **Sentiment Analysis**: Classifies message sentiment using RoBERTa
-3. **Intent Classification**: Categorizes message purpose using RoBERTa
-4. **Named Entity Recognition**: Extracts specific entities using BERT
-
-These components are integrated into a unified pipeline that produces a standardized JSON output used by the expert system.
-
-## Radio Transcription Component
-
-The transcription component converts team radio audio files to text using OpenAI's Whisper model.
-
-### Architecture and Implementation
-
-```
-```
-
-The transcription component uses Whisper Turbo, a speech-to-text model that balances accuracy and performance. Key implementation details include:
-
-- **Model Size**: Turbo variant (809M parameters) optimized for speed
-- **Memory Usage**: \~6GB VRAM, using FP16 precision to reduce memory requirements
-- **Audio Processing**: Handles multiple audio formats (MP3, WAV, M4A, OGG)
-- **Batch Processing**: Can transcribe multiple files and maintain driver metadata
-
-Example transcription:
-
-```
-"Max, we've currently got yellows in turn 7. Ferrari in the wall, no? Yes, that's Charles stopped. 
-We are expecting the potential of an aborted start, but just keep to your protocol at the moment."
-```
-
-## Sentiment Analysis Component
-
-The sentiment analysis component classifies the emotional tone of radio messages into three categories: positive, negative, or neutral.
-
-### Model Architecture
-
-```
-```
-
-The sentiment analyzer uses a fine-tuned RoBERTa-base model trained on labeled F1 radio messages. Key details:
-
-- **Base Model**: RoBERTa with 125M parameters
-- **Fine-tuning**: Trained on \~500 labeled team radio messages
-- **Output**: 3-class classification with confidence score
-- **Integration**: Deployed within predict\_sentiment() function
-
-Example output:
-
-```
-{
-  "text": "Great move Oscar",
-  "sentiment": "positive",
-  "confidence": 59.62
-}
-```
-
-## Intent Classification Component
-
-The intent classification component identifies the communicative purpose of radio messages, categorizing them into functional types.
-
-### Intent Categories
-
-| Intent      | Description                           | Example                        |
-| ----------- | ------------------------------------- | ------------------------------ |
-| ORDER       | Direct instructions requiring action  | "Box this lap", "Push now"     |
-| INFORMATION | Factual updates about race conditions | "Hamilton is 2 seconds behind" |
-| PROBLEM     | Driver-reported issues                | "Losing grip on the rear"      |
-| WARNING     | Alerts about potential issues         | "Yellow flag in sector 2"      |
-| QUESTION    | Queries requiring driver input        | "How are the tyres feeling?"   |
-
-### Model Architecture
-
-```
-```
-
-The intent classifier uses a fine-tuned RoBERTa-large model with:
-
-- **Base Model**: RoBERTa Large (355M parameters)
-- **Fine-tuning**: Trained on manually labeled intent data
-- **Function**: predict\_intent() provides intent classification with confidence scores
-
-## Named Entity Recognition Component
-
-The Named Entity Recognition (NER) component extracts specific racing-related entities from radio messages, providing structured information about actions, situations, incidents, and more.
-
-### Entity Types
-
-```
-```
-
-The NER component processes text by:
-
-1. Tokenizing the input text
-2. Applying BERT-based token classification
-3. Converting token predictions to entity spans
-4. Formatting entities as a structured list
-
-Each entity is tagged with its type and the extracted text, enabling strategic analysis of specific racing elements.
-
-### BIO Tagging Approach
-
-The NER model uses BIO (Beginning-Inside-Outside) tagging to identify multi-word entities:
-
-- **B-** tags mark the first word of an entity (e.g., B-ACTION)
-- **I-** tags mark words continuing an entity (e.g., I-ACTION)
-- **O** tags mark words not part of any entity
-
-Example BIO tagging:
-
-```
-"Max,"            -> O
-"we've"           -> B-SITUATION
-"currently"       -> I-SITUATION
-"got"             -> I-SITUATION
-"yellows"         -> I-SITUATION
-"in"              -> I-SITUATION
-"turn"            -> I-SITUATION
-"7."              -> I-SITUATION
-"Ferrari"         -> B-INCIDENT
-"in"              -> I-INCIDENT
-"the"             -> I-INCIDENT
-"wall,"           -> I-INCIDENT
-```
-
-## Pipeline Integration
-
-The pipeline components are integrated into a unified analysis system that can process either audio or text input and produce standardized JSON output.
-
-### Integrated Pipeline Architecture
-
-```
-```
-
-The integrated pipeline:
-
-1. Loads all three models (sentiment, intent, NER)
-2. Processes input through each model in parallel
-3. Combines predictions into a standardized format
-4. Outputs structured JSON with timestamp
-
-### Standardized JSON Output
-
-The pipeline produces a JSON structure that captures all aspects of radio message analysis:
-
-```
-```
-
-This structured output is stored with timestamps and can be directly consumed by the F1 Strategy Engine to inform race decisions.
-
-## Usage and Integration with Strategy Engine
-
-The NLP pipeline's output is designed to integrate seamlessly with the F1 Strategy Engine as `RadioFact` objects. These facts are used by the expert system to trigger rules based on radio communications.
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-### Data Flow to Expert System
-
-```
-```
-
-The expert system uses the structured radio analysis to:
-
-- Identify driver complaints about tires or car handling
-- Detect weather changes reported via radio
-- Monitor competitor strategies mentioned in communications
-- Combine radio insights with telemetry data for comprehensive race strategy
-
-The NLP pipeline acts as a crucial bridge between unstructured communication and actionable race strategy intelligence.
-
-### On this page
-
-- [NLP Pipeline](#nlp-pipeline.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [Pipeline Architecture](#pipeline-architecture.md)
-- [NLP Pipeline Flow](#nlp-pipeline-flow.md)
-- [Radio Transcription Component](#radio-transcription-component.md)
-- [Architecture and Implementation](#architecture-and-implementation.md)
-- [Sentiment Analysis Component](#sentiment-analysis-component.md)
-- [Model Architecture](#model-architecture.md)
-- [Intent Classification Component](#intent-classification-component.md)
-- [Intent Categories](#intent-categories.md)
-- [Model Architecture](#model-architecture-1.md)
-- [Named Entity Recognition Component](#named-entity-recognition-component.md)
-- [Entity Types](#entity-types.md)
-- [BIO Tagging Approach](#bio-tagging-approach.md)
-- [Pipeline Integration](#pipeline-integration.md)
-- [Integrated Pipeline Architecture](#integrated-pipeline-architecture.md)
-- [Standardized JSON Output](#standardized-json-output.md)
-- [Usage and Integration with Strategy Engine](#usage-and-integration-with-strategy-engine.md)
-- [Data Flow to Expert System](#data-flow-to-expert-system.md)
-
----
-
 # Tire Degradation Modeling
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -7108,6 +6279,598 @@ This module represents a critical component in the F1 Strategy Manager's ability
 - [Integration with Expert System](#integration-with-expert-system.md)
 - [Real-time Prediction for Strategy Decisions](#real-time-prediction-for-strategy-decisions.md)
 - [Conclusion](#conclusion.md)
+
+---
+
+# Time Predictions View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Time Predictions View
+
+- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
+- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
+- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
+- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
+- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
+- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
+
+For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
+
+## Purpose
+
+This component allows race strategists to:
+
+1. Visualize predicted vs. actual lap times for any driver
+2. Evaluate prediction accuracy through error metrics
+3. Identify laps with significant prediction errors
+4. Understand performance trends to inform strategy decisions
+
+## Component Architecture
+
+The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
+
+```
+```
+
+## Core Implementation
+
+The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
+
+```
+```
+
+## Visualization Components
+
+The Time Predictions View generates three main visual elements:
+
+### 1. Mean Absolute Error (MAE) Metric
+
+A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
+
+```
+```
+
+### 2. Top Errors Table
+
+A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
+
+| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
+| --- | ------------- | ------------------ | -------------- |
+| 24  | 84.234        | 85.012             | 0.778          |
+| 42  | 85.121        | 84.452             | 0.669          |
+| 18  | 83.998        | 84.567             | 0.569          |
+| 36  | 85.765        | 85.254             | 0.511          |
+| 11  | 84.321        | 84.789             | 0.468          |
+
+### 3. Comparison Chart
+
+An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
+
+```
+```
+
+## Data Requirements
+
+For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
+
+| Column           | Description              | Type            |
+| ---------------- | ------------------------ | --------------- |
+| DriverNumber     | Car number of the driver | integer         |
+| LapNumber        | Sequential lap number    | integer         |
+| LapTime          | Actual recorded lap time | float (seconds) |
+| PredictedLapTime | Model-predicted lap time | float (seconds) |
+
+The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
+
+## Prediction Model Integration
+
+The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
+
+```
+```
+
+Key features used for prediction include:
+
+- Tire compound and age
+- Speed at various track segments
+- Historical data from previous laps
+- Sequential features capturing trends
+
+## Integration with Other Views
+
+The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
+
+```
+```
+
+The prediction data can also be included in strategy reports via the report export functionality.
+
+## Practical Usage
+
+When using the Time Predictions View:
+
+1. Select a driver from the dashboard
+2. The view automatically filters prediction data for that driver
+3. Review the MAE to assess overall prediction quality
+4. Examine the top errors table to identify specific problematic laps
+5. Analyze the comparison chart to detect patterns or trends in performance
+6. Use these insights to inform race strategy decisions
+
+The view is particularly valuable for:
+
+- Validating the prediction model's reliability
+- Understanding how different race conditions affect performance
+- Identifying unexpected performance changes that may require strategy adjustments
+- Providing data-driven support for strategic decisions
+
+### On this page
+
+- [Time Predictions View](#time-predictions-view.md)
+- [Purpose](#purpose.md)
+- [Component Architecture](#component-architecture.md)
+- [Core Implementation](#core-implementation.md)
+- [Visualization Components](#visualization-components.md)
+- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
+- [2. Top Errors Table](#2-top-errors-table.md)
+- [3. Comparison Chart](#3-comparison-chart.md)
+- [Data Requirements](#data-requirements.md)
+- [Prediction Model Integration](#prediction-model-integration.md)
+- [Integration with Other Views](#integration-with-other-views.md)
+- [Practical Usage](#practical-usage.md)
+
+---
+
+# NLP Pipeline
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# NLP Pipeline
+
+- [scripts/NLP\_radio\_processing/N01\_radio\_transcription.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N01_radio_transcription.ipynb)
+- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
+- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
+- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
+
+This document describes the Natural Language Processing (NLP) pipeline used in the F1 Strategy Manager system to analyze team radio communications. The pipeline extracts structured information from radio messages that can be used by the strategy engine to make informed race decisions. For information about how these insights are used in the expert system, see [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md).
+
+## Purpose and Scope
+
+The NLP pipeline processes Formula 1 team radio messages to extract:
+
+- Overall sentiment (positive, negative, neutral)
+- Communication intent (orders, information, questions, etc.)
+- Specific racing entities (actions, incidents, track conditions, etc.)
+
+The pipeline transforms unstructured audio or text into structured JSON data that can be directly used by the F1 Strategy Engine's rule system.
+
+## Pipeline Architecture
+
+### NLP Pipeline Flow
+
+```
+```
+
+The pipeline consists of four main components that can be used together or independently:
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+1. **Radio Transcription**: Converts audio files to text using Whisper model
+2. **Sentiment Analysis**: Classifies message sentiment using RoBERTa
+3. **Intent Classification**: Categorizes message purpose using RoBERTa
+4. **Named Entity Recognition**: Extracts specific entities using BERT
+
+These components are integrated into a unified pipeline that produces a standardized JSON output used by the expert system.
+
+## Radio Transcription Component
+
+The transcription component converts team radio audio files to text using OpenAI's Whisper model.
+
+### Architecture and Implementation
+
+```
+```
+
+The transcription component uses Whisper Turbo, a speech-to-text model that balances accuracy and performance. Key implementation details include:
+
+- **Model Size**: Turbo variant (809M parameters) optimized for speed
+- **Memory Usage**: \~6GB VRAM, using FP16 precision to reduce memory requirements
+- **Audio Processing**: Handles multiple audio formats (MP3, WAV, M4A, OGG)
+- **Batch Processing**: Can transcribe multiple files and maintain driver metadata
+
+Example transcription:
+
+```
+"Max, we've currently got yellows in turn 7. Ferrari in the wall, no? Yes, that's Charles stopped. 
+We are expecting the potential of an aborted start, but just keep to your protocol at the moment."
+```
+
+## Sentiment Analysis Component
+
+The sentiment analysis component classifies the emotional tone of radio messages into three categories: positive, negative, or neutral.
+
+### Model Architecture
+
+```
+```
+
+The sentiment analyzer uses a fine-tuned RoBERTa-base model trained on labeled F1 radio messages. Key details:
+
+- **Base Model**: RoBERTa with 125M parameters
+- **Fine-tuning**: Trained on \~500 labeled team radio messages
+- **Output**: 3-class classification with confidence score
+- **Integration**: Deployed within predict\_sentiment() function
+
+Example output:
+
+```
+{
+  "text": "Great move Oscar",
+  "sentiment": "positive",
+  "confidence": 59.62
+}
+```
+
+## Intent Classification Component
+
+The intent classification component identifies the communicative purpose of radio messages, categorizing them into functional types.
+
+### Intent Categories
+
+| Intent      | Description                           | Example                        |
+| ----------- | ------------------------------------- | ------------------------------ |
+| ORDER       | Direct instructions requiring action  | "Box this lap", "Push now"     |
+| INFORMATION | Factual updates about race conditions | "Hamilton is 2 seconds behind" |
+| PROBLEM     | Driver-reported issues                | "Losing grip on the rear"      |
+| WARNING     | Alerts about potential issues         | "Yellow flag in sector 2"      |
+| QUESTION    | Queries requiring driver input        | "How are the tyres feeling?"   |
+
+### Model Architecture
+
+```
+```
+
+The intent classifier uses a fine-tuned RoBERTa-large model with:
+
+- **Base Model**: RoBERTa Large (355M parameters)
+- **Fine-tuning**: Trained on manually labeled intent data
+- **Function**: predict\_intent() provides intent classification with confidence scores
+
+## Named Entity Recognition Component
+
+The Named Entity Recognition (NER) component extracts specific racing-related entities from radio messages, providing structured information about actions, situations, incidents, and more.
+
+### Entity Types
+
+```
+```
+
+The NER component processes text by:
+
+1. Tokenizing the input text
+2. Applying BERT-based token classification
+3. Converting token predictions to entity spans
+4. Formatting entities as a structured list
+
+Each entity is tagged with its type and the extracted text, enabling strategic analysis of specific racing elements.
+
+### BIO Tagging Approach
+
+The NER model uses BIO (Beginning-Inside-Outside) tagging to identify multi-word entities:
+
+- **B-** tags mark the first word of an entity (e.g., B-ACTION)
+- **I-** tags mark words continuing an entity (e.g., I-ACTION)
+- **O** tags mark words not part of any entity
+
+Example BIO tagging:
+
+```
+"Max,"            -> O
+"we've"           -> B-SITUATION
+"currently"       -> I-SITUATION
+"got"             -> I-SITUATION
+"yellows"         -> I-SITUATION
+"in"              -> I-SITUATION
+"turn"            -> I-SITUATION
+"7."              -> I-SITUATION
+"Ferrari"         -> B-INCIDENT
+"in"              -> I-INCIDENT
+"the"             -> I-INCIDENT
+"wall,"           -> I-INCIDENT
+```
+
+## Pipeline Integration
+
+The pipeline components are integrated into a unified analysis system that can process either audio or text input and produce standardized JSON output.
+
+### Integrated Pipeline Architecture
+
+```
+```
+
+The integrated pipeline:
+
+1. Loads all three models (sentiment, intent, NER)
+2. Processes input through each model in parallel
+3. Combines predictions into a standardized format
+4. Outputs structured JSON with timestamp
+
+### Standardized JSON Output
+
+The pipeline produces a JSON structure that captures all aspects of radio message analysis:
+
+```
+```
+
+This structured output is stored with timestamps and can be directly consumed by the F1 Strategy Engine to inform race decisions.
+
+## Usage and Integration with Strategy Engine
+
+The NLP pipeline's output is designed to integrate seamlessly with the F1 Strategy Engine as `RadioFact` objects. These facts are used by the expert system to trigger rules based on radio communications.
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+### Data Flow to Expert System
+
+```
+```
+
+The expert system uses the structured radio analysis to:
+
+- Identify driver complaints about tires or car handling
+- Detect weather changes reported via radio
+- Monitor competitor strategies mentioned in communications
+- Combine radio insights with telemetry data for comprehensive race strategy
+
+The NLP pipeline acts as a crucial bridge between unstructured communication and actionable race strategy intelligence.
+
+### On this page
+
+- [NLP Pipeline](#nlp-pipeline.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [Pipeline Architecture](#pipeline-architecture.md)
+- [NLP Pipeline Flow](#nlp-pipeline-flow.md)
+- [Radio Transcription Component](#radio-transcription-component.md)
+- [Architecture and Implementation](#architecture-and-implementation.md)
+- [Sentiment Analysis Component](#sentiment-analysis-component.md)
+- [Model Architecture](#model-architecture.md)
+- [Intent Classification Component](#intent-classification-component.md)
+- [Intent Categories](#intent-categories.md)
+- [Model Architecture](#model-architecture-1.md)
+- [Named Entity Recognition Component](#named-entity-recognition-component.md)
+- [Entity Types](#entity-types.md)
+- [BIO Tagging Approach](#bio-tagging-approach.md)
+- [Pipeline Integration](#pipeline-integration.md)
+- [Integrated Pipeline Architecture](#integrated-pipeline-architecture.md)
+- [Standardized JSON Output](#standardized-json-output.md)
+- [Usage and Integration with Strategy Engine](#usage-and-integration-with-strategy-engine.md)
+- [Data Flow to Expert System](#data-flow-to-expert-system.md)
 
 ---
 
@@ -7651,7 +7414,7 @@ For live audio feeds, the system can directly transcribe radio messages using Wh
 
 ---
 
-# Named Entity Recognition
+# Vision-based Gap Calculation
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 
@@ -7718,253 +7481,173 @@ graph TD
     F --> J[Strategy Recommendations]
 ```
 
-# Named Entity Recognition
+# Vision-based Gap Calculation
 
-- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
-- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
-- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
+- [scripts/YOLO\_fine\_tune.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/YOLO_fine_tune.ipynb)
+- [scripts/gap\_calculation.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/gap_calculation.ipynb)
+- [scripts/yolo11n.pt](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/yolo11n.pt)
 
-This document details the Named Entity Recognition (NER) component of the F1 Strategy Manager's Natural Language Processing pipeline. The NER system extracts structured information from team radio communications, identifying key racing concepts such as actions, track conditions, and strategic instructions. This structured data enables the expert system to make informed strategy decisions based on radio communications.
+This document explains the computer vision system used to accurately calculate gaps between Formula 1 cars from video footage. The system leverages YOLOv8 object detection to identify cars and their teams, then calculates real-world distances and time gaps to support strategic decision-making. This data feeds into the gap analysis rules covered in [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md) and the gap analysis view described in [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md).
 
-For information about the overall NLP pipeline, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md), and for details on other components like sentiment analysis and intent classification, see [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md).
+## 1. System Overview
 
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-## 1. Overview and Purpose
-
-The Named Entity Recognition system identifies and extracts domain-specific entities from Formula 1 team radio messages. While traditional NER systems focus on general entities like people and locations, our custom F1 NER system recognizes racing-specific concepts such as track conditions, pit call instructions, and technical issues.
+The gap calculation system processes F1 race footage to extract real-time information about the relative positions of cars on track. This information is crucial for identifying undercut opportunities, defensive positioning, and overall race progress.
 
 ```
 ```
 
-## 2. Entity Types
+## 2. YOLOv8 Model for Team Identification
 
-The F1 NER system recognizes nine domain-specific entity types, each capturing critical information for race strategy:
+The system uses a customized YOLOv8 model specifically fine-tuned to identify all 10 Formula 1 teams. This model is essential for tracking cars and ensuring gap measurements are accurate and meaningful by identifying which teams are involved.
 
-| Entity Type           | Description                          | Example                                |
-| --------------------- | ------------------------------------ | -------------------------------------- |
-| ACTION                | Direct commands or actions           | "push now", "follow my instruction"    |
-| SITUATION             | Racing context or circumstances      | "Hamilton is 2 seconds behind"         |
-| INCIDENT              | Accidents or on-track events         | "Ferrari in the wall"                  |
-| STRATEGY\_INSTRUCTION | Strategic directives                 | "We're looking at Plan B"              |
-| POSITION\_CHANGE      | References to overtakes or positions | "You're P4", "gaining on Verstappen"   |
-| PIT\_CALL             | Specific pit stop instructions       | "Box this lap"                         |
-| TRACK\_CONDITION      | Mentions of track state              | "yellows in turn 7", "track is drying" |
-| TECHNICAL\_ISSUE      | Car-related problems                 | "losing grip on the rear"              |
-| WEATHER               | Weather conditions                   | "rain expected in 5 minutes"           |
+### 2.1 Model Architecture and Training
 
-## 3. Technical Implementation
-
-The NER component implements a fine-tuned BERT model customized for the F1 domain with a BIO (Beginning-Inside-Outside) tagging scheme.
-
-### 3.1 BIO Tagging Approach
-
-The NER system uses BIO tagging, a standard approach in sequence labeling:
-
-- **B-**: Marks the Beginning of an entity
-- **I-**: Marks the Inside (continuation) of an entity
-- **O**: Marks tokens Outside any entity
-
-For example, the message "Ferrari in the wall, no? Yes, that's Charles stopped" would be tagged as:
-
-| Word    | Tag        |
-| ------- | ---------- |
-| Ferrari | B-INCIDENT |
-| in      | I-INCIDENT |
-| the     | I-INCIDENT |
-| wall    | I-INCIDENT |
-| ,       | O          |
-| no      | O          |
-| ?       | O          |
-| Yes     | O          |
-| ,       | O          |
-| that's  | B-INCIDENT |
-| Charles | I-INCIDENT |
-| stopped | I-INCIDENT |
-
-### 3.2 Model Architecture
-
-The NER system uses a BERT-based token classification model:
+The model was fine-tuned from YOLOv8m (medium) base architecture with customized hyperparameters to optimize for F1 car detection. Special attention was given to teams with similar liveries that were prone to misclassification.
 
 ```
 ```
 
-The technical components include:
+### 2.2 Model Performance and Thresholds
 
-1. **Base Model**: BERT-large-cased-finetuned-conll03-english
-2. **Customization**: Fine-tuned on annotated F1 radio communications
-3. **Output Layer**: 19 output classes (B- and I- for each of the 9 entity types, plus O)
-4. **Training Approach**: Focused fine-tuning with class weights to handle entity imbalance
+The model achieves an overall mAP50 of 0.815 with varying performance across teams. To handle teams with poorer detection reliability, team-specific confidence thresholds were implemented.
 
-## 4. Data Processing Pipeline
+| Team         | mAP50 | Confidence Threshold | Notes                               |
+| ------------ | ----- | -------------------- | ----------------------------------- |
+| Williams     | 0.450 | 0.90                 | Requires very high threshold        |
+| Alpine       | 0.811 | 0.90                 | Requires very high threshold        |
+| Kick Sauber  | 0.710 | 0.40                 | Lower recall (0.5)                  |
+| Racing Bulls | 0.995 | 0.40                 | Excellent detection                 |
+| Ferrari      | 0.788 | 0.40                 | Good detection                      |
+| Mercedes     | 0.995 | 0.50                 | Excellent detection                 |
+| McLaren      | 0.775 | 0.30                 | Lower threshold, distinctive livery |
+| Haas         | 0.995 | 0.40                 | Excellent detection                 |
 
-The NER system transforms raw text into structured entity data through several processing steps:
+## 3. Video Processing Pipeline
 
-```
-```
+The video processing system handles frame-by-frame analysis, car detection, and tracking across frames to maintain consistent car identities.
 
-Key steps in the process:
+### 3.1 Frame Processing and Detection
 
-1. **Tokenization**: The raw text is tokenized using BERT's WordPiece tokenizer
-2. **Prediction**: Tokens are processed through the model to predict BIO tags
-3. **Entity Extraction**: Consecutive tokens with matching entity types are combined
-4. **Structured Output**: Entities are formatted into a JSON structure for the expert system
+For each frame, the system:
 
-## 5. Integration with NLP Pipeline
-
-The NER component is integrated with sentiment analysis and intent classification to provide comprehensive understanding of radio messages:
-
-```
-```
-
-The pipeline outputs a standardized JSON format including:
-
-- Original message text
-- Sentiment classification (positive, negative, neutral)
-- Intent classification (ORDER, INFORMATION, QUESTION, etc.)
-- Extracted entities with their types
-
-## 6. Example Output
-
-Here's an example of a processed radio message showing the full pipeline output:
+1. Resizes the frame to a standard processing size
+2. Applies YOLOv8 detection with appropriate thresholds
+3. Processes detection results to extract bounding boxes
+4. Assigns car identity through tracking algorithm
+5. Calculates gaps between detected cars
 
 ```
 ```
 
-This structured output enables the expert system to understand:
+### 3.2 Object Tracking System
 
-- The message contains a pit stop instruction (ORDER intent)
-- The emotional tone is neutral
-- There are specific actions (box), pit instructions (this lap for softs), and a situational update (Hamilton is catching up)
-
-## 7. From NER to Strategy Decisions
-
-The NER-extracted entities directly inform strategic decision-making in the expert system:
+The tracking system maintains car identities across frames using position-based matching and classification history to improve stability.
 
 ```
 ```
 
-Examples of how NER-extracted information influences strategy:
+## 4. Gap Calculation Algorithm
 
-- **PIT\_CALL entities**: Trigger pit stop preparation rules
-- **TRACK\_CONDITION entities**: Activate weather strategy adjustment rules
-- **TECHNICAL\_ISSUE entities**: Inform tire management or defensive driving recommendations
-- **POSITION\_CHANGE entities**: Update race situation awareness for overtake opportunities
+The gap calculation component is responsible for converting pixel distances into real-world measurements in both meters and time.
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
+### 4.1 Distance Calculation Method
 
-## 8. Implementation Details
-
-The F1 NER system is implemented using the following key technologies and patterns:
-
-1. **Data Preparation**:
-
-   - Character-span annotation to BIO tag conversion
-   - Custom tokenization handling for BERT model
-
-2. **Model Configuration**:
-
-   - BertForTokenClassification with custom classification head
-   - Entity-specific class weighting to handle imbalance
-
-3. **Inference Functions**:
-
-   - `analyze_f1_radio()`: Main function for entity extraction
-   - Custom post-processing to merge BIO tags into entities
-
-4. **Integration Interface**:
-
-   - Module organization: `NLP_utils/N05_ner_models.py`
-   - Integration point: `analyze_radio_message()` in N06\_model\_merging.py
-
-## 9. Usage in the Strategy System
-
-The structured entity information from the NER component is consumed by the F1 Strategy Engine as `RadioFact` objects, which trigger specific rules in the expert system:
+The system uses a scale-based approach leveraging the known dimensions of F1 cars (5.63 meters) to convert pixel distances to real-world measurements.
 
 ```
 ```
 
-The NER results inform strategic decisions such as:
+### 4.2 Implementation Details
 
-- When to pit based on weather changes mentioned in radio
-- How to respond to technical issues reported by the driver
-- Adjusting race tactics based on incidents or track conditions
-- Monitoring competitor strategies mentioned in radio communications
+The `calculate_gap` function determines the real-world gap between cars:
+
+1. Takes two car bounding boxes as input
+2. Calculates the center points of each box
+3. Computes the Euclidean distance between centers in pixels
+4. Uses the average width of the cars as a scaling factor
+5. Converts to real-world distance in meters
+6. Calculates time gap assuming 300 km/h (83.33 m/s) speed
+
+The implementation assumes that car width in pixels is proportional to its real-world size, enabling accurate scaling even with perspective changes.
+
+## 5. Data Extraction System
+
+The gap calculation system can operate in two modes:
+
+1. **Real-time visualization**: Processes video and shows gaps between cars with visual overlays
+2. **Gap data extraction**: Systematically samples frames to build a dataset of gaps
+
+### 5.1 Sampling Approach
+
+The data extraction mode samples frames at regular intervals (typically 10 seconds) to build a comprehensive dataset of gap evolution throughout a race.
+
+```
+```
+
+### 5.2 Output Format and Integration
+
+The gap data is exported as a CSV file with the following structure:
+
+| Column           | Description                            |
+| ---------------- | -------------------------------------- |
+| frame            | Frame number in video                  |
+| timestamp        | Time in seconds from start of video    |
+| car1\_id         | ID of the first car (closer to camera) |
+| car2\_id         | ID of the second car                   |
+| car1\_team       | Team classification of first car       |
+| car2\_team       | Team classification of second car      |
+| distance\_meters | Gap distance in meters                 |
+| gap\_seconds     | Gap time in seconds at 300 km/h        |
+
+This structured data feeds directly into the F1 Strategy Engine's gap analysis rules, providing critical information for race strategy decisions.
+
+## 6. Visualization Capabilities
+
+The system includes comprehensive visualization features that assist in verification and analysis:
+
+1. **Bounding boxes**: Color-coded by team
+2. **ID tracking**: Consistent identifiers for each car
+3. **Gap overlays**: Visual display of distance and time gaps
+4. **Classification confidence**: Display of detection confidence
+
+```
+```
+
+## 7. System Integration
+
+The gap calculation system integrates with the broader F1 Strategy Manager system by providing structured gap data that feeds into the expert rule system and gap analysis visualization.
+
+```
+```
+
+## 8. Limitations and Considerations
+
+- **Detection accuracy**: While the model achieves good overall performance, certain teams (Williams, Alpine) require higher thresholds due to classification challenges.
+- **Speed estimation**: Gap time calculations assume a constant speed of 300 km/h, which is a simplification.
+- **Perspective effects**: Distances can be less accurate when cars are far from the camera or in unusual orientations.
+- **Occlusion**: Partially visible cars may affect detection and measurement accuracy.
+
+These limitations are mitigated through the classification history system and team-specific thresholds.
 
 ### On this page
 
-- [Named Entity Recognition](#named-entity-recognition.md)
-- [1. Overview and Purpose](#1-overview-and-purpose.md)
-- [2. Entity Types](#2-entity-types.md)
-- [3. Technical Implementation](#3-technical-implementation.md)
-- [3.1 BIO Tagging Approach](#31-bio-tagging-approach.md)
-- [3.2 Model Architecture](#32-model-architecture.md)
-- [4. Data Processing Pipeline](#4-data-processing-pipeline.md)
-- [5. Integration with NLP Pipeline](#5-integration-with-nlp-pipeline.md)
-- [6. Example Output](#6-example-output.md)
-- [7. From NER to Strategy Decisions](#7-from-ner-to-strategy-decisions.md)
-- [8. Implementation Details](#8-implementation-details.md)
-- [9. Usage in the Strategy System](#9-usage-in-the-strategy-system.md)
+- [Vision-based Gap Calculation](#vision-based-gap-calculation.md)
+- [1. System Overview](#1-system-overview.md)
+- [2. YOLOv8 Model for Team Identification](#2-yolov8-model-for-team-identification.md)
+- [2.1 Model Architecture and Training](#21-model-architecture-and-training.md)
+- [2.2 Model Performance and Thresholds](#22-model-performance-and-thresholds.md)
+- [3. Video Processing Pipeline](#3-video-processing-pipeline.md)
+- [3.1 Frame Processing and Detection](#31-frame-processing-and-detection.md)
+- [3.2 Object Tracking System](#32-object-tracking-system.md)
+- [4. Gap Calculation Algorithm](#4-gap-calculation-algorithm.md)
+- [4.1 Distance Calculation Method](#41-distance-calculation-method.md)
+- [4.2 Implementation Details](#42-implementation-details.md)
+- [5. Data Extraction System](#5-data-extraction-system.md)
+- [5.1 Sampling Approach](#51-sampling-approach.md)
+- [5.2 Output Format and Integration](#52-output-format-and-integration.md)
+- [6. Visualization Capabilities](#6-visualization-capabilities.md)
+- [7. System Integration](#7-system-integration.md)
+- [8. Limitations and Considerations](#8-limitations-and-considerations.md)
 
 ---
 
@@ -8501,6 +8184,323 @@ These characteristics make the Expert System an ideal complement to the machine 
 - [Expert System Implementation and Integration](#expert-system-implementation-and-integration.md)
 - [Strategic Actions and Prioritization](#strategic-actions-and-prioritization.md)
 - [Benefits of the Expert System Approach](#benefits-of-the-expert-system-approach.md)
+
+---
+
+# Named Entity Recognition
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Named Entity Recognition
+
+- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
+- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
+- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
+
+This document details the Named Entity Recognition (NER) component of the F1 Strategy Manager's Natural Language Processing pipeline. The NER system extracts structured information from team radio communications, identifying key racing concepts such as actions, track conditions, and strategic instructions. This structured data enables the expert system to make informed strategy decisions based on radio communications.
+
+For information about the overall NLP pipeline, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md), and for details on other components like sentiment analysis and intent classification, see [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md).
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+## 1. Overview and Purpose
+
+The Named Entity Recognition system identifies and extracts domain-specific entities from Formula 1 team radio messages. While traditional NER systems focus on general entities like people and locations, our custom F1 NER system recognizes racing-specific concepts such as track conditions, pit call instructions, and technical issues.
+
+```
+```
+
+## 2. Entity Types
+
+The F1 NER system recognizes nine domain-specific entity types, each capturing critical information for race strategy:
+
+| Entity Type           | Description                          | Example                                |
+| --------------------- | ------------------------------------ | -------------------------------------- |
+| ACTION                | Direct commands or actions           | "push now", "follow my instruction"    |
+| SITUATION             | Racing context or circumstances      | "Hamilton is 2 seconds behind"         |
+| INCIDENT              | Accidents or on-track events         | "Ferrari in the wall"                  |
+| STRATEGY\_INSTRUCTION | Strategic directives                 | "We're looking at Plan B"              |
+| POSITION\_CHANGE      | References to overtakes or positions | "You're P4", "gaining on Verstappen"   |
+| PIT\_CALL             | Specific pit stop instructions       | "Box this lap"                         |
+| TRACK\_CONDITION      | Mentions of track state              | "yellows in turn 7", "track is drying" |
+| TECHNICAL\_ISSUE      | Car-related problems                 | "losing grip on the rear"              |
+| WEATHER               | Weather conditions                   | "rain expected in 5 minutes"           |
+
+## 3. Technical Implementation
+
+The NER component implements a fine-tuned BERT model customized for the F1 domain with a BIO (Beginning-Inside-Outside) tagging scheme.
+
+### 3.1 BIO Tagging Approach
+
+The NER system uses BIO tagging, a standard approach in sequence labeling:
+
+- **B-**: Marks the Beginning of an entity
+- **I-**: Marks the Inside (continuation) of an entity
+- **O**: Marks tokens Outside any entity
+
+For example, the message "Ferrari in the wall, no? Yes, that's Charles stopped" would be tagged as:
+
+| Word    | Tag        |
+| ------- | ---------- |
+| Ferrari | B-INCIDENT |
+| in      | I-INCIDENT |
+| the     | I-INCIDENT |
+| wall    | I-INCIDENT |
+| ,       | O          |
+| no      | O          |
+| ?       | O          |
+| Yes     | O          |
+| ,       | O          |
+| that's  | B-INCIDENT |
+| Charles | I-INCIDENT |
+| stopped | I-INCIDENT |
+
+### 3.2 Model Architecture
+
+The NER system uses a BERT-based token classification model:
+
+```
+```
+
+The technical components include:
+
+1. **Base Model**: BERT-large-cased-finetuned-conll03-english
+2. **Customization**: Fine-tuned on annotated F1 radio communications
+3. **Output Layer**: 19 output classes (B- and I- for each of the 9 entity types, plus O)
+4. **Training Approach**: Focused fine-tuning with class weights to handle entity imbalance
+
+## 4. Data Processing Pipeline
+
+The NER system transforms raw text into structured entity data through several processing steps:
+
+```
+```
+
+Key steps in the process:
+
+1. **Tokenization**: The raw text is tokenized using BERT's WordPiece tokenizer
+2. **Prediction**: Tokens are processed through the model to predict BIO tags
+3. **Entity Extraction**: Consecutive tokens with matching entity types are combined
+4. **Structured Output**: Entities are formatted into a JSON structure for the expert system
+
+## 5. Integration with NLP Pipeline
+
+The NER component is integrated with sentiment analysis and intent classification to provide comprehensive understanding of radio messages:
+
+```
+```
+
+The pipeline outputs a standardized JSON format including:
+
+- Original message text
+- Sentiment classification (positive, negative, neutral)
+- Intent classification (ORDER, INFORMATION, QUESTION, etc.)
+- Extracted entities with their types
+
+## 6. Example Output
+
+Here's an example of a processed radio message showing the full pipeline output:
+
+```
+```
+
+This structured output enables the expert system to understand:
+
+- The message contains a pit stop instruction (ORDER intent)
+- The emotional tone is neutral
+- There are specific actions (box), pit instructions (this lap for softs), and a situational update (Hamilton is catching up)
+
+## 7. From NER to Strategy Decisions
+
+The NER-extracted entities directly inform strategic decision-making in the expert system:
+
+```
+```
+
+Examples of how NER-extracted information influences strategy:
+
+- **PIT\_CALL entities**: Trigger pit stop preparation rules
+- **TRACK\_CONDITION entities**: Activate weather strategy adjustment rules
+- **TECHNICAL\_ISSUE entities**: Inform tire management or defensive driving recommendations
+- **POSITION\_CHANGE entities**: Update race situation awareness for overtake opportunities
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+## 8. Implementation Details
+
+The F1 NER system is implemented using the following key technologies and patterns:
+
+1. **Data Preparation**:
+
+   - Character-span annotation to BIO tag conversion
+   - Custom tokenization handling for BERT model
+
+2. **Model Configuration**:
+
+   - BertForTokenClassification with custom classification head
+   - Entity-specific class weighting to handle imbalance
+
+3. **Inference Functions**:
+
+   - `analyze_f1_radio()`: Main function for entity extraction
+   - Custom post-processing to merge BIO tags into entities
+
+4. **Integration Interface**:
+
+   - Module organization: `NLP_utils/N05_ner_models.py`
+   - Integration point: `analyze_radio_message()` in N06\_model\_merging.py
+
+## 9. Usage in the Strategy System
+
+The structured entity information from the NER component is consumed by the F1 Strategy Engine as `RadioFact` objects, which trigger specific rules in the expert system:
+
+```
+```
+
+The NER results inform strategic decisions such as:
+
+- When to pit based on weather changes mentioned in radio
+- How to respond to technical issues reported by the driver
+- Adjusting race tactics based on incidents or track conditions
+- Monitoring competitor strategies mentioned in radio communications
+
+### On this page
+
+- [Named Entity Recognition](#named-entity-recognition.md)
+- [1. Overview and Purpose](#1-overview-and-purpose.md)
+- [2. Entity Types](#2-entity-types.md)
+- [3. Technical Implementation](#3-technical-implementation.md)
+- [3.1 BIO Tagging Approach](#31-bio-tagging-approach.md)
+- [3.2 Model Architecture](#32-model-architecture.md)
+- [4. Data Processing Pipeline](#4-data-processing-pipeline.md)
+- [5. Integration with NLP Pipeline](#5-integration-with-nlp-pipeline.md)
+- [6. Example Output](#6-example-output.md)
+- [7. From NER to Strategy Decisions](#7-from-ner-to-strategy-decisions.md)
+- [8. Implementation Details](#8-implementation-details.md)
+- [9. Usage in the Strategy System](#9-usage-in-the-strategy-system.md)
 
 ---
 
@@ -9135,638 +9135,6 @@ When implementing or extending the Gap Analysis Rules system, consider these key
 
 ---
 
-# Radio Message Rules
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Radio Message Rules
-
-- [scripts/IS\_agent/N03\_lap\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N03_lap_time_rules.ipynb)
-- [scripts/IS\_agent/N04\_nlp\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N04_nlp_rules.ipynb)
-- [scripts/IS\_agent/utils/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N03_lap_time_rules.py)
-- [scripts/IS\_agent/utils/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N04_nlp_rules.py)
-- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
-- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
-- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
-
-This page documents the radio message rules component of the F1 Strategy Manager system. These rules analyze natural language communications from team radio to generate strategic recommendations. For information about other rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), or the complete [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
-
-## 1. Overview
-
-The Radio Message Rules subsystem leverages Natural Language Processing (NLP) to extract valuable strategic information from team radio communications. This component connects the qualitative driver and team feedback with the quantitative race analysis, enabling a more comprehensive strategy engine.
-
-```
-```
-
-## 2. NLP Pipeline Architecture
-
-The radio message analysis pipeline transforms unstructured radio communications into structured data using a three-model approach:
-
-1. **Sentiment Analysis**: Determines emotional tone (positive, negative, neutral)
-2. **Intent Classification**: Categorizes communication purpose (ORDER, INFORMATION, etc.)
-3. **Named Entity Recognition**: Extracts specific entities (actions, situations, incidents)
-
-### 2.1. Sentiment Analysis Model
-
-The sentiment model classifies radio messages into three categories:
-
-- Positive
-- Negative
-- Neutral
-
-```
-```
-
-### 2.2. Intent Classification Model
-
-The intent model categorizes messages into five types:
-
-- INFORMATION: Factual updates about race conditions
-- PROBLEM: Driver-reported issues
-- ORDER: Direct instructions to the driver
-- WARNING: Alerts about potential issues
-- QUESTION: Queries requiring driver input
-
-```
-```
-
-### 2.3. Named Entity Recognition
-
-The NER model identifies key entities in radio messages using the BIO (Beginning-Inside-Outside) tagging scheme:
-
-| Entity Type           | Description                  |
-| --------------------- | ---------------------------- |
-| ACTION                | Direct commands or actions   |
-| SITUATION             | Racing context descriptions  |
-| INCIDENT              | Accidents or on-track events |
-| STRATEGY\_INSTRUCTION | Strategic directives         |
-| POSITION\_CHANGE      | References to positions      |
-| PIT\_CALL             | Calls for pit stops          |
-| TRACK\_CONDITION      | Track state mentions         |
-| TECHNICAL\_ISSUE      | Car-related problems         |
-| WEATHER               | Weather conditions           |
-
-```
-```
-
-### 2.4. Pipeline Integration
-
-The complete pipeline combines these models to produce structured data:
-
-```
-```
-
-Example structured output:
-
-```
-```
-
-## 3. Radio Rules Implementation
-
-The `F1RadioRules` class extends the base `F1StrategyEngine` and implements three main rules that trigger specific strategy recommendations based on radio analysis.
-
-```
-```
-
-### 3.1. Grip Issue Response Rule
-
-This rule detects when a driver reports grip problems or technical issues with the car.
-
-**Conditions**:
-
-- Radio message has negative sentiment
-- Contains grip-related terms or TECHNICAL\_ISSUE entities
-
-**Action**:
-
-- Recommends prioritizing a pit stop with 85% confidence
-- Medium-high priority (2 out of 3)
-
-```
-```
-
-### 3.2. Weather Information Adjustment Rule
-
-This rule identifies when weather changes are reported that might require strategy adjustments.
-
-**Conditions**:
-
-- Contains WEATHER entities
-- OR contains TRACK\_CONDITION entities mentioning "wet"
-
-**Action**:
-
-- Recommends preparing rain tires with 90% confidence
-- High priority (3 out of 3)
-
-```
-```
-
-### 3.3. Incident Reaction Rule
-
-This rule detects safety car deployments or yellow flag situations.
-
-**Conditions**:
-
-- Contains INCIDENT entities with "safety" reference
-- OR contains SITUATION entities with "yellow" reference
-
-**Action**:
-
-- Recommends reevaluating pit window with 85% confidence
-- High priority (3 out of 3)
-
-```
-```
-
-## 4. Integration Flow
-
-The following diagram illustrates how radio messages are processed by the system, from input to strategy recommendation:
-
-```
-```
-
-## 5. Example Usage and Testing
-
-The system can be tested with different radio message scenarios to verify rule activation:
-
-```
-```
-
-The `test_radio_rules` function demonstrates the full pipeline:
-
-1. Analyze the radio message using NLP
-2. Create a RadioFact from the analysis
-3. Run the F1RadioRules engine with the fact
-4. Return strategy recommendations
-
-## 6. Transcription Capability
-
-For processing audio radio communications, the system includes a transcription module based on OpenAI's Whisper model:
-
-```
-```
-
-The transcription process converts audio messages to text before running them through the same analysis pipeline.
-
-Example usage:
-
-```
-```
-
-## 7. Performance and Limitations
-
-The Radio Message Rules system has the following characteristics:
-
-1. **Strengths**:
-
-   - Integrates qualitative driver feedback into quantitative strategy
-   - Handles both text and audio inputs
-   - Rapidly identifies critical race conditions (weather, incidents)
-
-2. **Limitations**:
-
-   - Effectiveness depends on NLP model accuracy
-   - Relies on specific linguistic patterns and keywords
-   - May miss nuanced or complex communications
-
-3. **Error Handling**:
-
-   - Confidence scores indicate rule certainty
-   - Rules prioritize recommendations (1-3 scale)
-   - System can function with partial information
-
-### On this page
-
-- [Radio Message Rules](#radio-message-rules.md)
-- [1. Overview](#1-overview.md)
-- [2. NLP Pipeline Architecture](#2-nlp-pipeline-architecture.md)
-- [2.1. Sentiment Analysis Model](#21-sentiment-analysis-model.md)
-- [2.2. Intent Classification Model](#22-intent-classification-model.md)
-- [2.3. Named Entity Recognition](#23-named-entity-recognition.md)
-- [2.4. Pipeline Integration](#24-pipeline-integration.md)
-- [3. Radio Rules Implementation](#3-radio-rules-implementation.md)
-- [3.1. Grip Issue Response Rule](#31-grip-issue-response-rule.md)
-- [3.2. Weather Information Adjustment Rule](#32-weather-information-adjustment-rule.md)
-- [3.3. Incident Reaction Rule](#33-incident-reaction-rule.md)
-- [4. Integration Flow](#4-integration-flow.md)
-- [5. Example Usage and Testing](#5-example-usage-and-testing.md)
-- [6. Transcription Capability](#6-transcription-capability.md)
-- [7. Performance and Limitations](#7-performance-and-limitations.md)
-
----
-
-# /private-repo
-
-Private Repository Access - Devin
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-# Sign up forDevinto access private repos
-
-You need to sign up for Devin to access and index private repositories.
-
-- Wiki and search for all your Github repos
-- $20 minimum to get started on the Core Plan
-- Build more with Devin, the AI software engineering agent
-
-[Sign up](https://app.devin.ai/signup)
-
----
-
-# Integrated Rule Engine
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
-# Integrated Rule Engine
-
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
-- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
-- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
-- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
-- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
-- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
-
-For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-## Architecture Overview
-
-The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
-
-```
-```
-
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
-
-## Fact Types and Knowledge Representation
-
-The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py14-102](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py#L14-L102)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-
-## Core Components
-
-### F1CompleteStrategyEngine Class
-
-The `F1CompleteStrategyEngine` class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
-
-Key features:
-
-- **Multiple Inheritance**: Inherits all rules from specialized engines
-- **Active Systems Tracking**: Monitors which rule systems have fired rules
-- **Enhanced Recommendation Processing**: Adds conflict resolution to recommendations
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-101](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L101)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb129-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L129-L144)
-
-### Active Systems Tracking
-
-The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
-
-- Debugging which parts of the system are active
-- Providing context for recommendations
-- Understanding the basis for strategic decisions
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py217-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L217-L235)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb264-283](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L264-L283)
-
-## Conflict Resolution Mechanism
-
-A key feature of the integrated engine is its ability to resolve conflicting recommendations. This is critical in F1 strategy where different data sources might suggest contradictory actions.
-
-### Conflict Resolution Process
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L144)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb145-192](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L145-L192)
-
-### Conflicting Action Pairs
-
-The engine defines specific pairs of actions that are considered mutually exclusive:
-
-| Action Pair                            | Conflict Reason                                      |
-| -------------------------------------- | ---------------------------------------------------- |
-| `extend_stint` + `pit_stop`            | Cannot extend stint and pit at the same time         |
-| `extend_stint` + `prioritize_pit`      | Cannot extend stint and prioritize pitting           |
-| `extend_stint` + `defensive_pit`       | Cannot extend stint and make a defensive pit         |
-| `extend_stint` + `consider_pit`        | Cannot extend stint and consider pitting             |
-| `prepare_pit` + `pit_stop`             | No need to prepare if immediate pit is recommended   |
-| `prepare_pit` + `prioritize_pit`       | No need to prepare if prioritized pit is recommended |
-| `perform_undercut` + `perform_overcut` | Cannot do undercut and overcut simultaneously        |
-
-When conflicting recommendations are detected, the engine selects the one with higher priority and confidence.
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py165-178](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L165-L178)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb214-228](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L214-L228)
-
-## Fact Transformation Pipeline
-
-The integrated engine requires properly formatted facts. The `transform_all_facts` function serves as a comprehensive pipeline for converting raw data into facts.
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb366-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L366-L431)
-
-## Complete Strategy Analysis Pipeline
-
-The `analyze_strategy` function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
-
-1. **Data Loading**: Loads data from various sources
-2. **Fact Transformation**: Converts data into facts for the rule engine
-3. **Rule Execution**: Runs the integrated rule engine
-4. **Recommendation Generation**: Produces prioritized strategy recommendations
-
-```
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L522-L639)
-
-## Example Usage
-
-The Integrated Rule Engine can be used through the `analyze_strategy` function, which provides a complete pipeline from raw data to strategy recommendations:
-
-```
-```
-
-The output is a list of prioritized strategy recommendations that have been processed through the conflict resolution mechanism:
-
-```
-Recommendation 1:
-  Action: pit_stop
-  Confidence: 0.85
-  Priority: 3
-  Explanation: Tire performance cliff detected. Model predicts 0.75s slowdown...
-
-Recommendation 2:
-  Action: defensive_pit
-  Confidence: 0.80
-  Priority: 2
-  Explanation: Defensive pit stop strongly recommended in mid stint...
-```
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-
-## Integration with UI
-
-The Integrated Rule Engine is accessed from the Streamlit dashboard via components that call the `analyze_strategy` function or related utilities:
-
-```
-```
-
-In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button triggers the integrated rule engine for all drivers, generating comprehensive strategy recommendations that are displayed in the UI.
-
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-
-## Best Practices for Extending the Rule Engine
-
-1. **Maintaining Rule System Separation**: Keep specialized rules in their respective classes to maintain modularity.
-
-2. **Naming Convention for Rules**: Use consistent prefixes for rule names (e.g., `high_degradation_*`) to ensure proper rule system tracking.
-
-3. **Consistent Recommendation Structure**: All recommendations should include `action`, `confidence`, `explanation`, and `priority` for proper conflict resolution.
-
-4. **Updating Conflict Pairs**: When adding new action types, update the `conflicting_pairs` list in `_resolve_conflicts` to define their relationships with existing actions.
-
-5. **Fact Validation**: Always validate facts before declaring them to the engine to avoid schema validation errors.
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-214](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L214)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
-
-## Conclusion
-
-The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
-
-### On this page
-
-- [Integrated Rule Engine](#integrated-rule-engine.md)
-- [Architecture Overview](#architecture-overview.md)
-- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
-- [Core Components](#core-components.md)
-- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
-- [Active Systems Tracking](#active-systems-tracking.md)
-- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
-- [Conflict Resolution Process](#conflict-resolution-process.md)
-- [Conflicting Action Pairs](#conflicting-action-pairs.md)
-- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
-- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
-- [Example Usage](#example-usage.md)
-- [Integration with UI](#integration-with-ui.md)
-- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
-- [Conclusion](#conclusion.md)
-
----
-
 # Developer Guide
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -10375,6 +9743,334 @@ flowchart TB
 - [Common Issues](#common-issues.md)
 - [Performance Optimization](#performance-optimization.md)
 - [Development Workflow](#development-workflow.md)
+
+---
+
+# Integrated Rule Engine
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Integrated Rule Engine
+
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
+- [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
+- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
+- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
+- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
+- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
+- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
+- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
+
+For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+## Architecture Overview
+
+The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
+
+```
+```
+
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
+
+## Fact Types and Knowledge Representation
+
+The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N01\_agent\_setup.py14-102](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py#L14-L102)
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
+
+## Core Components
+
+### F1CompleteStrategyEngine Class
+
+The `F1CompleteStrategyEngine` class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
+
+Key features:
+
+- **Multiple Inheritance**: Inherits all rules from specialized engines
+- **Active Systems Tracking**: Monitors which rule systems have fired rules
+- **Enhanced Recommendation Processing**: Adds conflict resolution to recommendations
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-101](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L101)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb129-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L129-L144)
+
+### Active Systems Tracking
+
+The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
+
+- Debugging which parts of the system are active
+- Providing context for recommendations
+- Understanding the basis for strategic decisions
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py217-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L217-L235)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb264-283](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L264-L283)
+
+## Conflict Resolution Mechanism
+
+A key feature of the integrated engine is its ability to resolve conflicting recommendations. This is critical in F1 strategy where different data sources might suggest contradictory actions.
+
+### Conflict Resolution Process
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L144)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb145-192](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L145-L192)
+
+### Conflicting Action Pairs
+
+The engine defines specific pairs of actions that are considered mutually exclusive:
+
+| Action Pair                            | Conflict Reason                                      |
+| -------------------------------------- | ---------------------------------------------------- |
+| `extend_stint` + `pit_stop`            | Cannot extend stint and pit at the same time         |
+| `extend_stint` + `prioritize_pit`      | Cannot extend stint and prioritize pitting           |
+| `extend_stint` + `defensive_pit`       | Cannot extend stint and make a defensive pit         |
+| `extend_stint` + `consider_pit`        | Cannot extend stint and consider pitting             |
+| `prepare_pit` + `pit_stop`             | No need to prepare if immediate pit is recommended   |
+| `prepare_pit` + `prioritize_pit`       | No need to prepare if prioritized pit is recommended |
+| `perform_undercut` + `perform_overcut` | Cannot do undercut and overcut simultaneously        |
+
+When conflicting recommendations are detected, the engine selects the one with higher priority and confidence.
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py165-178](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L165-L178)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb214-228](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L214-L228)
+
+## Fact Transformation Pipeline
+
+The integrated engine requires properly formatted facts. The `transform_all_facts` function serves as a comprehensive pipeline for converting raw data into facts.
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb366-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L366-L431)
+
+## Complete Strategy Analysis Pipeline
+
+The `analyze_strategy` function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
+
+1. **Data Loading**: Loads data from various sources
+2. **Fact Transformation**: Converts data into facts for the rule engine
+3. **Rule Execution**: Runs the integrated rule engine
+4. **Recommendation Generation**: Produces prioritized strategy recommendations
+
+```
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
+- [scripts/IS\_agent/utils/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L522-L639)
+
+## Example Usage
+
+The Integrated Rule Engine can be used through the `analyze_strategy` function, which provides a complete pipeline from raw data to strategy recommendations:
+
+```
+```
+
+The output is a list of prioritized strategy recommendations that have been processed through the conflict resolution mechanism:
+
+```
+Recommendation 1:
+  Action: pit_stop
+  Confidence: 0.85
+  Priority: 3
+  Explanation: Tire performance cliff detected. Model predicts 0.75s slowdown...
+
+Recommendation 2:
+  Action: defensive_pit
+  Confidence: 0.80
+  Priority: 2
+  Explanation: Defensive pit stop strongly recommended in mid stint...
+```
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
+- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
+
+## Integration with UI
+
+The Integrated Rule Engine is accessed from the Streamlit dashboard via components that call the `analyze_strategy` function or related utilities:
+
+```
+```
+
+In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button triggers the integrated rule engine for all drivers, generating comprehensive strategy recommendations that are displayed in the UI.
+
+- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
+
+## Best Practices for Extending the Rule Engine
+
+1. **Maintaining Rule System Separation**: Keep specialized rules in their respective classes to maintain modularity.
+
+2. **Naming Convention for Rules**: Use consistent prefixes for rule names (e.g., `high_degradation_*`) to ensure proper rule system tracking.
+
+3. **Consistent Recommendation Structure**: All recommendations should include `action`, `confidence`, `explanation`, and `priority` for proper conflict resolution.
+
+4. **Updating Conflict Pairs**: When adding new action types, update the `conflicting_pairs` list in `_resolve_conflicts` to define their relationships with existing actions.
+
+5. **Fact Validation**: Always validate facts before declaring them to the engine to avoid schema validation errors.
+
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-214](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L214)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
+
+## Conclusion
+
+The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
+
+### On this page
+
+- [Integrated Rule Engine](#integrated-rule-engine.md)
+- [Architecture Overview](#architecture-overview.md)
+- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
+- [Core Components](#core-components.md)
+- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
+- [Active Systems Tracking](#active-systems-tracking.md)
+- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
+- [Conflict Resolution Process](#conflict-resolution-process.md)
+- [Conflicting Action Pairs](#conflicting-action-pairs.md)
+- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
+- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
+- [Example Usage](#example-usage.md)
+- [Integration with UI](#integration-with-ui.md)
+- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
+- [Conclusion](#conclusion.md)
 
 ---
 
@@ -11318,6 +11014,310 @@ For specific implementation details, refer to the existing modules which serve a
 - [8. Common Integration Issues and Solutions](#8-common-integration-issues-and-solutions.md)
 - [9. Best Practices for Integration](#9-best-practices-for-integration.md)
 - [Summary](#summary.md)
+
+---
+
+# Radio Message Rules
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
+# Radio Message Rules
+
+- [scripts/IS\_agent/N03\_lap\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N03_lap_time_rules.ipynb)
+- [scripts/IS\_agent/N04\_nlp\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N04_nlp_rules.ipynb)
+- [scripts/IS\_agent/utils/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N03_lap_time_rules.py)
+- [scripts/IS\_agent/utils/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N04_nlp_rules.py)
+- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
+- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
+- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
+
+This page documents the radio message rules component of the F1 Strategy Manager system. These rules analyze natural language communications from team radio to generate strategic recommendations. For information about other rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), or the complete [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
+
+## 1. Overview
+
+The Radio Message Rules subsystem leverages Natural Language Processing (NLP) to extract valuable strategic information from team radio communications. This component connects the qualitative driver and team feedback with the quantitative race analysis, enabling a more comprehensive strategy engine.
+
+```
+```
+
+## 2. NLP Pipeline Architecture
+
+The radio message analysis pipeline transforms unstructured radio communications into structured data using a three-model approach:
+
+1. **Sentiment Analysis**: Determines emotional tone (positive, negative, neutral)
+2. **Intent Classification**: Categorizes communication purpose (ORDER, INFORMATION, etc.)
+3. **Named Entity Recognition**: Extracts specific entities (actions, situations, incidents)
+
+### 2.1. Sentiment Analysis Model
+
+The sentiment model classifies radio messages into three categories:
+
+- Positive
+- Negative
+- Neutral
+
+```
+```
+
+### 2.2. Intent Classification Model
+
+The intent model categorizes messages into five types:
+
+- INFORMATION: Factual updates about race conditions
+- PROBLEM: Driver-reported issues
+- ORDER: Direct instructions to the driver
+- WARNING: Alerts about potential issues
+- QUESTION: Queries requiring driver input
+
+```
+```
+
+### 2.3. Named Entity Recognition
+
+The NER model identifies key entities in radio messages using the BIO (Beginning-Inside-Outside) tagging scheme:
+
+| Entity Type           | Description                  |
+| --------------------- | ---------------------------- |
+| ACTION                | Direct commands or actions   |
+| SITUATION             | Racing context descriptions  |
+| INCIDENT              | Accidents or on-track events |
+| STRATEGY\_INSTRUCTION | Strategic directives         |
+| POSITION\_CHANGE      | References to positions      |
+| PIT\_CALL             | Calls for pit stops          |
+| TRACK\_CONDITION      | Track state mentions         |
+| TECHNICAL\_ISSUE      | Car-related problems         |
+| WEATHER               | Weather conditions           |
+
+```
+```
+
+### 2.4. Pipeline Integration
+
+The complete pipeline combines these models to produce structured data:
+
+```
+```
+
+Example structured output:
+
+```
+```
+
+## 3. Radio Rules Implementation
+
+The `F1RadioRules` class extends the base `F1StrategyEngine` and implements three main rules that trigger specific strategy recommendations based on radio analysis.
+
+```
+```
+
+### 3.1. Grip Issue Response Rule
+
+This rule detects when a driver reports grip problems or technical issues with the car.
+
+**Conditions**:
+
+- Radio message has negative sentiment
+- Contains grip-related terms or TECHNICAL\_ISSUE entities
+
+**Action**:
+
+- Recommends prioritizing a pit stop with 85% confidence
+- Medium-high priority (2 out of 3)
+
+```
+```
+
+### 3.2. Weather Information Adjustment Rule
+
+This rule identifies when weather changes are reported that might require strategy adjustments.
+
+**Conditions**:
+
+- Contains WEATHER entities
+- OR contains TRACK\_CONDITION entities mentioning "wet"
+
+**Action**:
+
+- Recommends preparing rain tires with 90% confidence
+- High priority (3 out of 3)
+
+```
+```
+
+### 3.3. Incident Reaction Rule
+
+This rule detects safety car deployments or yellow flag situations.
+
+**Conditions**:
+
+- Contains INCIDENT entities with "safety" reference
+- OR contains SITUATION entities with "yellow" reference
+
+**Action**:
+
+- Recommends reevaluating pit window with 85% confidence
+- High priority (3 out of 3)
+
+```
+```
+
+## 4. Integration Flow
+
+The following diagram illustrates how radio messages are processed by the system, from input to strategy recommendation:
+
+```
+```
+
+## 5. Example Usage and Testing
+
+The system can be tested with different radio message scenarios to verify rule activation:
+
+```
+```
+
+The `test_radio_rules` function demonstrates the full pipeline:
+
+1. Analyze the radio message using NLP
+2. Create a RadioFact from the analysis
+3. Run the F1RadioRules engine with the fact
+4. Return strategy recommendations
+
+## 6. Transcription Capability
+
+For processing audio radio communications, the system includes a transcription module based on OpenAI's Whisper model:
+
+```
+```
+
+The transcription process converts audio messages to text before running them through the same analysis pipeline.
+
+Example usage:
+
+```
+```
+
+## 7. Performance and Limitations
+
+The Radio Message Rules system has the following characteristics:
+
+1. **Strengths**:
+
+   - Integrates qualitative driver feedback into quantitative strategy
+   - Handles both text and audio inputs
+   - Rapidly identifies critical race conditions (weather, incidents)
+
+2. **Limitations**:
+
+   - Effectiveness depends on NLP model accuracy
+   - Relies on specific linguistic patterns and keywords
+   - May miss nuanced or complex communications
+
+3. **Error Handling**:
+
+   - Confidence scores indicate rule certainty
+   - Rules prioritize recommendations (1-3 scale)
+   - System can function with partial information
+
+### On this page
+
+- [Radio Message Rules](#radio-message-rules.md)
+- [1. Overview](#1-overview.md)
+- [2. NLP Pipeline Architecture](#2-nlp-pipeline-architecture.md)
+- [2.1. Sentiment Analysis Model](#21-sentiment-analysis-model.md)
+- [2.2. Intent Classification Model](#22-intent-classification-model.md)
+- [2.3. Named Entity Recognition](#23-named-entity-recognition.md)
+- [2.4. Pipeline Integration](#24-pipeline-integration.md)
+- [3. Radio Rules Implementation](#3-radio-rules-implementation.md)
+- [3.1. Grip Issue Response Rule](#31-grip-issue-response-rule.md)
+- [3.2. Weather Information Adjustment Rule](#32-weather-information-adjustment-rule.md)
+- [3.3. Incident Reaction Rule](#33-incident-reaction-rule.md)
+- [4. Integration Flow](#4-integration-flow.md)
+- [5. Example Usage and Testing](#5-example-usage-and-testing.md)
+- [6. Transcription Capability](#6-transcription-capability.md)
+- [7. Performance and Limitations](#7-performance-and-limitations.md)
+
+---
+
+# /private-repo
+
+Private Repository Access - Devin
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+# Sign up forDevinto access private repos
+
+You need to sign up for Devin to access and index private repositories.
+
+- Wiki and search for all your Github repos
+- $20 minimum to get started on the Core Plan
+- Build more with Devin, the AI software engineering agent
+
+[Sign up](https://app.devin.ai/signup)
 
 ---
 
