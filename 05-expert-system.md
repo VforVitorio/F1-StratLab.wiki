@@ -1,4 +1,4 @@
-# Integrated Rule Engine
+# Degradation Rules
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 
@@ -32,201 +32,154 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-# Integrated Rule Engine
+# Degradation Rules
 
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
-- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
-- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
-- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
-- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
-- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
+- [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
+- [scripts/IS\_agent/N05\_gap\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N05_gap_rules.ipynb)
+- [scripts/IS\_agent/utils/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N02_degradation_time_rules.py)
+- [scripts/IS\_agent/utils/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N05_gap_rules.py)
 
-The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
+This document details the tire degradation rule subsystem within the F1 Strategy Manager's expert system. The component evaluates tire performance metrics to generate strategic pit stop recommendations. For related gap-based strategy rules, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
 
-For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
+## Overview
 
-## Architecture Overview
-
-The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
+Tire degradation is a critical factor in Formula 1 race strategy. As tires wear, their performance deteriorates, affecting lap times and potentially race position. The `F1DegradationRules` engine continuously monitors tire performance metrics and issues strategic recommendations based on predefined thresholds.
 
 ```
 ```
 
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
+## Core Rule Definitions
 
-## Fact Types and Knowledge Representation
+The degradation rule system implements four primary rules that evaluate different aspects of tire performance:
 
-The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
+| Rule                        | Condition                                                          | Action          | Confidence | Priority |
+| --------------------------- | ------------------------------------------------------------------ | --------------- | ---------- | -------- |
+| High Degradation Pit Stop   | `DegradationRate > 0.3 AND TyreAge > 10`                           | "pit\_stop"     | 0.8        | 2        |
+| Stint Extension             | `DegradationRate < 0.15 AND PredictedRate < 0.20 AND TyreAge > 12` | "extend\_stint" | 0.75       | 1        |
+| Early Warning               | `DegradationRate increase > 0.03 over 3 laps`                      | "prepare\_pit"  | 0.7        | 1        |
+| Predicted Degradation Alert | `PredictedRate > 0.2 AND TyreAge > 8`                              | "consider\_pit" | 0.8        | 2        |
 
-```
-```
+## Fact Objects and Data Flow
 
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py14-102](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py#L14-L102)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-
-## Core Components
-
-### F1CompleteStrategyEngine Class
-
-The `F1CompleteStrategyEngine` class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
-
-Key features:
-
-- **Multiple Inheritance**: Inherits all rules from specialized engines
-- **Active Systems Tracking**: Monitors which rule systems have fired rules
-- **Enhanced Recommendation Processing**: Adds conflict resolution to recommendations
+The rule engine processes three types of facts:
 
 ```
 ```
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-101](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L101)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb129-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L129-L144)
+## Detailed Rule Implementation
 
-### Active Systems Tracking
+### 1. High Degradation Pit Stop Rule
 
-The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
-
-- Debugging which parts of the system are active
-- Providing context for recommendations
-- Understanding the basis for strategic decisions
+Triggers when tire degradation exceeds critical thresholds, indicating significant performance loss that requires immediate attention.
 
 ```
 ```
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py217-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L217-L235)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb264-283](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L264-L283)
+### 2. Stint Extension Recommendation Rule
 
-## Conflict Resolution Mechanism
-
-A key feature of the integrated engine is its ability to resolve conflicting recommendations. This is critical in F1 strategy where different data sources might suggest contradictory actions.
-
-### Conflict Resolution Process
+Identifies opportunities to extend the current tire stint when degradation remains low despite tire age, potentially gaining track position.
 
 ```
 ```
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L144)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb145-192](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L145-L192)
+### 3. Early Degradation Warning Rule
 
-### Conflicting Action Pairs
-
-The engine defines specific pairs of actions that are considered mutually exclusive:
-
-| Action Pair                            | Conflict Reason                                      |
-| -------------------------------------- | ---------------------------------------------------- |
-| `extend_stint` + `pit_stop`            | Cannot extend stint and pit at the same time         |
-| `extend_stint` + `prioritize_pit`      | Cannot extend stint and prioritize pitting           |
-| `extend_stint` + `defensive_pit`       | Cannot extend stint and make a defensive pit         |
-| `extend_stint` + `consider_pit`        | Cannot extend stint and consider pitting             |
-| `prepare_pit` + `pit_stop`             | No need to prepare if immediate pit is recommended   |
-| `prepare_pit` + `prioritize_pit`       | No need to prepare if prioritized pit is recommended |
-| `perform_undercut` + `perform_overcut` | Cannot do undercut and overcut simultaneously        |
-
-When conflicting recommendations are detected, the engine selects the one with higher priority and confidence.
-
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py165-178](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L165-L178)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb214-228](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L214-L228)
-
-## Fact Transformation Pipeline
-
-The integrated engine requires properly formatted facts. The `transform_all_facts` function serves as a comprehensive pipeline for converting raw data into facts.
+Monitors for rapid increases in degradation rate over consecutive laps, providing advance notice of potential pit stop needs.
 
 ```
 ```
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb366-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L366-L431)
+### 4. Predicted High Degradation Alert Rule
 
-## Complete Strategy Analysis Pipeline
-
-The `analyze_strategy` function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
-
-1. **Data Loading**: Loads data from various sources
-2. **Fact Transformation**: Converts data into facts for the rule engine
-3. **Rule Execution**: Runs the integrated rule engine
-4. **Recommendation Generation**: Produces prioritized strategy recommendations
+Uses machine learning predictions to anticipate future degradation, allowing proactive strategy adjustments before performance deteriorates.
 
 ```
 ```
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L522-L639)
+## Threshold Determination
 
-## Example Usage
-
-The Integrated Rule Engine can be used through the `analyze_strategy` function, which provides a complete pipeline from raw data to strategy recommendations:
+The rule thresholds were established through statistical analysis of historical race data.
 
 ```
 ```
 
-The output is a list of prioritized strategy recommendations that have been processed through the conflict resolution mechanism:
+The degradation thresholds were derived from quartile analysis:
 
-```
-Recommendation 1:
-  Action: pit_stop
-  Confidence: 0.85
-  Priority: 3
-  Explanation: Tire performance cliff detected. Model predicts 0.75s slowdown...
+- **High Degradation (0.3 s/lap)** - Approximates the 75th percentile of observed degradation rates
+- **Low Degradation (0.15 s/lap)** - Approximates the 25th percentile
+- **Warning Threshold (0.03 s/lap increase)** - Based on empirical analysis of critical performance changes
 
-Recommendation 2:
-  Action: defensive_pit
-  Confidence: 0.80
-  Priority: 2
-  Explanation: Defensive pit stop strongly recommended in mid stint...
-```
+## Integration with Strategy Engine
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
+The degradation rules are implemented as an extension of the base `F1StrategyEngine` class through inheritance. Each degradation rule generates `StrategyRecommendation` objects that include:
 
-## Integration with UI
+- **Action** - The recommended strategy action (e.g., "pit\_stop", "extend\_stint")
+- **Confidence** - A numeric value (0.0-1.0) indicating recommendation confidence
+- **Explanation** - A human-readable justification for the recommendation
+- **Priority** - Numeric priority level (higher values indicate greater urgency)
+- **Lap Issued** - The lap number when the recommendation was generated
 
-The Integrated Rule Engine is accessed from the Streamlit dashboard via components that call the `analyze_strategy` function or related utilities:
+These recommendations flow into the complete strategy engine for final decision-making, where they may be combined with recommendations from other rule systems.
 
 ```
 ```
 
-In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button triggers the integrated rule engine for all drivers, generating comprehensive strategy recommendations that are displayed in the UI.
+## Testing Functions
 
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
+The module provides several utility functions for testing the rule engine:
 
-## Best Practices for Extending the Rule Engine
+### Single Driver Test
 
-1. **Maintaining Rule System Separation**: Keep specialized rules in their respective classes to maintain modularity.
+`test_with_real_data(race_data_path, models_path)`: Tests the rule engine with a single driver's data.
 
-2. **Naming Convention for Rules**: Use consistent prefixes for rule names (e.g., `high_degradation_*`) to ensure proper rule system tracking.
+### Multi-Driver Test
 
-3. **Consistent Recommendation Structure**: All recommendations should include `action`, `confidence`, `explanation`, and `priority` for proper conflict resolution.
+`test_multiple_drivers(race_data_path, models_path, driver_numbers=None)`: Evaluates rules across multiple drivers.
 
-4. **Updating Conflict Pairs**: When adding new action types, update the `conflicting_pairs` list in `_resolve_conflicts` to define their relationships with existing actions.
+### Visualization Tools
 
-5. **Fact Validation**: Always validate facts before declaring them to the engine to avoid schema validation errors.
+- `analyze_degradation_rate(degradation_data)`: Analyzes distribution of degradation rates
+- `plot_driver_degradation_profile(degradation_data, driver_number)`: Visualizes a specific driver's degradation pattern
 
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-214](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L214)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
+## Example Output
 
-## Conclusion
+When the degradation rules engine generates a recommendation, it includes a detailed explanation for the strategy team:
 
-The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
+```
+Recommendation:
+Action: pit_stop
+Confidence: 0.8
+Explanation: High tire degradation rate detected (0.32 > 0.3) with significant tire age (15 laps)
+Priority: 2
+Lap issued: 18
+```
+
+## Relationship to Other Systems
+
+The degradation rules work in conjunction with other rule systems, particularly:
+
+1. **Gap Rules**: While degradation rules focus on absolute tire performance, gap rules consider relative positions between cars
+2. **Lap Time Rules**: Analyze overall performance trends that may be influenced by, but not limited to, tire degradation
+3. **Radio Rules**: Process team radio communications that might mention tire conditions
+
+The complete strategy engine reconciles potentially conflicting recommendations from these systems using confidence scores and priority levels.
 
 ### On this page
 
-- [Integrated Rule Engine](#integrated-rule-engine.md)
-- [Architecture Overview](#architecture-overview.md)
-- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
-- [Core Components](#core-components.md)
-- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
-- [Active Systems Tracking](#active-systems-tracking.md)
-- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
-- [Conflict Resolution Process](#conflict-resolution-process.md)
-- [Conflicting Action Pairs](#conflicting-action-pairs.md)
-- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
-- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
-- [Example Usage](#example-usage.md)
-- [Integration with UI](#integration-with-ui.md)
-- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
-- [Conclusion](#conclusion.md)
+- [Degradation Rules](#degradation-rules.md)
+- [Overview](#overview.md)
+- [Core Rule Definitions](#core-rule-definitions.md)
+- [Fact Objects and Data Flow](#fact-objects-and-data-flow.md)
+- [Detailed Rule Implementation](#detailed-rule-implementation.md)
+- [1. High Degradation Pit Stop Rule](#1-high-degradation-pit-stop-rule.md)
+- [2. Stint Extension Recommendation Rule](#2-stint-extension-recommendation-rule.md)
+- [3. Early Degradation Warning Rule](#3-early-degradation-warning-rule.md)
+- [4. Predicted High Degradation Alert Rule](#4-predicted-high-degradation-alert-rule.md)
+- [Threshold Determination](#threshold-determination.md)
+- [Integration with Strategy Engine](#integration-with-strategy-engine.md)
+- [Testing Functions](#testing-functions.md)
+- [Single Driver Test](#single-driver-test.md)
+- [Multi-Driver Test](#multi-driver-test.md)
+- [Visualization Tools](#visualization-tools.md)
+- [Example Output](#example-output.md)
+- [Relationship to Other Systems](#relationship-to-other-systems.md)
