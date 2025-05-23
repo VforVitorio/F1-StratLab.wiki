@@ -32,6 +32,39 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
 # Sentiment and Intent Analysis
 
 - [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb)

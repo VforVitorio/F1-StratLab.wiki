@@ -32,6 +32,39 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
 # Degradation Rules
 
 - [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
@@ -40,6 +73,24 @@
 - [scripts/IS\_agent/utils/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N05_gap_rules.py)
 
 This document details the tire degradation rule subsystem within the F1 Strategy Manager's expert system. The component evaluates tire performance metrics to generate strategic pit stop recommendations. For related gap-based strategy rules, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 ## Overview
 
@@ -120,6 +171,45 @@ The degradation rules are implemented as an extension of the base `F1StrategyEng
 - **Lap Issued** - The lap number when the recommendation was generated
 
 These recommendations flow into the complete strategy engine for final decision-making, where they may be combined with recommendations from other rule systems.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant UI as Streamlit UI
+    participant P as Processing
+    participant ML as ML Models
+    participant ES as Expert System
+    participant D as Data Sources
+    
+    U->>UI: Request Analysis
+    UI->>P: Process Data Request
+    P->>D: Fetch Raw Data
+    D-->>P: Return Data
+    P->>ML: Run Predictions
+    ML-->>P: Return Predictions
+    P->>ES: Apply Rules
+    ES-->>P: Return Recommendations
+    P-->>UI: Processed Results
+    UI-->>U: Display Analysis
+```
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 ```
 ```

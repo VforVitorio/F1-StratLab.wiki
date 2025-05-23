@@ -32,6 +32,39 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
 # Tire Degradation Modeling
 
 - [scripts/ML\_tyre\_pred/ML\_utils/N01\_tire\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N01_tire_prediction.py)
@@ -45,6 +78,24 @@
 This document details the tire degradation modeling subsystem of the F1 Strategy Manager. The system uses machine learning to predict how tire performance deteriorates over successive laps in a Formula 1 race, which is critical for optimal pit stop strategy planning. This module provides accurate predictions of future tire performance that feed directly into the expert system's rule engine.
 
 For information about how these predictions are used in strategy decisions, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md).
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 ## Core Concepts
 
@@ -84,6 +135,21 @@ FuelAdjustedLapTime = ActualLapTime + (LapsFromBaseline * 0.055)
 ```
 
 ## Data Processing Pipeline
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
 
 The tire degradation modeling system follows a sophisticated data processing pipeline that transforms raw telemetry data into prediction-ready inputs.
 
@@ -141,6 +207,48 @@ The tire degradation prediction system uses an enhanced Temporal Convolutional N
 ```
 
 ### Key Model Components
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
 
 1. **Multi-scale Dilated Convolutions**: Captures patterns at different time scales
 
@@ -223,6 +331,24 @@ The final output of the tire degradation prediction system is a structured DataF
 
 The tire degradation predictions are integrated into the F1 Strategy Engine through degradation facts and rules.
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
 ### System Integration Diagram
 
 ```
@@ -231,6 +357,24 @@ The tire degradation predictions are integrated into the F1 Strategy Engine thro
 ### Integration with Expert System
 
 The tire degradation predictions feed into the expert system to trigger rules like:
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 1. **High Degradation Pit Stop**: When degradation exceeds thresholds
 2. **Performance Cliff Detection**: Detecting imminent severe performance drops

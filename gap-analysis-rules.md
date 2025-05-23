@@ -32,6 +32,39 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
 # Gap Analysis Rules
 
 - [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
@@ -238,6 +271,45 @@ To illustrate how the gap analysis system works in practice, let's consider a ra
 7. A `StrategyRecommendation` for "perform\_overcut" is generated
 
 8. This is evaluated alongside other system recommendations in the `F1CompleteStrategyEngine`
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant UI as Streamlit UI
+    participant P as Processing
+    participant ML as ML Models
+    participant ES as Expert System
+    participant D as Data Sources
+    
+    U->>UI: Request Analysis
+    UI->>P: Process Data Request
+    P->>D: Fetch Raw Data
+    D-->>P: Return Data
+    P->>ML: Run Predictions
+    ML-->>P: Return Predictions
+    P->>ES: Apply Rules
+    ES-->>P: Return Recommendations
+    P-->>UI: Processed Results
+    UI-->>U: Display Analysis
+```
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 9. After conflict resolution, final recommendations are presented
 

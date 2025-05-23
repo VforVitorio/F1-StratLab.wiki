@@ -32,6 +32,39 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
+
 # Expert System
 
 - [scripts/IS\_agent/N01\_agent\_setup.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N01_agent_setup.ipynb)
@@ -41,11 +74,89 @@
 
 The F1 Strategy Manager's Expert System is a rule-based decision-making component that evaluates race telemetry, prediction model outputs, and team radio communications to generate strategic recommendations for Formula 1 racing. This page documents the architecture, components, and operation of the Expert System, which serves as the analytical core of the strategy platform.
 
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
 For information on the machine learning models that feed into this system, see [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md). For details on the specific rule types implemented, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md), and [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 ## Expert System Architecture
 
 The Expert System is built on the Experta library, which implements the RETE algorithm for efficient rule matching. The system follows a declarative programming paradigm where race conditions and strategy decisions are expressed as pattern-matching rules operating on a knowledge base of facts.
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 ```
 ```
@@ -55,6 +166,63 @@ The Expert System is built on the Experta library, which implements the RETE alg
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py78-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L78-L235)
 
 ### Core Components and Data Flow
+
+```mermaid
+flowchart LR
+    subgraph "Data Layer"
+        A[Telemetry Data]
+        B[Radio Data]
+        C[Video Data]
+    end
+    
+    subgraph "Processing Layer"
+        D[Data Processing]
+        E[Feature Engineering]
+    end
+    
+    subgraph "Analysis Layer"
+        F[ML Models]
+        G[Computer Vision]
+        H[NLP Pipeline]
+    end
+    
+    subgraph "Strategy Layer"
+        I[Expert System]
+        J[Rule Engine]
+    end
+    
+    subgraph "UI Layer"
+        K[Streamlit Dashboard]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+```
+
+```mermaid
+graph TD
+    A[Raw Telemetry] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Validation]
+    E --> F[Prediction Engine]
+    
+    G[XGBoost Model] --> F
+    H[TCN Model] --> F
+    I[Vision Model] --> F
+    
+    F --> J[Strategy Recommendations]
+```
 
 The Expert System processes data through several stages before producing recommendations:
 
@@ -67,6 +235,45 @@ The Expert System processes data through several stages before producing recomme
 ## Fact Classes
 
 The Expert System operates on a set of well-defined fact classes that represent different aspects of race state and analysis:
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant UI as Streamlit UI
+    participant P as Processing
+    participant ML as ML Models
+    participant ES as Expert System
+    participant D as Data Sources
+    
+    U->>UI: Request Analysis
+    UI->>P: Process Data Request
+    P->>D: Fetch Raw Data
+    D-->>P: Return Data
+    P->>ML: Run Predictions
+    ML-->>P: Return Predictions
+    P->>ES: Apply Rules
+    ES-->>P: Return Recommendations
+    P-->>UI: Processed Results
+    UI-->>U: Display Analysis
+```
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 | Fact Class               | Purpose                 | Key Fields                                                                               |
 | ------------------------ | ----------------------- | ---------------------------------------------------------------------------------------- |
@@ -90,6 +297,24 @@ The fact classes form the data model that rules operate on, with each rule patte
 The Expert System is modularized into four specialized rule systems, each focusing on a specific aspect of race strategy:
 
 ### Degradation Rules System
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 Evaluates tire performance and degradation patterns to recommend pit stops or stint extensions. Key rules include:
 
@@ -201,6 +426,24 @@ The Expert System is implemented across several Python files with the core compo
    - [scripts/IS\_agent/utils/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N04_nlp_rules.py)
    - [scripts/IS\_agent/utils/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N05_gap_rules.py)
 
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
+
 3. **Integrated Engine**: Defined in [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
 
 The system is designed for flexibility, allowing it to be used with different data sources and in various contexts. It can be run on historical race data for analysis or in real-time during races to provide ongoing strategic guidance.
@@ -247,6 +490,24 @@ The Expert System offers several advantages for F1 strategy management:
 3. **Domain Knowledge Encoding**: Captures F1 strategic expertise in explicit rules
 4. **Conflict Management**: Resolves contradictory advice through principled prioritization
 5. **Modularity**: Specialized rule systems can be developed and maintained independently
+
+```mermaid
+flowchart TB
+    A[Race Data Input] --> B{Analyze Conditions}
+    B --> C[Tire Degradation Rules]
+    B --> D[Gap Analysis Rules]
+    B --> E[Radio Message Rules]
+    
+    C --> F[Degradation Assessment]
+    D --> G[Position Analysis]
+    E --> H[Communication Insights]
+    
+    F --> I[Strategy Engine]
+    G --> I
+    H --> I
+    
+    I --> J[Final Recommendations]
+```
 
 These characteristics make the Expert System an ideal complement to the machine learning models, combining data-driven predictions with expert knowledge.
 
