@@ -32,39 +32,6 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
 # Installation and Setup
 
 - [.gitignore](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/.gitignore)
@@ -72,48 +39,6 @@ graph TD
 - [requirements.txt](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/requirements.txt)
 - [scripts/app/components/\_\_init\_\_.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/__init__.py)
 - [scripts/app/utils/\_\_init\_\_.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/__init__.py)
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 This page provides comprehensive instructions for installing the F1 Strategy Manager system, setting up the required environment, and running the application. For information about the overall system architecture, see [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md).
 
@@ -177,21 +102,6 @@ The following dependencies are critical for specific subsystems:
 | streamlit             | Web interface            | User Interface               |
 | experta               | Rule-based expert system | Strategy Engine              |
 
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
 ## Running the Application
 
 After installation, you can run the F1 Strategy Manager using Streamlit:
@@ -204,48 +114,6 @@ The application will start and open in your default web browser. If it doesn't o
 ## Application Structure
 
 The following diagram shows the key components of the installed system and how they interact:
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 ```
 ```

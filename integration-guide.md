@@ -32,39 +32,6 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
 # Integration Guide
 
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
@@ -77,157 +44,13 @@ graph TD
 - [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
 - [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
 
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
 This guide provides detailed instructions on how to integrate new data sources, models, and rules into the F1 Strategy Manager system. It covers the step-by-step process for extending the system's capabilities while maintaining compatibility with the existing architecture.
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
 For a high-level overview of the system, see [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md). For API details of existing components, see [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md).
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 ## 1. System Architecture and Integration Points
 
 The F1 Strategy Manager follows a modular architecture that allows for easy integration of new components. Before adding new components, it's important to understand the existing architecture and key integration points.
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 ```
 ```
@@ -292,24 +115,6 @@ Add your new fact class to the appropriate module, ideally in `agent_setup.py` a
 
 To add new strategy rules, you'll need to create a new rule system class.
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
 ### 4.1 Rule System Architecture
 
 ```
@@ -350,48 +155,6 @@ You may need to update the conflict resolution mechanism in `_resolve_conflicts`
 
 Testing is crucial to ensure that your new components integrate properly with the system.
 
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
 ### 6.1 Testing Transformation Functions
 
 Create test functions to verify that your transformation functions correctly convert data to facts:
@@ -402,24 +165,6 @@ Create test functions to verify that your transformation functions correctly con
 ### 6.2 Testing Rule Activation
 
 Test that your rules are correctly activated when conditions are met:
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 ```
 ```

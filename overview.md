@@ -32,39 +32,6 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
 # Overview
 
 - [.gitignore](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/.gitignore)
@@ -75,91 +42,7 @@ graph TD
 - [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
 - [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
 
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
 The F1 Strategy Manager is an integrated AI-powered system for Formula 1 race strategy analysis and decision support. This document provides a technical overview of the system architecture, key components, and data flow, serving as the entry point to understand how the system works.
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 For detailed setup instructions, see [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md). For information on the Streamlit interface, see [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md).
 
@@ -178,63 +61,6 @@ It targets technical race strategists who need data-driven decision support for 
 ## System Architecture
 
 The F1 Strategy Manager is structured as a multi-layered system with specialized components for data acquisition, processing, analysis, and visualization:
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
 
 ```
 ```
@@ -262,64 +88,10 @@ Data processing is managed through the `utils/processing.py` module, which conta
 
 The system employs several machine learning models for predictive analytics:
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant P as Processing
-    participant ML as ML Models
-    participant ES as Expert System
-    participant D as Data Sources
-    
-    U->>UI: Request Analysis
-    UI->>P: Process Data Request
-    P->>D: Fetch Raw Data
-    D-->>P: Return Data
-    P->>ML: Run Predictions
-    ML-->>P: Return Predictions
-    P->>ES: Apply Rules
-    ES-->>P: Return Recommendations
-    P-->>UI: Processed Results
-    UI-->>U: Display Analysis
-```
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
 1. **XGBoost Model**: Predicts lap times with MAE of 0.09s
 2. **TCN (Temporal Convolutional Network)**: Models tire degradation over time
 3. **YOLOv8**: Computer vision model for team identification and gap calculation
 4. **NLP Pipeline**: Uses Whisper, RoBERTa, and BERT models for radio analysis
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
 
 These models process telemetry data to generate predictions that feed into the expert system for strategic decision-making.
 
@@ -348,45 +120,6 @@ The UI components are organized in the `components` directory, with each view im
 
 The following diagram illustrates how data flows through the system from input sources to the user interface:
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant P as Processing
-    participant ML as ML Models
-    participant ES as Expert System
-    participant D as Data Sources
-    
-    U->>UI: Request Analysis
-    UI->>P: Process Data Request
-    P->>D: Fetch Raw Data
-    D-->>P: Return Data
-    P->>ML: Run Predictions
-    ML-->>P: Return Predictions
-    P->>ES: Apply Rules
-    ES-->>P: Return Recommendations
-    P-->>UI: Processed Results
-    UI-->>U: Display Analysis
-```
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
 ```
 ```
 
@@ -397,24 +130,6 @@ Key steps in the data flow:
 3. **Analysis**: Machine learning models generate predictions and insights
 4. **Rule Evaluation**: The expert system applies rules to generate recommendations
 5. **Visualization**: The UI components render the processed data and recommendations
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 ## Dependencies and Requirements
 

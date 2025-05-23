@@ -32,39 +32,6 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
-
 # System Architecture
 
 - [.gitignore](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/.gitignore)
@@ -77,151 +44,13 @@ graph TD
 - [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
 - [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
 
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
 This document provides a comprehensive overview of the F1 Strategy Manager's system architecture, explaining how different components interact to deliver strategic recommendations for Formula 1 racing. The architecture combines data acquisition, machine learning models, natural language processing, expert systems, and visualization components into a cohesive application.
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
-
-```mermaid
-graph TD
-    A[Raw Telemetry] --> B[Data Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[Model Training]
-    D --> E[Model Validation]
-    E --> F[Prediction Engine]
-    
-    G[XGBoost Model] --> F
-    H[TCN Model] --> F
-    I[Vision Model] --> F
-    
-    F --> J[Strategy Recommendations]
-```
 
 For information about installing and setting up the system, see [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md).
 
 ## 1. High-Level Architecture Overview
 
 The F1 Strategy Manager follows a layered architecture where data flows from external sources through processing pipelines to an expert system that generates recommendations, which are then presented through a Streamlit dashboard.
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant P as Processing
-    participant ML as ML Models
-    participant ES as Expert System
-    participant D as Data Sources
-    
-    U->>UI: Request Analysis
-    UI->>P: Process Data Request
-    P->>D: Fetch Raw Data
-    D-->>P: Return Data
-    P->>ML: Run Predictions
-    ML-->>P: Return Predictions
-    P->>ES: Apply Rules
-    ES-->>P: Return Recommendations
-    P-->>UI: Processed Results
-    UI-->>U: Display Analysis
-```
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 ### System Components Diagram
 
@@ -236,45 +65,6 @@ flowchart TB
 ## 2. Data Sources and Processing Pipeline
 
 The system integrates multiple data sources that are processed through specialized pipelines before being transformed into facts for the expert system.
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant P as Processing
-    participant ML as ML Models
-    participant ES as Expert System
-    participant D as Data Sources
-    
-    U->>UI: Request Analysis
-    UI->>P: Process Data Request
-    P->>D: Fetch Raw Data
-    D-->>P: Return Data
-    P->>ML: Run Predictions
-    ML-->>P: Return Predictions
-    P->>ES: Apply Rules
-    ES-->>P: Return Recommendations
-    P-->>UI: Processed Results
-    UI-->>U: Display Analysis
-```
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 ### Data Sources
 
@@ -299,24 +89,6 @@ A critical aspect of the architecture is the transformation of raw data into fac
 ## 3. Expert System Architecture
 
 The expert system is the core decision-making component that evaluates facts, applies domain-specific rules, and generates strategy recommendations.
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 ### Class Hierarchy
 
@@ -350,48 +122,6 @@ The user interface is built with Streamlit and organized into multiple views for
 ## 5. Integration Points
 
 The system uses several integration mechanisms to connect components across different layers.
-
-```mermaid
-flowchart LR
-    subgraph "Data Layer"
-        A[Telemetry Data]
-        B[Radio Data]
-        C[Video Data]
-    end
-    
-    subgraph "Processing Layer"
-        D[Data Processing]
-        E[Feature Engineering]
-    end
-    
-    subgraph "Analysis Layer"
-        F[ML Models]
-        G[Computer Vision]
-        H[NLP Pipeline]
-    end
-    
-    subgraph "Strategy Layer"
-        I[Expert System]
-        J[Rule Engine]
-    end
-    
-    subgraph "UI Layer"
-        K[Streamlit Dashboard]
-    end
-    
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
-    J --> K
-```
 
 ### Session State Management
 
@@ -437,24 +167,6 @@ The F1 Strategy Manager's architecture integrates multiple data sources and proc
 4. Applies domain-specific rules through the F1CompleteStrategyEngine
 5. Resolves conflicts between competing strategy recommendations
 6. Presents the results through an interactive Streamlit dashboard
-
-```mermaid
-flowchart TB
-    A[Race Data Input] --> B{Analyze Conditions}
-    B --> C[Tire Degradation Rules]
-    B --> D[Gap Analysis Rules]
-    B --> E[Radio Message Rules]
-    
-    C --> F[Degradation Assessment]
-    D --> G[Position Analysis]
-    E --> H[Communication Insights]
-    
-    F --> I[Strategy Engine]
-    G --> I
-    H --> I
-    
-    I --> J[Final Recommendations]
-```
 
 This architecture enables the system to provide comprehensive strategy recommendations that take into account all aspects of Formula 1 racing, from tire wear to gap dynamics and team communications.
 
