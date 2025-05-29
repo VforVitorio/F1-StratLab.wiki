@@ -1,4 +1,4 @@
-# API Reference
+# Integration Guide
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 
@@ -32,232 +32,219 @@
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
 
-# API Reference
+# Integration Guide
 
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
-- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
-- [scripts/app/app.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app.py)
-- [scripts/app/components/degradation\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/degradation_view.py)
-- [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
-- [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
-- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
+- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
+- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
+- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
+- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
+- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
 
-This document provides a comprehensive reference for the programmatic interfaces available in the F1 Strategy Manager application. It covers the core APIs for data loading, processing, machine learning models, expert system integration, and visualization components.
+This guide provides detailed instructions on how to integrate new data sources, models, and rules into the F1 Strategy Manager system. It covers the step-by-step process for extending the system's capabilities while maintaining compatibility with the existing architecture.
 
-For information about extending the system with new data sources or rules, see [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md).
+For a high-level overview of the system, see [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md). For API details of existing components, see [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md).
 
-## 1. Core API Structure
+## 1. System Architecture and Integration Points
 
-The F1 Strategy Manager system is organized into several interconnected API layers that handle different aspects of F1 strategy analysis.
-
-```
-```
-
-## 2. Data Loading and Processing APIs
-
-### 2.1 Data Loading Functions
-
-The system provides functions to load race data, recommendations, and driver information.
+The F1 Strategy Manager follows a modular architecture that allows for easy integration of new components. Before adding new components, it's important to understand the existing architecture and key integration points.
 
 ```
 ```
 
-These functions handle the acquisition of data from various sources, including CSV/parquet files.
+## 2. Adding New Data Sources
 
-### 2.2 Data Processing Functions
+The first step in extending the system is to add new data sources and create transformation functions to convert the data into facts that the rule engine can process.
 
-These functions transform raw data into formats suitable for analysis and visualization.
+### 2.1 Data Source Requirements
 
-```
-```
+New data sources should provide one or more of the following types of information:
 
-Key processing functions:
+- Telemetry data (lap times, tire age, etc.)
+- Gap information between cars
+- Degradation predictions
+- Radio communications
+- Race status information
 
-| Function                                               | Description                                                         | Parameters                                                    |
-| ------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `get_processed_race_data(driver_number=None)`          | Loads race data and applies fuel adjustment and degradation metrics | `driver_number`: Optional driver to filter for                |
-| `get_processed_recommendations(driver_number=None)`    | Loads and filters strategic recommendations                         | `driver_number`: Optional driver to filter for                |
-| `get_processed_gap_data(driver_number=None)`           | Loads and processes gap data with consistency metrics               | `driver_number`: Optional driver to filter for                |
-| `get_lap_time_predictions(race_data, model_path=None)` | Runs lap time prediction models                                     | `race_data`: Race telemetry, `model_path`: Path to model file |
-| `calculate_gap_consistency(gap_df)`                    | Calculates consistency of gaps between cars                         | `gap_df`: DataFrame with gap data                             |
+### 2.2 Creating Transformation Functions
 
-## 3. Machine Learning Model APIs
-
-### 3.1 Lap Time Prediction API
-
-The lap time prediction API provides functionality to predict lap times based on telemetry data.
+You need to create a transformation function that converts your data into fact objects. Follow this pattern:
 
 ```
 ```
 
-Main function:
+### 2.3 Implementation Steps
+
+1. Create a new loader function for your data source
+2. Create a transformation function that converts the data into facts
+3. Add your transformation function to `transform_all_facts()`
+
+Example of adding a new transformation function:
 
 ```
 ```
 
-Parameters:
-
-- `input_data`: DataFrame or path to CSV with telemetry data
-- `model_path`: Path to the model file (defaults to project standard location)
-- `include_next_lap`: Whether to include prediction for the next lap
-
-Returns a DataFrame with lap time predictions and relevant metrics.
-
-Supporting functions:
-
-- `load_lap_prediction_model(model_path=None)`: Loads the XGBoost model
-- `validate_lap_data(input_data)`: Validates input telemetry data
-- `add_sequential_features(df)`: Adds features based on previous laps
-- `prepare_features_for_prediction(df, feature_names)`: Prepares model inputs
-- `format_lap_predictions(df, predictions)`: Formats prediction results
-
-### 3.2 Tire Degradation Prediction API
-
-Functions to predict tire degradation over time.
+Then, update the `transform_all_facts()` function to include your new transformation:
 
 ```
 ```
 
-## 4. Expert System API
+## 3. Creating Custom Fact Classes
 
-The expert system provides the strategic intelligence of the application through a rule-based engine.
+If your data doesn't fit into existing fact classes, you'll need to create a new fact class.
 
-### 4.1 Class Hierarchy
+### 3.1 Fact Class Requirements
 
-```
-```
+Fact classes must:
 
-### 4.2 Expert System Fact Classes
+- Inherit from `Fact` (from the Experta library)
+- Define fields using `Field` with appropriate types
+- Include docstrings explaining the purpose of the fact
 
-These classes represent the knowledge used by the rule engine:
-
-```
-```
-
-### 4.3 Rule Engine API
-
-The `F1CompleteStrategyEngine` class is the main interface for generating strategy recommendations.
-
-Key methods:
-
-| Method                         | Description                                              | Parameters                |
-| ------------------------------ | -------------------------------------------------------- | ------------------------- |
-| `F1CompleteStrategyEngine()`   | Constructor for the integrated rule engine               | None                      |
-| `reset()`                      | Reinitializes the engine's working memory                | None                      |
-| `declare(fact)`                | Adds a fact to the knowledge base                        | `fact`: Fact object       |
-| `run()`                        | Executes all rules against the knowledge base            | None                      |
-| `get_recommendations()`        | Returns strategy recommendations with conflicts resolved | None                      |
-| `record_rule_fired(rule_name)` | Tracks which rules have fired                            | `rule_name`: Name of rule |
-
-### 4.4 Integrated Analysis Functions
-
-High-level functions for running the complete strategy analysis:
+### 3.2 Implementation Example
 
 ```
 ```
 
-This function coordinates:
+Add your new fact class to the appropriate module, ideally in `agent_setup.py` alongside the other fact classes.
 
-1. Loading data from all sources
-2. Transforming data into facts for the rule engine
-3. Running the integrated engine with all rule systems
-4. Returning prioritized strategy recommendations
+## 4. Creating Custom Rule Systems
 
-Supporting functions:
+To add new strategy rules, you'll need to create a new rule system class.
 
-- `transform_all_facts()`: Converts data into expert system facts
-- `load_all_data()`: Loads data from various sources
-
-## 5. Visualization API
-
-The visualization module provides functions to create standardized visualizations for the various dashboards.
-
-### 5.1 Degradation Visualization Functions
+### 4.1 Rule System Architecture
 
 ```
 ```
 
-Key functions:
+### 4.2 Implementation Steps
 
-| Function                                    | Description                                | Key Parameters                                        |
-| ------------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
-| `st_plot_degradation_rate()`                | Plots tire degradation rate                | `processed_race_data`, `driver_number`                |
-| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | `tire_deg_data`, `compound_names`, `compound_colors`  |
-| `st_plot_speed_vs_tire_age()`               | Shows sector speeds vs. tire age           | `processed_race_data`, `driver_number`, `compound_id` |
-| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation            | `processed_race_data`, `driver_number`                |
+1. Create a new class that inherits from `F1StrategyEngine`
+2. Define rules using the `@Rule` decorator from Experta
+3. Implement methods that execute when rules are triggered
 
-### 5.2 Gap Analysis Visualization Functions
+Example of a custom rule system:
 
 ```
 ```
 
-Key functions:
+## 5. Integrating with the Complete Strategy Engine
 
-| Function                           | Description                   | Key Parameters              |
-| ---------------------------------- | ----------------------------- | --------------------------- |
-| `st_plot_gap_evolution()`          | Shows gap evolution over time | `gap_data`, `driver_number` |
-| `st_plot_undercut_opportunities()` | Visualizes undercut windows   | `gap_data`, `driver_number` |
-| `st_plot_gap_consistency()`        | Shows consistency of gaps     | `gap_data`, `driver_number` |
+After creating your custom rule system, you need to integrate it with the `F1CompleteStrategyEngine`.
 
-## 6. UI Component APIs
+### 5.1 Updating the Complete Strategy Engine
 
-The Streamlit dashboard components provide high-level interfaces for rendering different views.
+1. Modify the class definition to include your rule system
+2. Update the `record_rule_fired` method to track your rule system
+3. Update the `active_systems` dictionary initialization
 
 ```
 ```
 
-Key rendering functions:
+### 5.2 Updating Conflict Resolution
 
-| Function                         | Description                | File                                  |
-| -------------------------------- | -------------------------- | ------------------------------------- |
-| `render_overview()`              | Main dashboard overview    | `components/overview_view.py`         |
-| `render_degradation_view()`      | Tire degradation analysis  | `components/degradation_view.py`      |
-| `render_gap_analysis()`          | Gap analysis visualization | `components/gap_analysis_view.py`     |
-| `render_time_predictions_view()` | Lap time predictions       | `components/time_predictions_view.py` |
-| `render_radio_analysis()`        | Team radio analysis        | `components/radio_analysis_view.py`   |
-| `render_recommendations_view()`  | Strategy recommendations   | `components/recommendations_view.py`  |
-| `render_strategy_chat()`         | LLM-powered strategy chat  | `components/strategy_chat.py`         |
-
-## 7. Main Application Flow
-
-The main application flow in `app.py` coordinates all the APIs:
+You may need to update the conflict resolution mechanism in `_resolve_conflicts` method if your new rules can potentially conflict with existing rules:
 
 ```
 ```
 
-## 8. Extending the System
+## 6. Testing Integration
 
-To extend the system with new capabilities:
+Testing is crucial to ensure that your new components integrate properly with the system.
 
-1. **Add new data sources**: Implement a data loader function and add to `utils/data_loader.py`
-2. **Add new processing**: Implement processing function in `utils/processing.py`
-3. **Add new models**: Create a prediction module following the pattern in `ML_tyre_pred/ML_utils/`
-4. **Add new rules**: Extend one of the rule classes or create a new rule class
-5. **Add new visualizations**: Add functions to `utils/visualization.py`
-6. **Add new UI components**: Create new component files in `components/`
+### 6.1 Testing Transformation Functions
 
-For detailed guidance on extending the system, see the [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md).
+Create test functions to verify that your transformation functions correctly convert data to facts:
+
+```
+```
+
+### 6.2 Testing Rule Activation
+
+Test that your rules are correctly activated when conditions are met:
+
+```
+```
+
+### 6.3 Integration Testing
+
+Finally, test that your components work within the complete system:
+
+```
+```
+
+## 7. Complete Integration Flow
+
+The following diagram provides an end-to-end view of the integration process, from loading data to generating recommendations:
+
+```
+```
+
+## 8. Common Integration Issues and Solutions
+
+| Issue                          | Possible Cause                                   | Solution                                                                            |
+| ------------------------------ | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Rules not activating           | Missing or incorrectly formatted facts           | Verify fact structure with print statements, ensure all required fields are present |
+| Type errors in facts           | Incorrect data types in transformation functions | Add explicit type conversion in transformation functions (e.g., `int()`, `float()`) |
+| Recommendations not showing up | Conflicts being resolved against your rules      | Check conflict resolution, adjust priorities or confidence levels                   |
+| Integration exceptions         | Import path issues                               | Make sure your modules are in the Python path, use absolute imports                 |
+| Duplicate rules firing         | Multiple rule systems handling same condition    | Use more specific rule conditions, add mutual exclusion constraints                 |
+
+## 9. Best Practices for Integration
+
+1. **Follow Naming Conventions**: Use consistent prefixes for your rule methods (e.g., `weather_*` for weather rules)
+
+2. **Document Everything**: Add detailed docstrings to all new functions, methods, and classes
+
+3. **Handle Errors Gracefully**: Wrap transformation functions in try-except blocks to prevent failure cascades
+
+4. **Test Incrementally**: Test each component separately before full integration
+
+5. **Be Mindful of Performance**: Avoid expensive operations in rule conditions as they evaluate frequently
+
+6. **Maintain Backward Compatibility**: Don't modify existing fact structures, extend them instead
+
+7. **Use Debug Flags**: Add debug parameters to transformation functions for easier troubleshooting
+
+## Summary
+
+This integration guide provides the foundation for extending the F1 Strategy Manager with new data sources, models, and rules. By following the outlined steps and patterns, you can add new capabilities while maintaining compatibility with the existing system.
+
+The key steps for successful integration are:
+
+1. Create transformation functions for new data sources
+2. Define new fact classes if needed
+3. Implement a custom rule system
+4. Update the complete strategy engine
+5. Test each component and the complete integration
+
+For specific implementation details, refer to the existing modules which serve as excellent patterns to follow.
 
 ### On this page
 
-- [API Reference](#api-reference.md)
-- [1. Core API Structure](#1-core-api-structure.md)
-- [2. Data Loading and Processing APIs](#2-data-loading-and-processing-apis.md)
-- [2.1 Data Loading Functions](#21-data-loading-functions.md)
-- [2.2 Data Processing Functions](#22-data-processing-functions.md)
-- [3. Machine Learning Model APIs](#3-machine-learning-model-apis.md)
-- [3.1 Lap Time Prediction API](#31-lap-time-prediction-api.md)
-- [3.2 Tire Degradation Prediction API](#32-tire-degradation-prediction-api.md)
-- [4. Expert System API](#4-expert-system-api.md)
-- [4.1 Class Hierarchy](#41-class-hierarchy.md)
-- [4.2 Expert System Fact Classes](#42-expert-system-fact-classes.md)
-- [4.3 Rule Engine API](#43-rule-engine-api.md)
-- [4.4 Integrated Analysis Functions](#44-integrated-analysis-functions.md)
-- [5. Visualization API](#5-visualization-api.md)
-- [5.1 Degradation Visualization Functions](#51-degradation-visualization-functions.md)
-- [5.2 Gap Analysis Visualization Functions](#52-gap-analysis-visualization-functions.md)
-- [6. UI Component APIs](#6-ui-component-apis.md)
-- [7. Main Application Flow](#7-main-application-flow.md)
-- [8. Extending the System](#8-extending-the-system.md)
+- [Integration Guide](#integration-guide.md)
+- [1. System Architecture and Integration Points](#1-system-architecture-and-integration-points.md)
+- [2. Adding New Data Sources](#2-adding-new-data-sources.md)
+- [2.1 Data Source Requirements](#21-data-source-requirements.md)
+- [2.2 Creating Transformation Functions](#22-creating-transformation-functions.md)
+- [2.3 Implementation Steps](#23-implementation-steps.md)
+- [3. Creating Custom Fact Classes](#3-creating-custom-fact-classes.md)
+- [3.1 Fact Class Requirements](#31-fact-class-requirements.md)
+- [3.2 Implementation Example](#32-implementation-example.md)
+- [4. Creating Custom Rule Systems](#4-creating-custom-rule-systems.md)
+- [4.1 Rule System Architecture](#41-rule-system-architecture.md)
+- [4.2 Implementation Steps](#42-implementation-steps.md)
+- [5. Integrating with the Complete Strategy Engine](#5-integrating-with-the-complete-strategy-engine.md)
+- [5.1 Updating the Complete Strategy Engine](#51-updating-the-complete-strategy-engine.md)
+- [5.2 Updating Conflict Resolution](#52-updating-conflict-resolution.md)
+- [6. Testing Integration](#6-testing-integration.md)
+- [6.1 Testing Transformation Functions](#61-testing-transformation-functions.md)
+- [6.2 Testing Rule Activation](#62-testing-rule-activation.md)
+- [6.3 Integration Testing](#63-integration-testing.md)
+- [7. Complete Integration Flow](#7-complete-integration-flow.md)
+- [8. Common Integration Issues and Solutions](#8-common-integration-issues-and-solutions.md)
+- [9. Best Practices for Integration](#9-best-practices-for-integration.md)
+- [Summary](#summary.md)
