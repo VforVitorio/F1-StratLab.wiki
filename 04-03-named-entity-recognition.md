@@ -1,39 +1,5 @@
 # Named Entity Recognition
 
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-# Named Entity Recognition
-
 - [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
 - [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
 - [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
@@ -41,17 +7,6 @@
 - [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
 - [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
 - [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
-
-This document details the Named Entity Recognition (NER) component of the F1 Strategy Manager's Natural Language Processing pipeline. The NER system extracts structured information from team radio communications, identifying key racing concepts such as actions, track conditions, and strategic instructions. This structured data enables the expert system to make informed strategy decisions based on radio communications.
-
-For information about the overall NLP pipeline, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md), and for details on other components like sentiment analysis and intent classification, see [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md).
-
-## 1. Overview and Purpose
-
-The Named Entity Recognition system identifies and extracts domain-specific entities from Formula 1 team radio messages. While traditional NER systems focus on general entities like people and locations, our custom F1 NER system recognizes racing-specific concepts such as track conditions, pit call instructions, and technical issues.
-
-```
-```
 
 ## 2. Entity Types
 
@@ -124,21 +79,6 @@ Key steps in the process:
 1. **Tokenization**: The raw text is tokenized using BERT's WordPiece tokenizer
 2. **Prediction**: Tokens are processed through the model to predict BIO tags
 3. **Entity Extraction**: Consecutive tokens with matching entity types are combined
-4. **Structured Output**: Entities are formatted into a JSON structure for the expert system
-
-## 5. Integration with NLP Pipeline
-
-The NER component is integrated with sentiment analysis and intent classification to provide comprehensive understanding of radio messages:
-
-```
-```
-
-The pipeline outputs a standardized JSON format including:
-
-- Original message text
-- Sentiment classification (positive, negative, neutral)
-- Intent classification (ORDER, INFORMATION, QUESTION, etc.)
-- Extracted entities with their types
 
 ## 6. Example Output
 
@@ -201,21 +141,3 @@ The structured entity information from the NER component is consumed by the F1 S
 The NER results inform strategic decisions such as:
 
 - When to pit based on weather changes mentioned in radio
-- How to respond to technical issues reported by the driver
-- Adjusting race tactics based on incidents or track conditions
-- Monitoring competitor strategies mentioned in radio communications
-
-### On this page
-
-- [Named Entity Recognition](#named-entity-recognition.md)
-- [1. Overview and Purpose](#1-overview-and-purpose.md)
-- [2. Entity Types](#2-entity-types.md)
-- [3. Technical Implementation](#3-technical-implementation.md)
-- [3.1 BIO Tagging Approach](#31-bio-tagging-approach.md)
-- [3.2 Model Architecture](#32-model-architecture.md)
-- [4. Data Processing Pipeline](#4-data-processing-pipeline.md)
-- [5. Integration with NLP Pipeline](#5-integration-with-nlp-pipeline.md)
-- [6. Example Output](#6-example-output.md)
-- [7. From NER to Strategy Decisions](#7-from-ner-to-strategy-decisions.md)
-- [8. Implementation Details](#8-implementation-details.md)
-- [9. Usage in the Strategy System](#9-usage-in-the-strategy-system.md)

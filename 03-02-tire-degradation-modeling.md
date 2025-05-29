@@ -1,39 +1,5 @@
 # Tire Degradation Modeling
 
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-# Tire Degradation Modeling
-
 - [scripts/ML\_tyre\_pred/ML\_utils/N01\_tire\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N01_tire_prediction.py)
 - [scripts/ML\_tyre\_pred/ML\_utils/N02\_model\_tire\_predictions.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N02_model_tire_predictions.py)
 - [scripts/ML\_tyre\_pred/ML\_utils/pitstops\_bar.jpg](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/pitstops_bar.jpg)
@@ -219,25 +185,6 @@ The final output of the tire degradation prediction system is a structured DataF
 | LapsAheadPred            | How many laps ahead of current (1-3)              |
 | PredictedDegradationRate | Predicted degradation rate in seconds             |
 
-## Integration with Strategy Engine
-
-The tire degradation predictions are integrated into the F1 Strategy Engine through degradation facts and rules.
-
-### System Integration Diagram
-
-```
-```
-
-### Integration with Expert System
-
-The tire degradation predictions feed into the expert system to trigger rules like:
-
-1. **High Degradation Pit Stop**: When degradation exceeds thresholds
-2. **Performance Cliff Detection**: Detecting imminent severe performance drops
-3. **Comparative Strategy Evaluation**: Assessing different compound choices
-
-The output of the tire degradation model serves as input facts for the `F1DegradationRules` component in the expert system.
-
 ### Real-time Prediction for Strategy Decisions
 
 The system supports real-time prediction during a race, with monitoring starting at compound-specific lap thresholds:
@@ -273,15 +220,3 @@ This module represents a critical component in the F1 Strategy Manager's ability
 - [Degradation Metrics Calculation](#degradation-metrics-calculation.md)
 - [Sequence Creation](#sequence-creation.md)
 - [Model Architecture](#model-architecture.md)
-- [Temporal Convolutional Network (TCN)](#temporal-convolutional-network-tcn.md)
-- [Key Model Components](#key-model-components.md)
-- [Ensemble Prediction Approach](#ensemble-prediction-approach.md)
-- [Prediction Process](#prediction-process.md)
-- [Model Loading and Preparation](#model-loading-and-preparation.md)
-- [Making Predictions](#making-predictions.md)
-- [Output Format](#output-format.md)
-- [Integration with Strategy Engine](#integration-with-strategy-engine.md)
-- [System Integration Diagram](#system-integration-diagram.md)
-- [Integration with Expert System](#integration-with-expert-system.md)
-- [Real-time Prediction for Strategy Decisions](#real-time-prediction-for-strategy-decisions.md)
-- [Conclusion](#conclusion.md)

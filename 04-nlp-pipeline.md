@@ -1,39 +1,5 @@
 # Radio Message Rules
 
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-# Radio Message Rules
-
 - [scripts/IS\_agent/N03\_lap\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N03_lap_time_rules.ipynb)
 - [scripts/IS\_agent/N04\_nlp\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N04_nlp_rules.ipynb)
 - [scripts/IS\_agent/utils/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N03_lap_time_rules.py)
@@ -41,23 +7,6 @@
 - [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
 - [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
 - [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
-
-This page documents the radio message rules component of the F1 Strategy Manager system. These rules analyze natural language communications from team radio to generate strategic recommendations. For information about other rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), or the complete [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
-
-## 1. Overview
-
-The Radio Message Rules subsystem leverages Natural Language Processing (NLP) to extract valuable strategic information from team radio communications. This component connects the qualitative driver and team feedback with the quantitative race analysis, enabling a more comprehensive strategy engine.
-
-```
-```
-
-## 2. NLP Pipeline Architecture
-
-The radio message analysis pipeline transforms unstructured radio communications into structured data using a three-model approach:
-
-1. **Sentiment Analysis**: Determines emotional tone (positive, negative, neutral)
-2. **Intent Classification**: Categorizes communication purpose (ORDER, INFORMATION, etc.)
-3. **Named Entity Recognition**: Extracts specific entities (actions, situations, incidents)
 
 ### 2.1. Sentiment Analysis Model
 
@@ -226,23 +175,3 @@ The Radio Message Rules system has the following characteristics:
 3. **Error Handling**:
 
    - Confidence scores indicate rule certainty
-   - Rules prioritize recommendations (1-3 scale)
-   - System can function with partial information
-
-### On this page
-
-- [Radio Message Rules](#radio-message-rules.md)
-- [1. Overview](#1-overview.md)
-- [2. NLP Pipeline Architecture](#2-nlp-pipeline-architecture.md)
-- [2.1. Sentiment Analysis Model](#21-sentiment-analysis-model.md)
-- [2.2. Intent Classification Model](#22-intent-classification-model.md)
-- [2.3. Named Entity Recognition](#23-named-entity-recognition.md)
-- [2.4. Pipeline Integration](#24-pipeline-integration.md)
-- [3. Radio Rules Implementation](#3-radio-rules-implementation.md)
-- [3.1. Grip Issue Response Rule](#31-grip-issue-response-rule.md)
-- [3.2. Weather Information Adjustment Rule](#32-weather-information-adjustment-rule.md)
-- [3.3. Incident Reaction Rule](#33-incident-reaction-rule.md)
-- [4. Integration Flow](#4-integration-flow.md)
-- [5. Example Usage and Testing](#5-example-usage-and-testing.md)
-- [6. Transcription Capability](#6-transcription-capability.md)
-- [7. Performance and Limitations](#7-performance-and-limitations.md)
