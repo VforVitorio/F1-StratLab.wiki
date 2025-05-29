@@ -24,8 +24,8 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 - [Documentation](#documentation)
 - [Documentation](#documentation)
 - [Documentation](#documentation)
-- [Documentation](#documentation)
 - [/private-repo](#/private-repo)
+- [Documentation](#documentation)
 
 
 ---
@@ -2760,60 +2760,6 @@ This architecture enables the system to provide comprehensive strategy recommend
 
 # Documentation
 
-## Purpose and Scope
-
-The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
-
-1. Analyze real-time race data from multiple sources
-
-## Key Components
-
-### Data Sources and Processing
-
-The system ingests and processes data from three primary sources:
-
-1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
-2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
-3. **Video Footage**: Raw race footage for gap calculation and position tracking
-
-Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
-
-| Function                          | Purpose                                                                 | Source File   |
-| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
-| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
-| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
-
-### Streamlit Interface
-
-The user interface is built with Streamlit and provides multiple specialized views:
-
-1. **Strategy Recommendations View**: Displays AI-powered recommendations
-2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
-3. **Radio Analysis View**: Shows insights from team radio communications
-4. **Time Predictions View**: Displays lap time predictions
-5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
-
-The UI components are organized in the `components` directory, with each view implemented as a separate module.
-
-## Data Flow
-
-The following diagram illustrates how data flows through the system from input sources to the user interface:
-
-```
-```
-
-Key steps in the data flow:
-
-1. **Data Acquisition**: Raw data is collected from multiple sources
-2. **Processing**: The `processing.py` module transforms raw data into standardized formats
-3. **Analysis**: Machine learning models generate predictions and insights
-4. **Rule Evaluation**: The expert system applies rules to generate recommendations
-5. **Visualization**: The UI components render the processed data and recommendations
-
----
-
-# Documentation
-
 ## Dashboard Architecture
 
 The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
@@ -2928,6 +2874,60 @@ The dashboard implements several performance optimizations:
 The dashboard is implemented across several key files:
 
 | File                     | Purpose                                        |
+
+---
+
+# Documentation
+
+## Purpose and Scope
+
+The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
+
+1. Analyze real-time race data from multiple sources
+
+## Key Components
+
+### Data Sources and Processing
+
+The system ingests and processes data from three primary sources:
+
+1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
+2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
+3. **Video Footage**: Raw race footage for gap calculation and position tracking
+
+Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
+
+| Function                          | Purpose                                                                 | Source File   |
+| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
+| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
+| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
+
+### Streamlit Interface
+
+The user interface is built with Streamlit and provides multiple specialized views:
+
+1. **Strategy Recommendations View**: Displays AI-powered recommendations
+2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
+3. **Radio Analysis View**: Shows insights from team radio communications
+4. **Time Predictions View**: Displays lap time predictions
+5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
+
+The UI components are organized in the `components` directory, with each view implemented as a separate module.
+
+## Data Flow
+
+The following diagram illustrates how data flows through the system from input sources to the user interface:
+
+```
+```
+
+Key steps in the data flow:
+
+1. **Data Acquisition**: Raw data is collected from multiple sources
+2. **Processing**: The `processing.py` module transforms raw data into standardized formats
+3. **Analysis**: Machine learning models generate predictions and insights
+4. **Rule Evaluation**: The expert system applies rules to generate recommendations
+5. **Visualization**: The UI components render the processed data and recommendations
 
 ---
 
@@ -3270,6 +3270,26 @@ Before rules can be applied, raw data must be transformed into fact objects. The
 
 ---
 
+# /private-repo
+
+Private Repository Access - Devin
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+# Sign up forDevinto access private repos
+
+You need to sign up for Devin to access and index private repositories.
+
+- Wiki and search for all your Github repos
+- $20 minimum to get started on the Core Plan
+- Build more with Devin, the AI software engineering agent
+
+[Sign up](https://app.devin.ai/signup)
+
+---
+
 # Documentation
 
 ### High-Level Architecture
@@ -3580,26 +3600,6 @@ When integrating new components, follow these patterns:
    ```
 
 3. **Error Handling with Fallbacks**: Provide alternatives when primary data is unavailable
-
----
-
-# /private-repo
-
-Private Repository Access - Devin
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-# Sign up forDevinto access private repos
-
-You need to sign up for Devin to access and index private repositories.
-
-- Wiki and search for all your Github repos
-- $20 minimum to get started on the Core Plan
-- Build more with Devin, the AI software engineering agent
-
-[Sign up](https://app.devin.ai/signup)
 
 ---
 
