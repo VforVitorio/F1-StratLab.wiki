@@ -1,9 +1,41 @@
 # Strategy Chat Interface
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+[powered by](https://devin.ai)
+[Devin](https://devin.ai)
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+# Strategy Chat Interface
 Relevant source files
 - [scripts/app/components/strategy\_chat.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_chat.py)
 - [scripts/app/utils/data\_loader.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/data_loader.py)
 The Strategy Chat Interface is an LLM-powered conversational component of the F1 Strategy Manager that enables users to interact with the system through natural language. It provides a ChatGPT-style interface where users can ask questions, seek explanations about race strategy, and analyze F1-related data including uploaded images such as charts and graphs.
 This interface serves as a complementary tool to the other specialized data visualization views in the system (see [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md), [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md), [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md), and [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)). While those components provide structured visualizations of specific data types, the Strategy Chat Interface offers a more flexible, conversational way to explore F1 strategy concepts.
+## 1. Architecture Overview
+The Strategy Chat Interface is built as a Streamlit component that integrates with a locally-hosted LLM service (Ollama) to provide F1-specific strategic insights and explanations.
 ### Component Architecture
 ```
 ```
@@ -76,3 +108,21 @@ The Strategy Chat Interface requires:
 2. Compatible LLM models with multimodal support (for image analysis)
 3. Streamlit for the web interface components
 If the Ollama service is unavailable, the interface will display appropriate error messages and fallback gracefully.
+### On this page
+- [Strategy Chat Interface](#strategy-chat-interface.md)
+- [1. Architecture Overview](#1-architecture-overview.md)
+- [Component Architecture](#component-architecture.md)
+- [Data Flow](#data-flow.md)
+- [2. Key Components](#2-key-components.md)
+- [2.1 Chat Interface Components](#21-chat-interface-components.md)
+- [2.2 Message Structure](#22-message-structure.md)
+- [3. Functionality](#3-functionality.md)
+- [3.1 Formula 1 Strategic Assistant](#31-formula-1-strategic-assistant.md)
+- [3.2 Image Analysis Capabilities](#32-image-analysis-capabilities.md)
+- [3.3 Chat Session Management](#33-chat-session-management.md)
+- [4. Implementation Details](#4-implementation-details.md)
+- [4.1 Streaming Responses](#41-streaming-responses.md)
+- [4.2 Model Configuration](#42-model-configuration.md)
+- [4.3 External Integration](#43-external-integration.md)
+- [5. UI Design](#5-ui-design.md)
+- [6. Technical Requirements](#6-technical-requirements.md)

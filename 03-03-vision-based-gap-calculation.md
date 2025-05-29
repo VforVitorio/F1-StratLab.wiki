@@ -1,8 +1,43 @@
 # Vision-based Gap Calculation
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+[powered by](https://devin.ai)
+[Devin](https://devin.ai)
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+# Vision-based Gap Calculation
 Relevant source files
 - [scripts/YOLO\_fine\_tune.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/YOLO_fine_tune.ipynb)
 - [scripts/gap\_calculation.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/gap_calculation.ipynb)
 - [scripts/yolo11n.pt](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/yolo11n.pt)
+This document explains the computer vision system used to accurately calculate gaps between Formula 1 cars from video footage. The system leverages YOLOv8 object detection to identify cars and their teams, then calculates real-world distances and time gaps to support strategic decision-making. This data feeds into the gap analysis rules covered in [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md) and the gap analysis view described in [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md).
+## 1. System Overview
+The gap calculation system processes F1 race footage to extract real-time information about the relative positions of cars on track. This information is crucial for identifying undercut opportunities, defensive positioning, and overall race progress.
+```
+```
 ## 2. YOLOv8 Model for Team Identification
 The system uses a customized YOLOv8 model specifically fine-tuned to identify all 10 Formula 1 teams. This model is essential for tracking cars and ensuring gap measurements are accurate and meaningful by identifying which teams are involved.
 ### 2.1 Model Architecture and Training
@@ -89,3 +124,22 @@ The gap calculation system integrates with the broader F1 Strategy Manager syste
 - **Speed estimation**: Gap time calculations assume a constant speed of 300 km/h, which is a simplification.
 - **Perspective effects**: Distances can be less accurate when cars are far from the camera or in unusual orientations.
 - **Occlusion**: Partially visible cars may affect detection and measurement accuracy.
+These limitations are mitigated through the classification history system and team-specific thresholds.
+### On this page
+- [Vision-based Gap Calculation](#vision-based-gap-calculation.md)
+- [1. System Overview](#1-system-overview.md)
+- [2. YOLOv8 Model for Team Identification](#2-yolov8-model-for-team-identification.md)
+- [2.1 Model Architecture and Training](#21-model-architecture-and-training.md)
+- [2.2 Model Performance and Thresholds](#22-model-performance-and-thresholds.md)
+- [3. Video Processing Pipeline](#3-video-processing-pipeline.md)
+- [3.1 Frame Processing and Detection](#31-frame-processing-and-detection.md)
+- [3.2 Object Tracking System](#32-object-tracking-system.md)
+- [4. Gap Calculation Algorithm](#4-gap-calculation-algorithm.md)
+- [4.1 Distance Calculation Method](#41-distance-calculation-method.md)
+- [4.2 Implementation Details](#42-implementation-details.md)
+- [5. Data Extraction System](#5-data-extraction-system.md)
+- [5.1 Sampling Approach](#51-sampling-approach.md)
+- [5.2 Output Format and Integration](#52-output-format-and-integration.md)
+- [6. Visualization Capabilities](#6-visualization-capabilities.md)
+- [7. System Integration](#7-system-integration.md)
+- [8. Limitations and Considerations](#8-limitations-and-considerations.md)

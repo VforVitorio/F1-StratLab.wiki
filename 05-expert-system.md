@@ -1,4 +1,34 @@
 # Integrated Rule Engine
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+[powered by](https://devin.ai)
+[Devin](https://devin.ai)
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+# Integrated Rule Engine
 Relevant source files
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
@@ -10,6 +40,14 @@ Relevant source files
 - [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
 - [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
 The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
+For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
+## Architecture Overview
+The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
+```
+```
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
+- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
+- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
 ## Fact Types and Knowledge Representation
 The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
 ```
@@ -108,3 +146,19 @@ In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button t
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
 ## Conclusion
 The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
+### On this page
+- [Integrated Rule Engine](#integrated-rule-engine.md)
+- [Architecture Overview](#architecture-overview.md)
+- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
+- [Core Components](#core-components.md)
+- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
+- [Active Systems Tracking](#active-systems-tracking.md)
+- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
+- [Conflict Resolution Process](#conflict-resolution-process.md)
+- [Conflicting Action Pairs](#conflicting-action-pairs.md)
+- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
+- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
+- [Example Usage](#example-usage.md)
+- [Integration with UI](#integration-with-ui.md)
+- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
+- [Conclusion](#conclusion.md)

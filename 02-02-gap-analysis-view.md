@@ -1,4 +1,34 @@
 # Gap Analysis View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+[powered by](https://devin.ai)
+[Devin](https://devin.ai)
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+# Gap Analysis View
 Relevant source files
 - [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
 - [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
@@ -8,6 +38,8 @@ Relevant source files
 - [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
 ## Purpose and Scope
 The Gap Analysis View is a critical component of the F1 Strategy Manager dashboard that provides comprehensive visualization and analysis of the gaps between cars throughout a race. This view enables strategists to identify potential undercut and overcut opportunities, analyze gap consistency, and detect strategic windows for pit stops. For information about strategy recommendations derived from gap analysis, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
+## System Architecture
+The Gap Analysis View integrates with the overall F1 Strategy Manager system as a component of the Streamlit dashboard. It processes gap data collected through telemetry and vision-based gap calculation to provide strategic insights.
 ### Integration with F1 Strategy Manager
 ```
 ```
@@ -74,3 +106,21 @@ The Gap Analysis View is particularly useful for:
 2. **Performance Engineers**: To analyze consistent gap maintenance as a driver performance metric
 3. **Team Principals**: To understand race dynamics and strategic decision points
 4. **Post-Race Analysis**: To evaluate if all strategic opportunities were correctly identified and executed
+### On this page
+- [Gap Analysis View](#gap-analysis-view.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [System Architecture](#system-architecture.md)
+- [Integration with F1 Strategy Manager](#integration-with-f1-strategy-manager.md)
+- [Data Flow Process](#data-flow-process.md)
+- [Core Components](#core-components.md)
+- [1. Gap Evolution Visualization](#1-gap-evolution-visualization.md)
+- [2. Undercut Opportunities Detection](#2-undercut-opportunities-detection.md)
+- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
+- [4. Strategic Insights Dashboard](#4-strategic-insights-dashboard.md)
+- [User Interface Structure](#user-interface-structure.md)
+- [Tab Structure Implementation](#tab-structure-implementation.md)
+- [Strategic Windows Calculation](#strategic-windows-calculation.md)
+- [Strategic Window Data Structure](#strategic-window-data-structure.md)
+- [Integration with Export Functionality](#integration-with-export-functionality.md)
+- [Performance Considerations](#performance-considerations.md)
+- [Practical Application](#practical-application.md)
