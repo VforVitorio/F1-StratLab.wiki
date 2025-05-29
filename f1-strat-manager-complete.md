@@ -12,20 +12,20 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 ### Streamlit Dashboard
 - **[Streamlit Dashboard](#streamlit-dashboard)**
   - [Strategy Recommendations View](#strategy-recommendations-view)
-  - [Gap Analysis View](#gap-analysis-view)
   - [Time Predictions View](#time-predictions-view)
+  - [Gap Analysis View](#gap-analysis-view)
   - [Strategy Chat Interface](#strategy-chat-interface)
 
 ### Machine Learning Models
 - **[Machine Learning Models](#machine-learning-models)**
-  - [Lap Time Prediction](#lap-time-prediction)
   - [Tire Degradation Modeling](#tire-degradation-modeling)
+  - [Lap Time Prediction](#lap-time-prediction)
   - [Vision-based Gap Calculation](#vision-based-gap-calculation)
 
 ### NLP Pipeline
 - **[NLP Pipeline](#nlp-pipeline)**
-  - [Sentiment and Intent Analysis](#sentiment-and-intent-analysis)
   - [Named Entity Recognition](#named-entity-recognition)
+  - [Sentiment and Intent Analysis](#sentiment-and-intent-analysis)
 
 ### Expert System
 - **[Expert System](#expert-system)**
@@ -1067,6 +1067,175 @@ The styling follows a dark theme with consistent color coding for different acti
 - [Data Flow and Integration](#data-flow-and-integration.md)
 - [Styling and Visual Design](#styling-and-visual-design.md)
 
+#### Time Predictions View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+#### Time Predictions View
+
+- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
+- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
+- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
+- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
+- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
+- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+
+The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
+
+For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
+
+#### Purpose
+
+This component allows race strategists to:
+
+1. Visualize predicted vs. actual lap times for any driver
+2. Evaluate prediction accuracy through error metrics
+3. Identify laps with significant prediction errors
+4. Understand performance trends to inform strategy decisions
+
+#### Component Architecture
+
+The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
+
+```
+```
+
+#### Core Implementation
+
+The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
+
+```
+```
+
+#### Visualization Components
+
+The Time Predictions View generates three main visual elements:
+
+#### 1. Mean Absolute Error (MAE) Metric
+
+A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
+
+```
+```
+
+#### 2. Top Errors Table
+
+A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
+
+| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
+| --- | ------------- | ------------------ | -------------- |
+| 24  | 84.234        | 85.012             | 0.778          |
+| 42  | 85.121        | 84.452             | 0.669          |
+| 18  | 83.998        | 84.567             | 0.569          |
+| 36  | 85.765        | 85.254             | 0.511          |
+| 11  | 84.321        | 84.789             | 0.468          |
+
+#### 3. Comparison Chart
+
+An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
+
+```
+```
+
+#### Data Requirements
+
+For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
+
+| Column           | Description              | Type            |
+| ---------------- | ------------------------ | --------------- |
+| DriverNumber     | Car number of the driver | integer         |
+| LapNumber        | Sequential lap number    | integer         |
+| LapTime          | Actual recorded lap time | float (seconds) |
+| PredictedLapTime | Model-predicted lap time | float (seconds) |
+
+The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
+
+#### Prediction Model Integration
+
+The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
+
+```
+```
+
+Key features used for prediction include:
+
+- Tire compound and age
+- Speed at various track segments
+- Historical data from previous laps
+- Sequential features capturing trends
+
+#### Integration with Other Views
+
+The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
+
+```
+```
+
+The prediction data can also be included in strategy reports via the report export functionality.
+
+#### Practical Usage
+
+When using the Time Predictions View:
+
+1. Select a driver from the dashboard
+2. The view automatically filters prediction data for that driver
+3. Review the MAE to assess overall prediction quality
+4. Examine the top errors table to identify specific problematic laps
+5. Analyze the comparison chart to detect patterns or trends in performance
+6. Use these insights to inform race strategy decisions
+
+The view is particularly valuable for:
+
+- Validating the prediction model's reliability
+- Understanding how different race conditions affect performance
+- Identifying unexpected performance changes that may require strategy adjustments
+- Providing data-driven support for strategic decisions
+
+#### On this page
+
+- [Time Predictions View](#time-predictions-view.md)
+- [Purpose](#purpose.md)
+- [Component Architecture](#component-architecture.md)
+- [Core Implementation](#core-implementation.md)
+- [Visualization Components](#visualization-components.md)
+- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
+- [2. Top Errors Table](#2-top-errors-table.md)
+- [3. Comparison Chart](#3-comparison-chart.md)
+- [Data Requirements](#data-requirements.md)
+- [Prediction Model Integration](#prediction-model-integration.md)
+- [Integration with Other Views](#integration-with-other-views.md)
+- [Practical Usage](#practical-usage.md)
+
 #### Gap Analysis View
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -1239,175 +1408,6 @@ The Gap Analysis View is particularly useful for:
 - [Integration with Export Functionality](#integration-with-export-functionality.md)
 - [Performance Considerations](#performance-considerations.md)
 - [Practical Application](#practical-application.md)
-
-#### Time Predictions View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-#### Time Predictions View
-
-- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
-- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
-- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
-- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
-- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
-- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
-
-The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
-
-For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
-
-#### Purpose
-
-This component allows race strategists to:
-
-1. Visualize predicted vs. actual lap times for any driver
-2. Evaluate prediction accuracy through error metrics
-3. Identify laps with significant prediction errors
-4. Understand performance trends to inform strategy decisions
-
-#### Component Architecture
-
-The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
-
-```
-```
-
-#### Core Implementation
-
-The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
-
-```
-```
-
-#### Visualization Components
-
-The Time Predictions View generates three main visual elements:
-
-#### 1. Mean Absolute Error (MAE) Metric
-
-A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
-
-```
-```
-
-#### 2. Top Errors Table
-
-A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
-
-| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
-| --- | ------------- | ------------------ | -------------- |
-| 24  | 84.234        | 85.012             | 0.778          |
-| 42  | 85.121        | 84.452             | 0.669          |
-| 18  | 83.998        | 84.567             | 0.569          |
-| 36  | 85.765        | 85.254             | 0.511          |
-| 11  | 84.321        | 84.789             | 0.468          |
-
-#### 3. Comparison Chart
-
-An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
-
-```
-```
-
-#### Data Requirements
-
-For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
-
-| Column           | Description              | Type            |
-| ---------------- | ------------------------ | --------------- |
-| DriverNumber     | Car number of the driver | integer         |
-| LapNumber        | Sequential lap number    | integer         |
-| LapTime          | Actual recorded lap time | float (seconds) |
-| PredictedLapTime | Model-predicted lap time | float (seconds) |
-
-The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
-
-#### Prediction Model Integration
-
-The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
-
-```
-```
-
-Key features used for prediction include:
-
-- Tire compound and age
-- Speed at various track segments
-- Historical data from previous laps
-- Sequential features capturing trends
-
-#### Integration with Other Views
-
-The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
-
-```
-```
-
-The prediction data can also be included in strategy reports via the report export functionality.
-
-#### Practical Usage
-
-When using the Time Predictions View:
-
-1. Select a driver from the dashboard
-2. The view automatically filters prediction data for that driver
-3. Review the MAE to assess overall prediction quality
-4. Examine the top errors table to identify specific problematic laps
-5. Analyze the comparison chart to detect patterns or trends in performance
-6. Use these insights to inform race strategy decisions
-
-The view is particularly valuable for:
-
-- Validating the prediction model's reliability
-- Understanding how different race conditions affect performance
-- Identifying unexpected performance changes that may require strategy adjustments
-- Providing data-driven support for strategic decisions
-
-#### On this page
-
-- [Time Predictions View](#time-predictions-view.md)
-- [Purpose](#purpose.md)
-- [Component Architecture](#component-architecture.md)
-- [Core Implementation](#core-implementation.md)
-- [Visualization Components](#visualization-components.md)
-- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
-- [2. Top Errors Table](#2-top-errors-table.md)
-- [3. Comparison Chart](#3-comparison-chart.md)
-- [Data Requirements](#data-requirements.md)
-- [Prediction Model Integration](#prediction-model-integration.md)
-- [Integration with Other Views](#integration-with-other-views.md)
-- [Practical Usage](#practical-usage.md)
 
 #### Strategy Chat Interface
 
@@ -1791,227 +1791,6 @@ These enhancements will continue to improve the accuracy and scope of the strate
 - [Performance and Accuracy Metrics](#performance-and-accuracy-metrics.md)
 - [Future Model Enhancements](#future-model-enhancements.md)
 
-#### Lap Time Prediction
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-#### Lap Time Prediction
-
-- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
-- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
-- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
-
-#### Purpose and Scope
-
-The Lap Time Prediction system is a core component of the F1 Strategy Manager that estimates future lap times for drivers based on historical telemetry data, tire conditions, and other race factors. These predictions enable strategic decision-making, particularly for pit stop timing and race pace management.
-
-For related prediction systems, see [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md) which focuses specifically on tire performance decline over time.
-
-#### System Overview
-
-The lap time prediction system uses an XGBoost machine learning model trained on historical race data to predict lap times with high accuracy (Mean Absolute Error of approximately 0.09 seconds). The system processes telemetry data from FastF1 API, enriches it with sequential features, and generates predictions that feed into the F1 Strategy Engine's decision-making process.
-
-```
-```
-
-#### Data Pipeline
-
-#### Data Sources
-
-The prediction system relies on multiple data sources to build a comprehensive view of race conditions:
-
-| Data Source | Description                  | Key Fields                                      |
-| ----------- | ---------------------------- | ----------------------------------------------- |
-| Laps        | Individual lap telemetry     | LapTime, Compound, TyreLife, Speed measurements |
-| Weather     | Environmental conditions     | AirTemp, TrackTemp, Humidity, WindSpeed         |
-| Intervals   | Gap information between cars | gap\_to\_leader, interval\_in\_seconds          |
-| Pitstops    | Pit stop information         | PitInTime, PitOutTime, Compound change          |
-
-The system primarily focuses on lap-specific data including tire compounds, tire age, sector times, and speed measurements at various points on the track.
-
-#### Data Validation and Processing
-
-Before prediction can occur, the system validates input data through the following steps:
-
-1. **Input Validation**: Checks for required columns and correct data types
-2. **Data Type Conversion**: Ensures numerical values are properly formatted
-3. **Missing Value Handling**: Adds placeholders or calculates values for missing data points
-4. **Sequential Feature Creation**: Generates features that capture time-series relationships
-
-```
-```
-
-#### Model Architecture
-
-#### XGBoost Model
-
-The lap time prediction system utilizes an XGBoost regression model, which was selected for its:
-
-- High accuracy on time-series data
-- Robustness to outliers
-- Ability to capture non-linear relationships
-- Fast prediction speed for real-time strategy decisions
-
-The model is trained on historical race data and achieves a Mean Absolute Error (MAE) of approximately 0.09 seconds, making it reliable for strategic decision-making.
-
-#### Feature Importance
-
-The model relies on several key feature types:
-
-1. **Current State Features**:
-
-   - Tire compound (SOFT, MEDIUM, HARD, etc.)
-   - Tire age (number of laps)
-   - Current position in race
-   - Speed measurements (SpeedI1, SpeedI2, SpeedFL, SpeedST)
-
-2. **Sequential Features**:
-
-   - Previous lap time
-   - Speed deltas between consecutive laps
-   - Lap time trends
-
-3. **External Factors**:
-
-   - Track status
-   - Team/driver identifier
-
-#### Prediction Process
-
-#### Step 1: Model Loading
-
-The prediction process begins by loading the pre-trained XGBoost model:
-
-```
-```
-
-#### Step 2: Prediction Pipeline
-
-The complete prediction pipeline consists of the following steps:
-
-1. **Load model** - Retrieves the trained XGBoost model
-2. **Validate data** - Ensures input data meets requirements
-3. **Add sequential features** - Creates time-series based features
-4. **Prepare features** - Aligns input with model expectations
-5. **Make predictions** - Generates lap time estimates
-6. **Format results** - Structures output for consumption by other systems
-
-```
-```
-
-#### Step 3: Next Lap Prediction
-
-A key feature of the system is its ability to predict the next lap time based on the current state:
-
-1. The system identifies the last lap for each driver
-2. Creates a synthetic next lap entry with incremented tire age
-3. Predicts the lap time for this future state
-
-This next lap prediction is crucial for real-time strategy decisions during a race.
-
-#### Integration with Strategy Engine
-
-The lap time predictions are a critical input to the F1 Strategy Engine, which uses them to evaluate potential strategy options:
-
-```
-```
-
-The predictions flow into the expert system as facts, where they are processed by rule-based components to generate strategic recommendations.
-
-#### Usage in Application
-
-#### Streamlit Dashboard Integration
-
-The lap time predictions are visualized in the Streamlit dashboard's Time Predictions View, allowing race engineers to observe:
-
-1. Historical lap time performance
-2. Current predicted lap times
-3. Forecasted next lap times
-4. Comparative analysis between drivers
-
-This visualization helps race strategists understand the current race pace and make informed decisions.
-
-#### Prediction Function API
-
-The system exposes a primary function for generating predictions:
-
-```
-```
-
-This function accepts telemetry data as input and returns structured predictions that can be used by other system components.
-
-#### Performance and Limitations
-
-#### Model Accuracy
-
-The XGBoost model achieves strong performance metrics:
-
-- Mean Absolute Error (MAE): 0.09 seconds
-- Handles various tire compounds and track conditions reliably
-
-#### Limitations
-
-- Requires at least two previous laps to generate sequential features
-- Performance may degrade in highly unusual race conditions
-- Dependent on the quality and completeness of telemetry data
-
-#### On this page
-
-- [Lap Time Prediction](#lap-time-prediction.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [System Overview](#system-overview.md)
-- [Data Pipeline](#data-pipeline.md)
-- [Data Sources](#data-sources.md)
-- [Data Validation and Processing](#data-validation-and-processing.md)
-- [Model Architecture](#model-architecture.md)
-- [XGBoost Model](#xgboost-model.md)
-- [Feature Importance](#feature-importance.md)
-- [Prediction Process](#prediction-process.md)
-- [Step 1: Model Loading](#step-1-model-loading.md)
-- [Step 2: Prediction Pipeline](#step-2-prediction-pipeline.md)
-- [Step 3: Next Lap Prediction](#step-3-next-lap-prediction.md)
-- [Integration with Strategy Engine](#integration-with-strategy-engine.md)
-- [Usage in Application](#usage-in-application.md)
-- [Streamlit Dashboard Integration](#streamlit-dashboard-integration.md)
-- [Prediction Function API](#prediction-function-api.md)
-- [Performance and Limitations](#performance-and-limitations.md)
-- [Model Accuracy](#model-accuracy.md)
-- [Limitations](#limitations.md)
-
 #### Tire Degradation Modeling
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -2299,6 +2078,227 @@ This module represents a critical component in the F1 Strategy Manager's ability
 - [Integration with Expert System](#integration-with-expert-system.md)
 - [Real-time Prediction for Strategy Decisions](#real-time-prediction-for-strategy-decisions.md)
 - [Conclusion](#conclusion.md)
+
+#### Lap Time Prediction
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+#### Lap Time Prediction
+
+- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
+- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
+- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+
+#### Purpose and Scope
+
+The Lap Time Prediction system is a core component of the F1 Strategy Manager that estimates future lap times for drivers based on historical telemetry data, tire conditions, and other race factors. These predictions enable strategic decision-making, particularly for pit stop timing and race pace management.
+
+For related prediction systems, see [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md) which focuses specifically on tire performance decline over time.
+
+#### System Overview
+
+The lap time prediction system uses an XGBoost machine learning model trained on historical race data to predict lap times with high accuracy (Mean Absolute Error of approximately 0.09 seconds). The system processes telemetry data from FastF1 API, enriches it with sequential features, and generates predictions that feed into the F1 Strategy Engine's decision-making process.
+
+```
+```
+
+#### Data Pipeline
+
+#### Data Sources
+
+The prediction system relies on multiple data sources to build a comprehensive view of race conditions:
+
+| Data Source | Description                  | Key Fields                                      |
+| ----------- | ---------------------------- | ----------------------------------------------- |
+| Laps        | Individual lap telemetry     | LapTime, Compound, TyreLife, Speed measurements |
+| Weather     | Environmental conditions     | AirTemp, TrackTemp, Humidity, WindSpeed         |
+| Intervals   | Gap information between cars | gap\_to\_leader, interval\_in\_seconds          |
+| Pitstops    | Pit stop information         | PitInTime, PitOutTime, Compound change          |
+
+The system primarily focuses on lap-specific data including tire compounds, tire age, sector times, and speed measurements at various points on the track.
+
+#### Data Validation and Processing
+
+Before prediction can occur, the system validates input data through the following steps:
+
+1. **Input Validation**: Checks for required columns and correct data types
+2. **Data Type Conversion**: Ensures numerical values are properly formatted
+3. **Missing Value Handling**: Adds placeholders or calculates values for missing data points
+4. **Sequential Feature Creation**: Generates features that capture time-series relationships
+
+```
+```
+
+#### Model Architecture
+
+#### XGBoost Model
+
+The lap time prediction system utilizes an XGBoost regression model, which was selected for its:
+
+- High accuracy on time-series data
+- Robustness to outliers
+- Ability to capture non-linear relationships
+- Fast prediction speed for real-time strategy decisions
+
+The model is trained on historical race data and achieves a Mean Absolute Error (MAE) of approximately 0.09 seconds, making it reliable for strategic decision-making.
+
+#### Feature Importance
+
+The model relies on several key feature types:
+
+1. **Current State Features**:
+
+   - Tire compound (SOFT, MEDIUM, HARD, etc.)
+   - Tire age (number of laps)
+   - Current position in race
+   - Speed measurements (SpeedI1, SpeedI2, SpeedFL, SpeedST)
+
+2. **Sequential Features**:
+
+   - Previous lap time
+   - Speed deltas between consecutive laps
+   - Lap time trends
+
+3. **External Factors**:
+
+   - Track status
+   - Team/driver identifier
+
+#### Prediction Process
+
+#### Step 1: Model Loading
+
+The prediction process begins by loading the pre-trained XGBoost model:
+
+```
+```
+
+#### Step 2: Prediction Pipeline
+
+The complete prediction pipeline consists of the following steps:
+
+1. **Load model** - Retrieves the trained XGBoost model
+2. **Validate data** - Ensures input data meets requirements
+3. **Add sequential features** - Creates time-series based features
+4. **Prepare features** - Aligns input with model expectations
+5. **Make predictions** - Generates lap time estimates
+6. **Format results** - Structures output for consumption by other systems
+
+```
+```
+
+#### Step 3: Next Lap Prediction
+
+A key feature of the system is its ability to predict the next lap time based on the current state:
+
+1. The system identifies the last lap for each driver
+2. Creates a synthetic next lap entry with incremented tire age
+3. Predicts the lap time for this future state
+
+This next lap prediction is crucial for real-time strategy decisions during a race.
+
+#### Integration with Strategy Engine
+
+The lap time predictions are a critical input to the F1 Strategy Engine, which uses them to evaluate potential strategy options:
+
+```
+```
+
+The predictions flow into the expert system as facts, where they are processed by rule-based components to generate strategic recommendations.
+
+#### Usage in Application
+
+#### Streamlit Dashboard Integration
+
+The lap time predictions are visualized in the Streamlit dashboard's Time Predictions View, allowing race engineers to observe:
+
+1. Historical lap time performance
+2. Current predicted lap times
+3. Forecasted next lap times
+4. Comparative analysis between drivers
+
+This visualization helps race strategists understand the current race pace and make informed decisions.
+
+#### Prediction Function API
+
+The system exposes a primary function for generating predictions:
+
+```
+```
+
+This function accepts telemetry data as input and returns structured predictions that can be used by other system components.
+
+#### Performance and Limitations
+
+#### Model Accuracy
+
+The XGBoost model achieves strong performance metrics:
+
+- Mean Absolute Error (MAE): 0.09 seconds
+- Handles various tire compounds and track conditions reliably
+
+#### Limitations
+
+- Requires at least two previous laps to generate sequential features
+- Performance may degrade in highly unusual race conditions
+- Dependent on the quality and completeness of telemetry data
+
+#### On this page
+
+- [Lap Time Prediction](#lap-time-prediction.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [System Overview](#system-overview.md)
+- [Data Pipeline](#data-pipeline.md)
+- [Data Sources](#data-sources.md)
+- [Data Validation and Processing](#data-validation-and-processing.md)
+- [Model Architecture](#model-architecture.md)
+- [XGBoost Model](#xgboost-model.md)
+- [Feature Importance](#feature-importance.md)
+- [Prediction Process](#prediction-process.md)
+- [Step 1: Model Loading](#step-1-model-loading.md)
+- [Step 2: Prediction Pipeline](#step-2-prediction-pipeline.md)
+- [Step 3: Next Lap Prediction](#step-3-next-lap-prediction.md)
+- [Integration with Strategy Engine](#integration-with-strategy-engine.md)
+- [Usage in Application](#usage-in-application.md)
+- [Streamlit Dashboard Integration](#streamlit-dashboard-integration.md)
+- [Prediction Function API](#prediction-function-api.md)
+- [Performance and Limitations](#performance-and-limitations.md)
+- [Model Accuracy](#model-accuracy.md)
+- [Limitations](#limitations.md)
 
 #### Vision-based Gap Calculation
 
@@ -2753,6 +2753,228 @@ The Radio Message Rules system has the following characteristics:
 - [6. Transcription Capability](#6-transcription-capability.md)
 - [7. Performance and Limitations](#7-performance-and-limitations.md)
 
+#### Named Entity Recognition
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+
+[powered by](https://devin.ai)
+
+[Devin](https://devin.ai)
+
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+
+#### Named Entity Recognition
+
+- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
+- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
+- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
+
+This document details the Named Entity Recognition (NER) component of the F1 Strategy Manager's Natural Language Processing pipeline. The NER system extracts structured information from team radio communications, identifying key racing concepts such as actions, track conditions, and strategic instructions. This structured data enables the expert system to make informed strategy decisions based on radio communications.
+
+For information about the overall NLP pipeline, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md), and for details on other components like sentiment analysis and intent classification, see [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md).
+
+#### 1. Overview and Purpose
+
+The Named Entity Recognition system identifies and extracts domain-specific entities from Formula 1 team radio messages. While traditional NER systems focus on general entities like people and locations, our custom F1 NER system recognizes racing-specific concepts such as track conditions, pit call instructions, and technical issues.
+
+```
+```
+
+#### 2. Entity Types
+
+The F1 NER system recognizes nine domain-specific entity types, each capturing critical information for race strategy:
+
+| Entity Type           | Description                          | Example                                |
+| --------------------- | ------------------------------------ | -------------------------------------- |
+| ACTION                | Direct commands or actions           | "push now", "follow my instruction"    |
+| SITUATION             | Racing context or circumstances      | "Hamilton is 2 seconds behind"         |
+| INCIDENT              | Accidents or on-track events         | "Ferrari in the wall"                  |
+| STRATEGY\_INSTRUCTION | Strategic directives                 | "We're looking at Plan B"              |
+| POSITION\_CHANGE      | References to overtakes or positions | "You're P4", "gaining on Verstappen"   |
+| PIT\_CALL             | Specific pit stop instructions       | "Box this lap"                         |
+| TRACK\_CONDITION      | Mentions of track state              | "yellows in turn 7", "track is drying" |
+| TECHNICAL\_ISSUE      | Car-related problems                 | "losing grip on the rear"              |
+| WEATHER               | Weather conditions                   | "rain expected in 5 minutes"           |
+
+#### 3. Technical Implementation
+
+The NER component implements a fine-tuned BERT model customized for the F1 domain with a BIO (Beginning-Inside-Outside) tagging scheme.
+
+#### 3.1 BIO Tagging Approach
+
+The NER system uses BIO tagging, a standard approach in sequence labeling:
+
+- **B-**: Marks the Beginning of an entity
+- **I-**: Marks the Inside (continuation) of an entity
+- **O**: Marks tokens Outside any entity
+
+For example, the message "Ferrari in the wall, no? Yes, that's Charles stopped" would be tagged as:
+
+| Word    | Tag        |
+| ------- | ---------- |
+| Ferrari | B-INCIDENT |
+| in      | I-INCIDENT |
+| the     | I-INCIDENT |
+| wall    | I-INCIDENT |
+| ,       | O          |
+| no      | O          |
+| ?       | O          |
+| Yes     | O          |
+| ,       | O          |
+| that's  | B-INCIDENT |
+| Charles | I-INCIDENT |
+| stopped | I-INCIDENT |
+
+#### 3.2 Model Architecture
+
+The NER system uses a BERT-based token classification model:
+
+```
+```
+
+The technical components include:
+
+1. **Base Model**: BERT-large-cased-finetuned-conll03-english
+2. **Customization**: Fine-tuned on annotated F1 radio communications
+3. **Output Layer**: 19 output classes (B- and I- for each of the 9 entity types, plus O)
+4. **Training Approach**: Focused fine-tuning with class weights to handle entity imbalance
+
+#### 4. Data Processing Pipeline
+
+The NER system transforms raw text into structured entity data through several processing steps:
+
+```
+```
+
+Key steps in the process:
+
+1. **Tokenization**: The raw text is tokenized using BERT's WordPiece tokenizer
+2. **Prediction**: Tokens are processed through the model to predict BIO tags
+3. **Entity Extraction**: Consecutive tokens with matching entity types are combined
+4. **Structured Output**: Entities are formatted into a JSON structure for the expert system
+
+#### 5. Integration with NLP Pipeline
+
+The NER component is integrated with sentiment analysis and intent classification to provide comprehensive understanding of radio messages:
+
+```
+```
+
+The pipeline outputs a standardized JSON format including:
+
+- Original message text
+- Sentiment classification (positive, negative, neutral)
+- Intent classification (ORDER, INFORMATION, QUESTION, etc.)
+- Extracted entities with their types
+
+#### 6. Example Output
+
+Here's an example of a processed radio message showing the full pipeline output:
+
+```
+```
+
+This structured output enables the expert system to understand:
+
+- The message contains a pit stop instruction (ORDER intent)
+- The emotional tone is neutral
+- There are specific actions (box), pit instructions (this lap for softs), and a situational update (Hamilton is catching up)
+
+#### 7. From NER to Strategy Decisions
+
+The NER-extracted entities directly inform strategic decision-making in the expert system:
+
+```
+```
+
+Examples of how NER-extracted information influences strategy:
+
+- **PIT\_CALL entities**: Trigger pit stop preparation rules
+- **TRACK\_CONDITION entities**: Activate weather strategy adjustment rules
+- **TECHNICAL\_ISSUE entities**: Inform tire management or defensive driving recommendations
+- **POSITION\_CHANGE entities**: Update race situation awareness for overtake opportunities
+
+#### 8. Implementation Details
+
+The F1 NER system is implemented using the following key technologies and patterns:
+
+1. **Data Preparation**:
+
+   - Character-span annotation to BIO tag conversion
+   - Custom tokenization handling for BERT model
+
+2. **Model Configuration**:
+
+   - BertForTokenClassification with custom classification head
+   - Entity-specific class weighting to handle imbalance
+
+3. **Inference Functions**:
+
+   - `analyze_f1_radio()`: Main function for entity extraction
+   - Custom post-processing to merge BIO tags into entities
+
+4. **Integration Interface**:
+
+   - Module organization: `NLP_utils/N05_ner_models.py`
+   - Integration point: `analyze_radio_message()` in N06\_model\_merging.py
+
+#### 9. Usage in the Strategy System
+
+The structured entity information from the NER component is consumed by the F1 Strategy Engine as `RadioFact` objects, which trigger specific rules in the expert system:
+
+```
+```
+
+The NER results inform strategic decisions such as:
+
+- When to pit based on weather changes mentioned in radio
+- How to respond to technical issues reported by the driver
+- Adjusting race tactics based on incidents or track conditions
+- Monitoring competitor strategies mentioned in radio communications
+
+#### On this page
+
+- [Named Entity Recognition](#named-entity-recognition.md)
+- [1. Overview and Purpose](#1-overview-and-purpose.md)
+- [2. Entity Types](#2-entity-types.md)
+- [3. Technical Implementation](#3-technical-implementation.md)
+- [3.1 BIO Tagging Approach](#31-bio-tagging-approach.md)
+- [3.2 Model Architecture](#32-model-architecture.md)
+- [4. Data Processing Pipeline](#4-data-processing-pipeline.md)
+- [5. Integration with NLP Pipeline](#5-integration-with-nlp-pipeline.md)
+- [6. Example Output](#6-example-output.md)
+- [7. From NER to Strategy Decisions](#7-from-ner-to-strategy-decisions.md)
+- [8. Implementation Details](#8-implementation-details.md)
+- [9. Usage in the Strategy System](#9-usage-in-the-strategy-system.md)
+
 #### Sentiment and Intent Analysis
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -2980,228 +3202,6 @@ For live audio feeds, the system can directly transcribe radio messages using Wh
 - [Model Loading](#model-loading.md)
 - [Prediction Process](#prediction-process.md)
 - [Audio Transcription Integration](#audio-transcription-integration.md)
-
-#### Named Entity Recognition
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-
-[powered by](https://devin.ai)
-
-[Devin](https://devin.ai)
-
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-
-#### Named Entity Recognition
-
-- [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
-- [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
-- [scripts/NLP\_radio\_processing/N06\_model\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N06_model_merging.ipynb)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
-
-This document details the Named Entity Recognition (NER) component of the F1 Strategy Manager's Natural Language Processing pipeline. The NER system extracts structured information from team radio communications, identifying key racing concepts such as actions, track conditions, and strategic instructions. This structured data enables the expert system to make informed strategy decisions based on radio communications.
-
-For information about the overall NLP pipeline, see [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md), and for details on other components like sentiment analysis and intent classification, see [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md).
-
-#### 1. Overview and Purpose
-
-The Named Entity Recognition system identifies and extracts domain-specific entities from Formula 1 team radio messages. While traditional NER systems focus on general entities like people and locations, our custom F1 NER system recognizes racing-specific concepts such as track conditions, pit call instructions, and technical issues.
-
-```
-```
-
-#### 2. Entity Types
-
-The F1 NER system recognizes nine domain-specific entity types, each capturing critical information for race strategy:
-
-| Entity Type           | Description                          | Example                                |
-| --------------------- | ------------------------------------ | -------------------------------------- |
-| ACTION                | Direct commands or actions           | "push now", "follow my instruction"    |
-| SITUATION             | Racing context or circumstances      | "Hamilton is 2 seconds behind"         |
-| INCIDENT              | Accidents or on-track events         | "Ferrari in the wall"                  |
-| STRATEGY\_INSTRUCTION | Strategic directives                 | "We're looking at Plan B"              |
-| POSITION\_CHANGE      | References to overtakes or positions | "You're P4", "gaining on Verstappen"   |
-| PIT\_CALL             | Specific pit stop instructions       | "Box this lap"                         |
-| TRACK\_CONDITION      | Mentions of track state              | "yellows in turn 7", "track is drying" |
-| TECHNICAL\_ISSUE      | Car-related problems                 | "losing grip on the rear"              |
-| WEATHER               | Weather conditions                   | "rain expected in 5 minutes"           |
-
-#### 3. Technical Implementation
-
-The NER component implements a fine-tuned BERT model customized for the F1 domain with a BIO (Beginning-Inside-Outside) tagging scheme.
-
-#### 3.1 BIO Tagging Approach
-
-The NER system uses BIO tagging, a standard approach in sequence labeling:
-
-- **B-**: Marks the Beginning of an entity
-- **I-**: Marks the Inside (continuation) of an entity
-- **O**: Marks tokens Outside any entity
-
-For example, the message "Ferrari in the wall, no? Yes, that's Charles stopped" would be tagged as:
-
-| Word    | Tag        |
-| ------- | ---------- |
-| Ferrari | B-INCIDENT |
-| in      | I-INCIDENT |
-| the     | I-INCIDENT |
-| wall    | I-INCIDENT |
-| ,       | O          |
-| no      | O          |
-| ?       | O          |
-| Yes     | O          |
-| ,       | O          |
-| that's  | B-INCIDENT |
-| Charles | I-INCIDENT |
-| stopped | I-INCIDENT |
-
-#### 3.2 Model Architecture
-
-The NER system uses a BERT-based token classification model:
-
-```
-```
-
-The technical components include:
-
-1. **Base Model**: BERT-large-cased-finetuned-conll03-english
-2. **Customization**: Fine-tuned on annotated F1 radio communications
-3. **Output Layer**: 19 output classes (B- and I- for each of the 9 entity types, plus O)
-4. **Training Approach**: Focused fine-tuning with class weights to handle entity imbalance
-
-#### 4. Data Processing Pipeline
-
-The NER system transforms raw text into structured entity data through several processing steps:
-
-```
-```
-
-Key steps in the process:
-
-1. **Tokenization**: The raw text is tokenized using BERT's WordPiece tokenizer
-2. **Prediction**: Tokens are processed through the model to predict BIO tags
-3. **Entity Extraction**: Consecutive tokens with matching entity types are combined
-4. **Structured Output**: Entities are formatted into a JSON structure for the expert system
-
-#### 5. Integration with NLP Pipeline
-
-The NER component is integrated with sentiment analysis and intent classification to provide comprehensive understanding of radio messages:
-
-```
-```
-
-The pipeline outputs a standardized JSON format including:
-
-- Original message text
-- Sentiment classification (positive, negative, neutral)
-- Intent classification (ORDER, INFORMATION, QUESTION, etc.)
-- Extracted entities with their types
-
-#### 6. Example Output
-
-Here's an example of a processed radio message showing the full pipeline output:
-
-```
-```
-
-This structured output enables the expert system to understand:
-
-- The message contains a pit stop instruction (ORDER intent)
-- The emotional tone is neutral
-- There are specific actions (box), pit instructions (this lap for softs), and a situational update (Hamilton is catching up)
-
-#### 7. From NER to Strategy Decisions
-
-The NER-extracted entities directly inform strategic decision-making in the expert system:
-
-```
-```
-
-Examples of how NER-extracted information influences strategy:
-
-- **PIT\_CALL entities**: Trigger pit stop preparation rules
-- **TRACK\_CONDITION entities**: Activate weather strategy adjustment rules
-- **TECHNICAL\_ISSUE entities**: Inform tire management or defensive driving recommendations
-- **POSITION\_CHANGE entities**: Update race situation awareness for overtake opportunities
-
-#### 8. Implementation Details
-
-The F1 NER system is implemented using the following key technologies and patterns:
-
-1. **Data Preparation**:
-
-   - Character-span annotation to BIO tag conversion
-   - Custom tokenization handling for BERT model
-
-2. **Model Configuration**:
-
-   - BertForTokenClassification with custom classification head
-   - Entity-specific class weighting to handle imbalance
-
-3. **Inference Functions**:
-
-   - `analyze_f1_radio()`: Main function for entity extraction
-   - Custom post-processing to merge BIO tags into entities
-
-4. **Integration Interface**:
-
-   - Module organization: `NLP_utils/N05_ner_models.py`
-   - Integration point: `analyze_radio_message()` in N06\_model\_merging.py
-
-#### 9. Usage in the Strategy System
-
-The structured entity information from the NER component is consumed by the F1 Strategy Engine as `RadioFact` objects, which trigger specific rules in the expert system:
-
-```
-```
-
-The NER results inform strategic decisions such as:
-
-- When to pit based on weather changes mentioned in radio
-- How to respond to technical issues reported by the driver
-- Adjusting race tactics based on incidents or track conditions
-- Monitoring competitor strategies mentioned in radio communications
-
-#### On this page
-
-- [Named Entity Recognition](#named-entity-recognition.md)
-- [1. Overview and Purpose](#1-overview-and-purpose.md)
-- [2. Entity Types](#2-entity-types.md)
-- [3. Technical Implementation](#3-technical-implementation.md)
-- [3.1 BIO Tagging Approach](#31-bio-tagging-approach.md)
-- [3.2 Model Architecture](#32-model-architecture.md)
-- [4. Data Processing Pipeline](#4-data-processing-pipeline.md)
-- [5. Integration with NLP Pipeline](#5-integration-with-nlp-pipeline.md)
-- [6. Example Output](#6-example-output.md)
-- [7. From NER to Strategy Decisions](#7-from-ner-to-strategy-decisions.md)
-- [8. Implementation Details](#8-implementation-details.md)
-- [9. Usage in the Strategy System](#9-usage-in-the-strategy-system.md)
 
 ---
 
