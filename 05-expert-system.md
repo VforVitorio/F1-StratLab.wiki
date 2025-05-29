@@ -1,4 +1,4 @@
-# Integrated Rule Engine
+# Gap Analysis Rules
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 [powered by](https://devin.ai)
@@ -28,137 +28,156 @@
 - [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-# Integrated Rule Engine
+# Gap Analysis Rules
 Relevant source files
+- [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
+- [scripts/IS\_agent/N05\_gap\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N05_gap_rules.ipynb)
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
+- [scripts/IS\_agent/utils/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N02_degradation_time_rules.py)
+- [scripts/IS\_agent/utils/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N05_gap_rules.py)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
-- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
-- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
-- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
-- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
-- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
-The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
-For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
-## Architecture Overview
-The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
+This page documents the Gap Analysis Rules system within the F1 Strategy Manager. The system analyzes the time differences between cars on track to identify strategic opportunities like undercuts, overcuts, and defensive pit stops. These rules complement the other rule systems - for information about those, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md), and [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
+## Overview
+Gap analysis is a critical component of Formula 1 race strategy. By analyzing the time differences between cars, strategists can identify opportunities for overtaking through pit stop timing. The Gap Analysis Rules system converts raw timing data into actionable strategic recommendations.
 ```
 ```
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
-## Fact Types and Knowledge Representation
-The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
+## Key Concepts in F1 Strategy
+Before discussing the rules, it's important to understand two fundamental concepts in F1 strategy:
+### Undercut vs. Overcut
 ```
 ```
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py14-102](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py#L14-L102)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-## Core Components
-### F1CompleteStrategyEngine Class
-The `F1CompleteStrategyEngine` class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
-Key features:
-- **Multiple Inheritance**: Inherits all rules from specialized engines
-- **Active Systems Tracking**: Monitors which rule systems have fired rules
-- **Enhanced Recommendation Processing**: Adds conflict resolution to recommendations
+**Undercut**: When a car pits earlier than the car ahead to gain the advantage of fresh tires, completing faster laps while the car ahead is still on worn tires.
+**Overcut**: The opposite approach - staying out longer while competitors pit, maintaining competitive lap times in clean air, then pitting later to gain position.
+## Gap Data Processing
+The system processes raw timing data to extract actionable gap information through several steps:
+### 1. Data Extraction
+Racing data is obtained from FastF1 API, providing access to lap timing, position data, and car information:
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-101](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L101)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb129-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L129-L144)
-### Active Systems Tracking
-The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
-- Debugging which parts of the system are active
-- Providing context for recommendations
-- Understanding the basis for strategic decisions
+### 2. Gap Calculation
+The system calculates several critical metrics from the timing data:
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py217-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L217-L235)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb264-283](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L264-L283)
-## Conflict Resolution Mechanism
-A key feature of the integrated engine is its ability to resolve conflicting recommendations. This is critical in F1 strategy where different data sources might suggest contradictory actions.
-### Conflict Resolution Process
+The `calculate_all_gaps()` function processes lap timing data to determine gaps between cars at each lap completion. It:
+- Sorts drivers by time to determine their relative positions
+- Calculates time differences between adjacent cars
+- Generates metrics like gap to leader, gap to car ahead/behind, etc.
+### 3. Gap Consistency Analysis
+Gap consistency is critical for strategic decisions - a consistently small gap is more likely to present a valid strategic opportunity than a fluctuating one.
+The `calculate_gap_consistency()` function:
+- Tracks how many consecutive laps a car has maintained a gap within specific windows
+- Categorizes gaps into windows (e.g., "undercut\_window", "drs\_window", "safe\_window")
+- Records the consistency count for both gaps ahead and behind
+This consistency data helps ensure strategic recommendations are based on stable patterns rather than momentary fluctuations.
+## Gap Analysis Rules
+The `F1GapRules` class implements four key rules that trigger strategic recommendations:
+### 1. Undercut Opportunity Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L144)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb145-192](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L145-L192)
-### Conflicting Action Pairs
-The engine defines specific pairs of actions that are considered mutually exclusive:
-| Action Pair                            | Conflict Reason                                      |
-| -------------------------------------- | ---------------------------------------------------- |
-| `extend_stint` + `pit_stop`            | Cannot extend stint and pit at the same time         |
-| `extend_stint` + `prioritize_pit`      | Cannot extend stint and prioritize pitting           |
-| `extend_stint` + `defensive_pit`       | Cannot extend stint and make a defensive pit         |
-| `extend_stint` + `consider_pit`        | Cannot extend stint and consider pitting             |
-| `prepare_pit` + `pit_stop`             | No need to prepare if immediate pit is recommended   |
-| `prepare_pit` + `prioritize_pit`       | No need to prepare if prioritized pit is recommended |
-| `perform_undercut` + `perform_overcut` | Cannot do undercut and overcut simultaneously        |
-When conflicting recommendations are detected, the engine selects the one with higher priority and confidence.
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py165-178](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L165-L178)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb214-228](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L214-L228)
-## Fact Transformation Pipeline
-The integrated engine requires properly formatted facts. The `transform_all_facts` function serves as a comprehensive pipeline for converting raw data into facts.
+**Description**: Identifies when a driver has been consistently close behind another car, suggesting they may benefit from pitting early to gain an advantage with fresh tires.
+**Implementation**: The rule checks if:
+- Gap to car ahead is less than 2.0 seconds
+- This gap has been consistent for at least 3 laps
+- Current lap is within a valid range for an undercut (early or mid-race)
+**Response**: Recommends "perform\_undercut" action with high confidence (0.85) and priority (2)
+### 2. Defensive Pit Stop Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb366-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L366-L431)
-## Complete Strategy Analysis Pipeline
-The `analyze_strategy` function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
-1. **Data Loading**: Loads data from various sources
-2. **Fact Transformation**: Converts data into facts for the rule engine
-3. **Rule Execution**: Runs the integrated rule engine
-4. **Recommendation Generation**: Produces prioritized strategy recommendations
+**Description**: Identifies when a driver is being consistently followed closely by another car, indicating they should pit to avoid being undercut.
+**Implementation**: The rule checks if:
+- Gap to car behind is less than 2.0 seconds
+- This gap has been consistent for at least 3 laps
+- Current lap is within a valid range for a defensive stop
+**Response**: Recommends "defensive\_pit" action with high confidence (0.8) and priority (2)
+### 3. Strategic Overcut Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L522-L639)
-## Example Usage
-The Integrated Rule Engine can be used through the `analyze_strategy` function, which provides a complete pipeline from raw data to strategy recommendations:
+**Description**: Identifies when a driver might benefit from staying out longer than the car ahead, especially when the gap is slightly larger than undercut range.
+**Implementation**: The rule checks if:
+- Gap to car ahead is between 2.0 and 3.5 seconds
+- This gap has been consistent for at least 4 laps
+- Current lap is within a valid range for an overcut strategy
+**Response**: Recommends "perform\_overcut" action with high confidence (0.8) and priority (2)
+### 4. Traffic Management Rule
 ```
 ```
-The output is a list of prioritized strategy recommendations that have been processed through the conflict resolution mechanism:
+**Description**: Identifies when a driver might encounter traffic after a pit stop, suggesting adjustments to the pit window.
+**Implementation**: The rule checks if:
+- Car is running in a position behind 10th
+- Gap to the leader is more than 30 seconds
+- Current lap is within a valid strategic window
+**Response**: Recommends "adjust\_pit\_window" action with moderate confidence (0.7) and lower priority (1)
+## Strategic Windows and Thresholds
+The gap analysis system uses carefully defined thresholds based on F1 strategic principles and empirical data. These thresholds determine when various strategies become viable:
+| Strategy           | Gap Range       | Consistency Required | Confidence | Priority |
+| ------------------ | --------------- | -------------------- | ---------- | -------- |
+| Undercut           | < 2.0s          | ≥ 3 laps             | 0.85       | 2        |
+| Overcut            | 2.0-3.5s        | ≥ 4 laps             | 0.80       | 2        |
+| Defensive          | < 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
+| Traffic Management | > 30s to leader | N/A                  | 0.70       | 1        |
+**Race Phase Consideration**: The system also considers the race phase when evaluating strategies:
+- Early stint: Laps 6-26
+- Mid stint: Laps 27-48
+- Outside these ranges, certain strategies may be less effective
+## Integration with the Complete Strategy Engine
+The gap analysis rules are integrated with other rule systems in the `F1CompleteStrategyEngine`. This integrated engine ensures that gap-based recommendations work harmoniously with recommendations from other systems.
 ```
-Recommendation 1:
-  Action: pit_stop
-  Confidence: 0.85
-  Priority: 3
-  Explanation: Tire performance cliff detected. Model predicts 0.75s slowdown...
-Recommendation 2:
-  Action: defensive_pit
-  Confidence: 0.80
-  Priority: 2
-  Explanation: Defensive pit stop strongly recommended in mid stint...
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-## Integration with UI
-The Integrated Rule Engine is accessed from the Streamlit dashboard via components that call the `analyze_strategy` function or related utilities:
+### Conflict Resolution
+When conflicting recommendations arise from different rule systems, the `F1CompleteStrategyEngine._resolve_conflicts()` method resolves them based on:
+1. Priority level of recommendations
+2. Confidence scores
+3. Predefined conflict rules (e.g., can't extend stint and pit simultaneously)
+For example, if the gap analysis suggests an undercut but tire degradation rules suggest extending the stint, the engine will select the recommendation with higher priority and confidence.
+The engine also tracks which rule systems have been activated through the `active_systems` dictionary, which includes a key for `'gap'` that is set to `True` when gap rules fire.
+## Data Flow and Transformation
+The complete data flow for gap analysis, from raw timing data to strategic recommendations, follows this sequence:
 ```
 ```
-In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button triggers the integrated rule engine for all drivers, generating comprehensive strategy recommendations that are displayed in the UI.
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-## Best Practices for Extending the Rule Engine
-1. **Maintaining Rule System Separation**: Keep specialized rules in their respective classes to maintain modularity.
-2. **Naming Convention for Rules**: Use consistent prefixes for rule names (e.g., `high_degradation_*`) to ensure proper rule system tracking.
-3. **Consistent Recommendation Structure**: All recommendations should include `action`, `confidence`, `explanation`, and `priority` for proper conflict resolution.
-4. **Updating Conflict Pairs**: When adding new action types, update the `conflicting_pairs` list in `_resolve_conflicts` to define their relationships with existing actions.
-5. **Fact Validation**: Always validate facts before declaring them to the engine to avoid schema validation errors.
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-214](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L214)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
-## Conclusion
-The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
+The `transform_all_facts()` function in the rule merging module handles the conversion of various data sources into facts that can be processed by the rule engine:
+1. For gap data:
+   - Ensures gap consistency is calculated
+   - Transforms the data into a `GapFact` object
+   - Handles missing or null values with sensible defaults
+   - Integrates this with other facts from different systems
+## Example: Gap Analysis in Action
+To illustrate how the gap analysis system works in practice, let's consider a racing scenario:
+1. Driver #44 (Hamilton) is running 2.0 seconds behind Driver #1 (Verstappen) for 4 consecutive laps
+2. The system calculates gap metrics through `calculate_all_gaps()`
+3. Gap consistency is tracked through `calculate_gap_consistency()`
+4. The `GapFact` is created with:
+   - `gap_ahead = 2.0`
+   - `consistent_gap_ahead_laps = 4`
+   - `car_ahead = 1`
+5. The `F1GapRules` engine evaluates this fact
+6. The `strategic_overcut` rule triggers since the gap is 2.0 seconds and consistency is 4 laps
+7. A `StrategyRecommendation` for "perform\_overcut" is generated
+8. This is evaluated alongside other system recommendations in the `F1CompleteStrategyEngine`
+9. After conflict resolution, final recommendations are presented
+The system provides not just the recommendation but detailed explanations including the specific gap metrics that triggered the recommendation, giving the strategist insight into the reasoning.
+## Implementation Notes
+When implementing or extending the Gap Analysis Rules system, consider these key aspects:
+1. **Gap Thresholds**: The current thresholds (e.g., 2.0s for undercut, 3.5s for overcut) are based on general F1 principles but may need adjustment for specific tracks or conditions.
+2. **Consistency Requirements**: Rules require multiple consecutive laps within a threshold to avoid reacting to momentary fluctuations. These consistency counts (3-4 laps) can be tuned based on track characteristics.
+3. **Race Phase Consideration**: Different strategies are appropriate at different race phases. The system currently defines early stint (laps 6-26) and mid stint (laps 27-48), which may need adjustment for races with different lap counts.
+4. **Integration**: When implementing new rules, ensure they're properly detected in the `record_rule_fired()` method of `F1CompleteStrategyEngine` to accurately track rule system activation.
 ### On this page
-- [Integrated Rule Engine](#integrated-rule-engine.md)
-- [Architecture Overview](#architecture-overview.md)
-- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
-- [Core Components](#core-components.md)
-- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
-- [Active Systems Tracking](#active-systems-tracking.md)
-- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
-- [Conflict Resolution Process](#conflict-resolution-process.md)
-- [Conflicting Action Pairs](#conflicting-action-pairs.md)
-- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
-- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
-- [Example Usage](#example-usage.md)
-- [Integration with UI](#integration-with-ui.md)
-- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
-- [Conclusion](#conclusion.md)
+- [Gap Analysis Rules](#gap-analysis-rules.md)
+- [Overview](#overview.md)
+- [Key Concepts in F1 Strategy](#key-concepts-in-f1-strategy.md)
+- [Undercut vs. Overcut](#undercut-vs-overcut.md)
+- [Gap Data Processing](#gap-data-processing.md)
+- [1. Data Extraction](#1-data-extraction.md)
+- [2. Gap Calculation](#2-gap-calculation.md)
+- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
+- [Gap Analysis Rules](#gap-analysis-rules-1.md)
+- [1. Undercut Opportunity Rule](#1-undercut-opportunity-rule.md)
+- [2. Defensive Pit Stop Rule](#2-defensive-pit-stop-rule.md)
+- [3. Strategic Overcut Rule](#3-strategic-overcut-rule.md)
+- [4. Traffic Management Rule](#4-traffic-management-rule.md)
+- [Strategic Windows and Thresholds](#strategic-windows-and-thresholds.md)
+- [Integration with the Complete Strategy Engine](#integration-with-the-complete-strategy-engine.md)
+- [Conflict Resolution](#conflict-resolution.md)
+- [Data Flow and Transformation](#data-flow-and-transformation.md)
+- [Example: Gap Analysis in Action](#example-gap-analysis-in-action.md)
+- [Implementation Notes](#implementation-notes.md)

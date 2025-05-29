@@ -11,10 +11,10 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 
 ### Streamlit Dashboard
 - **[Streamlit Dashboard](#streamlit-dashboard)**
-  - [Strategy Recommendations View](#strategy-recommendations-view)
   - [Gap Analysis View](#gap-analysis-view)
-  - [Strategy Chat Interface](#strategy-chat-interface)
+  - [Strategy Recommendations View](#strategy-recommendations-view)
   - [Time Predictions View](#time-predictions-view)
+  - [Strategy Chat Interface](#strategy-chat-interface)
 
 ### Machine Learning Models
 - **[Machine Learning Models](#machine-learning-models)**
@@ -603,6 +603,133 @@ Future enhancements may include additional views, more advanced visualizations, 
 - [Key Files and Functions](#key-files-and-functions.md)
 - [Conclusion](#conclusion.md)
 
+#### Gap Analysis View
+
+[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
+[powered by](https://devin.ai)
+[Devin](https://devin.ai)
+- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
+- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
+- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
+- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
+- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
+- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
+- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
+- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
+- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
+- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
+- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
+- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
+- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
+- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
+- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
+- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
+- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
+- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
+- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
+- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
+- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
+- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
+- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
+- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
+- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
+#### Gap Analysis View
+Relevant source files
+- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
+- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
+- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
+- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
+- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
+- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
+#### Purpose and Scope
+The Gap Analysis View is a critical component of the F1 Strategy Manager dashboard that provides comprehensive visualization and analysis of the gaps between cars throughout a race. This view enables strategists to identify potential undercut and overcut opportunities, analyze gap consistency, and detect strategic windows for pit stops. For information about strategy recommendations derived from gap analysis, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
+#### System Architecture
+The Gap Analysis View integrates with the overall F1 Strategy Manager system as a component of the Streamlit dashboard. It processes gap data collected through telemetry and vision-based gap calculation to provide strategic insights.
+#### Integration with F1 Strategy Manager
+```
+```
+#### Data Flow Process
+```
+```
+#### Core Components
+#### 1. Gap Evolution Visualization
+The Gap Evolution visualization shows how the gaps to cars ahead and behind changed throughout the race. This helps identify critical phases where relative performance shifted and potential passing opportunities arose.
+```
+```
+#### 2. Undercut Opportunities Detection
+The Undercut Opportunities visualization identifies specific windows in the race where undercut or overcut strategies were possible based on gap profiles and tire performance.
+```
+```
+#### 3. Gap Consistency Analysis
+The Gap Consistency Analysis measures how consistently gaps were maintained over multiple laps, which indicates driver performance and tire management capabilities.
+```
+```
+#### 4. Strategic Insights Dashboard
+The Strategic Insights dashboard provides a summary of identified opportunities based on the gap analysis, including counts of undercut, overcut, and defensive windows.
+```
+```
+#### User Interface Structure
+The Gap Analysis View is organized into four tabs that provide different perspectives on the gap data:
+1. **Gap Evolution**: Visualizes how gaps to cars ahead and behind evolved throughout the race
+2. **Undercut Opportunities**: Shows windows where undercut or overcut strategies were possible
+3. **Gap Consistency**: Analyzes how consistently gaps were maintained over multiple laps
+4. **Strategic Insights**: Provides a summary of strategic opportunities identified from gap analysis
+#### Tab Structure Implementation
+```
+```
+#### Strategic Windows Calculation
+The Gap Analysis View relies on the `calculate_strategic_windows` function to identify potential strategic opportunities based on gap data. This function processes raw gap data and adds the following derived fields:
+- `consistent_gap_ahead_laps`: Number of consecutive laps with a consistent gap to the car ahead
+- `consistent_gap_behind_laps`: Number of consecutive laps with a consistent gap to the car behind
+- `undercut_opportunity`: Boolean flag indicating a potential undercut opportunity
+- `overcut_opportunity`: Boolean flag indicating a potential overcut opportunity
+- `defensive_needed`: Boolean flag indicating a need for defensive strategy
+#### Strategic Window Data Structure
+| Field                         | Type  | Description                                 |
+| ----------------------------- | ----- | ------------------------------------------- |
+| LapNumber                     | int   | Lap number in the race                      |
+| GapToCarAhead                 | float | Gap to car ahead in seconds                 |
+| GapToCarBehind                | float | Gap to car behind in seconds                |
+| consistent\_gap\_ahead\_laps  | int   | Consecutive laps with consistent gap ahead  |
+| consistent\_gap\_behind\_laps | int   | Consecutive laps with consistent gap behind |
+| undercut\_opportunity         | bool  | Potential undercut opportunity exists       |
+| overcut\_opportunity          | bool  | Potential overcut opportunity exists        |
+| defensive\_needed             | bool  | Defensive strategy needed                   |
+#### Integration with Export Functionality
+The Gap Analysis View integrates with the report export functionality, allowing users to include gap analysis visualizations in exported strategy reports.
+```
+```
+#### Performance Considerations
+The Gap Analysis View is designed to handle potentially large datasets efficiently by:
+1. Limiting displayed laps to a valid range (1-66)
+2. Using efficient Plotly visualizations for interactive charts
+3. Error handling to gracefully manage missing or incomplete data
+4. Conditional rendering of components based on data availability
+#### Practical Application
+The Gap Analysis View is particularly useful for:
+1. **Race Strategists**: To identify optimal pit stop windows and passing opportunities
+2. **Performance Engineers**: To analyze consistent gap maintenance as a driver performance metric
+3. **Team Principals**: To understand race dynamics and strategic decision points
+4. **Post-Race Analysis**: To evaluate if all strategic opportunities were correctly identified and executed
+#### On this page
+- [Gap Analysis View](#gap-analysis-view.md)
+- [Purpose and Scope](#purpose-and-scope.md)
+- [System Architecture](#system-architecture.md)
+- [Integration with F1 Strategy Manager](#integration-with-f1-strategy-manager.md)
+- [Data Flow Process](#data-flow-process.md)
+- [Core Components](#core-components.md)
+- [1. Gap Evolution Visualization](#1-gap-evolution-visualization.md)
+- [2. Undercut Opportunities Detection](#2-undercut-opportunities-detection.md)
+- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
+- [4. Strategic Insights Dashboard](#4-strategic-insights-dashboard.md)
+- [User Interface Structure](#user-interface-structure.md)
+- [Tab Structure Implementation](#tab-structure-implementation.md)
+- [Strategic Windows Calculation](#strategic-windows-calculation.md)
+- [Strategic Window Data Structure](#strategic-window-data-structure.md)
+- [Integration with Export Functionality](#integration-with-export-functionality.md)
+- [Performance Considerations](#performance-considerations.md)
+- [Practical Application](#practical-application.md)
+
 #### Strategy Recommendations View
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
@@ -778,7 +905,7 @@ The styling follows a dark theme with consistent color coding for different acti
 - [Data Flow and Integration](#data-flow-and-integration.md)
 - [Styling and Visual Design](#styling-and-visual-design.md)
 
-#### Gap Analysis View
+#### Time Predictions View
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 [powered by](https://devin.ai)
@@ -808,102 +935,98 @@ The styling follows a dark theme with consistent color coding for different acti
 - [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-#### Gap Analysis View
+#### Time Predictions View
 Relevant source files
+- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
+- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
 - [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
-- [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)
-- [scripts/app/components/overview\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/overview_view.py)
 - [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
-- [scripts/app/components/team\_radio\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/team_radio_view.py)
 - [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
-#### Purpose and Scope
-The Gap Analysis View is a critical component of the F1 Strategy Manager dashboard that provides comprehensive visualization and analysis of the gaps between cars throughout a race. This view enables strategists to identify potential undercut and overcut opportunities, analyze gap consistency, and detect strategic windows for pit stops. For information about strategy recommendations derived from gap analysis, see [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md).
-#### System Architecture
-The Gap Analysis View integrates with the overall F1 Strategy Manager system as a component of the Streamlit dashboard. It processes gap data collected through telemetry and vision-based gap calculation to provide strategic insights.
-#### Integration with F1 Strategy Manager
+- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
+For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
+#### Purpose
+This component allows race strategists to:
+1. Visualize predicted vs. actual lap times for any driver
+2. Evaluate prediction accuracy through error metrics
+3. Identify laps with significant prediction errors
+4. Understand performance trends to inform strategy decisions
+#### Component Architecture
+The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
 ```
 ```
-#### Data Flow Process
+#### Core Implementation
+The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
 ```
 ```
-#### Core Components
-#### 1. Gap Evolution Visualization
-The Gap Evolution visualization shows how the gaps to cars ahead and behind changed throughout the race. This helps identify critical phases where relative performance shifted and potential passing opportunities arose.
+#### Visualization Components
+The Time Predictions View generates three main visual elements:
+#### 1. Mean Absolute Error (MAE) Metric
+A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
 ```
 ```
-#### 2. Undercut Opportunities Detection
-The Undercut Opportunities visualization identifies specific windows in the race where undercut or overcut strategies were possible based on gap profiles and tire performance.
+#### 2. Top Errors Table
+A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
+| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
+| --- | ------------- | ------------------ | -------------- |
+| 24  | 84.234        | 85.012             | 0.778          |
+| 42  | 85.121        | 84.452             | 0.669          |
+| 18  | 83.998        | 84.567             | 0.569          |
+| 36  | 85.765        | 85.254             | 0.511          |
+| 11  | 84.321        | 84.789             | 0.468          |
+#### 3. Comparison Chart
+An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
 ```
 ```
-#### 3. Gap Consistency Analysis
-The Gap Consistency Analysis measures how consistently gaps were maintained over multiple laps, which indicates driver performance and tire management capabilities.
+#### Data Requirements
+For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
+| Column           | Description              | Type            |
+| ---------------- | ------------------------ | --------------- |
+| DriverNumber     | Car number of the driver | integer         |
+| LapNumber        | Sequential lap number    | integer         |
+| LapTime          | Actual recorded lap time | float (seconds) |
+| PredictedLapTime | Model-predicted lap time | float (seconds) |
+The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
+#### Prediction Model Integration
+The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
 ```
 ```
-#### 4. Strategic Insights Dashboard
-The Strategic Insights dashboard provides a summary of identified opportunities based on the gap analysis, including counts of undercut, overcut, and defensive windows.
+Key features used for prediction include:
+- Tire compound and age
+- Speed at various track segments
+- Historical data from previous laps
+- Sequential features capturing trends
+#### Integration with Other Views
+The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
 ```
 ```
-#### User Interface Structure
-The Gap Analysis View is organized into four tabs that provide different perspectives on the gap data:
-1. **Gap Evolution**: Visualizes how gaps to cars ahead and behind evolved throughout the race
-2. **Undercut Opportunities**: Shows windows where undercut or overcut strategies were possible
-3. **Gap Consistency**: Analyzes how consistently gaps were maintained over multiple laps
-4. **Strategic Insights**: Provides a summary of strategic opportunities identified from gap analysis
-#### Tab Structure Implementation
-```
-```
-#### Strategic Windows Calculation
-The Gap Analysis View relies on the `calculate_strategic_windows` function to identify potential strategic opportunities based on gap data. This function processes raw gap data and adds the following derived fields:
-- `consistent_gap_ahead_laps`: Number of consecutive laps with a consistent gap to the car ahead
-- `consistent_gap_behind_laps`: Number of consecutive laps with a consistent gap to the car behind
-- `undercut_opportunity`: Boolean flag indicating a potential undercut opportunity
-- `overcut_opportunity`: Boolean flag indicating a potential overcut opportunity
-- `defensive_needed`: Boolean flag indicating a need for defensive strategy
-#### Strategic Window Data Structure
-| Field                         | Type  | Description                                 |
-| ----------------------------- | ----- | ------------------------------------------- |
-| LapNumber                     | int   | Lap number in the race                      |
-| GapToCarAhead                 | float | Gap to car ahead in seconds                 |
-| GapToCarBehind                | float | Gap to car behind in seconds                |
-| consistent\_gap\_ahead\_laps  | int   | Consecutive laps with consistent gap ahead  |
-| consistent\_gap\_behind\_laps | int   | Consecutive laps with consistent gap behind |
-| undercut\_opportunity         | bool  | Potential undercut opportunity exists       |
-| overcut\_opportunity          | bool  | Potential overcut opportunity exists        |
-| defensive\_needed             | bool  | Defensive strategy needed                   |
-#### Integration with Export Functionality
-The Gap Analysis View integrates with the report export functionality, allowing users to include gap analysis visualizations in exported strategy reports.
-```
-```
-#### Performance Considerations
-The Gap Analysis View is designed to handle potentially large datasets efficiently by:
-1. Limiting displayed laps to a valid range (1-66)
-2. Using efficient Plotly visualizations for interactive charts
-3. Error handling to gracefully manage missing or incomplete data
-4. Conditional rendering of components based on data availability
-#### Practical Application
-The Gap Analysis View is particularly useful for:
-1. **Race Strategists**: To identify optimal pit stop windows and passing opportunities
-2. **Performance Engineers**: To analyze consistent gap maintenance as a driver performance metric
-3. **Team Principals**: To understand race dynamics and strategic decision points
-4. **Post-Race Analysis**: To evaluate if all strategic opportunities were correctly identified and executed
+The prediction data can also be included in strategy reports via the report export functionality.
+#### Practical Usage
+When using the Time Predictions View:
+1. Select a driver from the dashboard
+2. The view automatically filters prediction data for that driver
+3. Review the MAE to assess overall prediction quality
+4. Examine the top errors table to identify specific problematic laps
+5. Analyze the comparison chart to detect patterns or trends in performance
+6. Use these insights to inform race strategy decisions
+The view is particularly valuable for:
+- Validating the prediction model's reliability
+- Understanding how different race conditions affect performance
+- Identifying unexpected performance changes that may require strategy adjustments
+- Providing data-driven support for strategic decisions
 #### On this page
-- [Gap Analysis View](#gap-analysis-view.md)
-- [Purpose and Scope](#purpose-and-scope.md)
-- [System Architecture](#system-architecture.md)
-- [Integration with F1 Strategy Manager](#integration-with-f1-strategy-manager.md)
-- [Data Flow Process](#data-flow-process.md)
-- [Core Components](#core-components.md)
-- [1. Gap Evolution Visualization](#1-gap-evolution-visualization.md)
-- [2. Undercut Opportunities Detection](#2-undercut-opportunities-detection.md)
-- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
-- [4. Strategic Insights Dashboard](#4-strategic-insights-dashboard.md)
-- [User Interface Structure](#user-interface-structure.md)
-- [Tab Structure Implementation](#tab-structure-implementation.md)
-- [Strategic Windows Calculation](#strategic-windows-calculation.md)
-- [Strategic Window Data Structure](#strategic-window-data-structure.md)
-- [Integration with Export Functionality](#integration-with-export-functionality.md)
-- [Performance Considerations](#performance-considerations.md)
-- [Practical Application](#practical-application.md)
+- [Time Predictions View](#time-predictions-view.md)
+- [Purpose](#purpose.md)
+- [Component Architecture](#component-architecture.md)
+- [Core Implementation](#core-implementation.md)
+- [Visualization Components](#visualization-components.md)
+- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
+- [2. Top Errors Table](#2-top-errors-table.md)
+- [3. Comparison Chart](#3-comparison-chart.md)
+- [Data Requirements](#data-requirements.md)
+- [Prediction Model Integration](#prediction-model-integration.md)
+- [Integration with Other Views](#integration-with-other-views.md)
+- [Practical Usage](#practical-usage.md)
 
 #### Strategy Chat Interface
 
@@ -1033,129 +1156,6 @@ If the Ollama service is unavailable, the interface will display appropriate err
 - [4.3 External Integration](#43-external-integration.md)
 - [5. UI Design](#5-ui-design.md)
 - [6. Technical Requirements](#6-technical-requirements.md)
-
-#### Time Predictions View
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-[powered by](https://devin.ai)
-[Devin](https://devin.ai)
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-#### Time Predictions View
-Relevant source files
-- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
-- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
-- [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
-- [scripts/app/components/report\_export.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/report_export.py)
-- [scripts/app/components/time\_predictions\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/time_predictions_view.py)
-- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
-The Time Predictions View is a component of the F1 Strategy Manager that visualizes the comparison between predicted and actual lap times for selected drivers. This documentation explains how the view is implemented, its visual components, and its integration with the underlying prediction models.
-For information about the lap time prediction model implementation, see [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md).
-#### Purpose
-This component allows race strategists to:
-1. Visualize predicted vs. actual lap times for any driver
-2. Evaluate prediction accuracy through error metrics
-3. Identify laps with significant prediction errors
-4. Understand performance trends to inform strategy decisions
-#### Component Architecture
-The Time Predictions View connects the lap time prediction model with the Streamlit dashboard interface, transforming prediction data into actionable visualizations.
-```
-```
-#### Core Implementation
-The component is implemented through the `render_time_predictions_view` function, which generates three main visualization elements:
-```
-```
-#### Visualization Components
-The Time Predictions View generates three main visual elements:
-#### 1. Mean Absolute Error (MAE) Metric
-A single numeric value that quantifies the overall prediction accuracy. Lower values indicate better prediction performance.
-```
-```
-#### 2. Top Errors Table
-A tabular display showing the 5 laps with the largest prediction errors, helping identify specific problematic predictions.
-| Lap | Real Lap Time | Predicted Lap Time | Absolute Error |
-| --- | ------------- | ------------------ | -------------- |
-| 24  | 84.234        | 85.012             | 0.778          |
-| 42  | 85.121        | 84.452             | 0.669          |
-| 18  | 83.998        | 84.567             | 0.569          |
-| 36  | 85.765        | 85.254             | 0.511          |
-| 11  | 84.321        | 84.789             | 0.468          |
-#### 3. Comparison Chart
-An interactive Plotly line chart that shows real and predicted lap times across all laps, enabling visual analysis of trends and patterns.
-```
-```
-#### Data Requirements
-For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
-| Column           | Description              | Type            |
-| ---------------- | ------------------------ | --------------- |
-| DriverNumber     | Car number of the driver | integer         |
-| LapNumber        | Sequential lap number    | integer         |
-| LapTime          | Actual recorded lap time | float (seconds) |
-| PredictedLapTime | Model-predicted lap time | float (seconds) |
-The view automatically calculates the `AbsError` column as the absolute difference between actual and predicted lap times.
-#### Prediction Model Integration
-The view displays predictions generated by the lap time prediction model. The prediction pipeline involves:
-```
-```
-Key features used for prediction include:
-- Tire compound and age
-- Speed at various track segments
-- Historical data from previous laps
-- Sequential features capturing trends
-#### Integration with Other Views
-The Time Predictions View is part of the Streamlit dashboard and works alongside other components in the F1 Strategy Manager:
-```
-```
-The prediction data can also be included in strategy reports via the report export functionality.
-#### Practical Usage
-When using the Time Predictions View:
-1. Select a driver from the dashboard
-2. The view automatically filters prediction data for that driver
-3. Review the MAE to assess overall prediction quality
-4. Examine the top errors table to identify specific problematic laps
-5. Analyze the comparison chart to detect patterns or trends in performance
-6. Use these insights to inform race strategy decisions
-The view is particularly valuable for:
-- Validating the prediction model's reliability
-- Understanding how different race conditions affect performance
-- Identifying unexpected performance changes that may require strategy adjustments
-- Providing data-driven support for strategic decisions
-#### On this page
-- [Time Predictions View](#time-predictions-view.md)
-- [Purpose](#purpose.md)
-- [Component Architecture](#component-architecture.md)
-- [Core Implementation](#core-implementation.md)
-- [Visualization Components](#visualization-components.md)
-- [1. Mean Absolute Error (MAE) Metric](#1-mean-absolute-error-mae-metric.md)
-- [2. Top Errors Table](#2-top-errors-table.md)
-- [3. Comparison Chart](#3-comparison-chart.md)
-- [Data Requirements](#data-requirements.md)
-- [Prediction Model Integration](#prediction-model-integration.md)
-- [Integration with Other Views](#integration-with-other-views.md)
-- [Practical Usage](#practical-usage.md)
 
 ---
 
@@ -2299,7 +2299,7 @@ The NER results inform strategic decisions such as:
 
 ---
 
-# Integrated Rule Engine
+# Gap Analysis Rules
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 [powered by](https://devin.ai)
@@ -2329,144 +2329,163 @@ The NER results inform strategic decisions such as:
 - [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-# Integrated Rule Engine
+# Gap Analysis Rules
 Relevant source files
+- [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
+- [scripts/IS\_agent/N05\_gap\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N05_gap_rules.ipynb)
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
+- [scripts/IS\_agent/utils/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N02_degradation_time_rules.py)
+- [scripts/IS\_agent/utils/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N05_gap_rules.py)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
-- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
-- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
-- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
-- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
-- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
-The Integrated Rule Engine is the central component of the F1 Strategy Manager that combines all specialized rule systems into a unified decision-making framework. It integrates separate rule engines for tire degradation, lap time prediction, gap analysis, and radio communication analysis, while providing sophisticated conflict resolution capabilities to ensure consistent and coherent strategy recommendations.
-For information about specific rule systems, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md), and [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md).
-## Architecture Overview
-The Integrated Rule Engine follows a multiple inheritance pattern where the main `F1CompleteStrategyEngine` class inherits from all specialized rule engines. This allows the integrated engine to access and utilize rules from all domains while providing enhanced coordination and conflict resolution.
+This page documents the Gap Analysis Rules system within the F1 Strategy Manager. The system analyzes the time differences between cars on track to identify strategic opportunities like undercuts, overcuts, and defensive pit stops. These rules complement the other rule systems - for information about those, see [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md), [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md), and [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md).
+## Overview
+Gap analysis is a critical component of Formula 1 race strategy. By analyzing the time differences between cars, strategists can identify opportunities for overtaking through pit stop timing. The Gap Analysis Rules system converts raw timing data into actionable strategic recommendations.
 ```
 ```
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb122-133](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L122-L133)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-89](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L89)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb281-357](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L281-L357)
-## Fact Types and Knowledge Representation
-The rule engine operates on various fact types that represent different aspects of race strategy. These facts are created from raw data and serve as the input to the rule engine.
+## Key Concepts in F1 Strategy
+Before discussing the rules, it's important to understand two fundamental concepts in F1 strategy:
+### Undercut vs. Overcut
 ```
 ```
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py14-102](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py#L14-L102)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-## Core Components
-### F1CompleteStrategyEngine Class
-The `F1CompleteStrategyEngine` class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
-Key features:
-- **Multiple Inheritance**: Inherits all rules from specialized engines
-- **Active Systems Tracking**: Monitors which rule systems have fired rules
-- **Enhanced Recommendation Processing**: Adds conflict resolution to recommendations
+**Undercut**: When a car pits earlier than the car ahead to gain the advantage of fresh tires, completing faster laps while the car ahead is still on worn tires.
+**Overcut**: The opposite approach - staying out longer while competitors pit, maintaining competitive lap times in clean air, then pitting later to gain position.
+## Gap Data Processing
+The system processes raw timing data to extract actionable gap information through several steps:
+### 1. Data Extraction
+Racing data is obtained from FastF1 API, providing access to lap timing, position data, and car information:
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py78-101](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L78-L101)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb129-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L129-L144)
-### Active Systems Tracking
-The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
-- Debugging which parts of the system are active
-- Providing context for recommendations
-- Understanding the basis for strategic decisions
+### 2. Gap Calculation
+The system calculates several critical metrics from the timing data:
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py217-235](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L217-L235)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb264-283](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L264-L283)
-## Conflict Resolution Mechanism
-A key feature of the integrated engine is its ability to resolve conflicting recommendations. This is critical in F1 strategy where different data sources might suggest contradictory actions.
-### Conflict Resolution Process
+The `calculate_all_gaps()` function processes lap timing data to determine gaps between cars at each lap completion. It:
+- Sorts drivers by time to determine their relative positions
+- Calculates time differences between adjacent cars
+- Generates metrics like gap to leader, gap to car ahead/behind, etc.
+### 3. Gap Consistency Analysis
+Gap consistency is critical for strategic decisions - a consistently small gap is more likely to present a valid strategic opportunity than a fluctuating one.
+The `calculate_gap_consistency()` function:
+- Tracks how many consecutive laps a car has maintained a gap within specific windows
+- Categorizes gaps into windows (e.g., "undercut\_window", "drs\_window", "safe\_window")
+- Records the consistency count for both gaps ahead and behind
+This consistency data helps ensure strategic recommendations are based on stable patterns rather than momentary fluctuations.
+## Gap Analysis Rules
+The `F1GapRules` class implements four key rules that trigger strategic recommendations:
+### 1. Undercut Opportunity Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-144](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L144)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb145-192](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L145-L192)
-### Conflicting Action Pairs
-The engine defines specific pairs of actions that are considered mutually exclusive:
-| Action Pair                            | Conflict Reason                                      |
-| -------------------------------------- | ---------------------------------------------------- |
-| `extend_stint` + `pit_stop`            | Cannot extend stint and pit at the same time         |
-| `extend_stint` + `prioritize_pit`      | Cannot extend stint and prioritize pitting           |
-| `extend_stint` + `defensive_pit`       | Cannot extend stint and make a defensive pit         |
-| `extend_stint` + `consider_pit`        | Cannot extend stint and consider pitting             |
-| `prepare_pit` + `pit_stop`             | No need to prepare if immediate pit is recommended   |
-| `prepare_pit` + `prioritize_pit`       | No need to prepare if prioritized pit is recommended |
-| `perform_undercut` + `perform_overcut` | Cannot do undercut and overcut simultaneously        |
-When conflicting recommendations are detected, the engine selects the one with higher priority and confidence.
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py165-178](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L165-L178)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb214-228](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L214-L228)
-## Fact Transformation Pipeline
-The integrated engine requires properly formatted facts. The `transform_all_facts` function serves as a comprehensive pipeline for converting raw data into facts.
+**Description**: Identifies when a driver has been consistently close behind another car, suggesting they may benefit from pitting early to gain an advantage with fresh tires.
+**Implementation**: The rule checks if:
+- Gap to car ahead is less than 2.0 seconds
+- This gap has been consistent for at least 3 laps
+- Current lap is within a valid range for an undercut (early or mid-race)
+**Response**: Recommends "perform\_undercut" action with high confidence (0.85) and priority (2)
+### 2. Defensive Pit Stop Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py238-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L238-L431)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb366-431](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L366-L431)
-## Complete Strategy Analysis Pipeline
-The `analyze_strategy` function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
-1. **Data Loading**: Loads data from various sources
-2. **Fact Transformation**: Converts data into facts for the rule engine
-3. **Rule Execution**: Runs the integrated rule engine
-4. **Recommendation Generation**: Produces prioritized strategy recommendations
+**Description**: Identifies when a driver is being consistently followed closely by another car, indicating they should pit to avoid being undercut.
+**Implementation**: The rule checks if:
+- Gap to car behind is less than 2.0 seconds
+- This gap has been consistent for at least 3 laps
+- Current lap is within a valid range for a defensive stop
+**Response**: Recommends "defensive\_pit" action with high confidence (0.8) and priority (2)
+### 3. Strategic Overcut Rule
 ```
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/IS\_agent/utils/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py#L522-L639)
-## Example Usage
-The Integrated Rule Engine can be used through the `analyze_strategy` function, which provides a complete pipeline from raw data to strategy recommendations:
+**Description**: Identifies when a driver might benefit from staying out longer than the car ahead, especially when the gap is slightly larger than undercut range.
+**Implementation**: The rule checks if:
+- Gap to car ahead is between 2.0 and 3.5 seconds
+- This gap has been consistent for at least 4 laps
+- Current lap is within a valid range for an overcut strategy
+**Response**: Recommends "perform\_overcut" action with high confidence (0.8) and priority (2)
+### 4. Traffic Management Rule
 ```
 ```
-The output is a list of prioritized strategy recommendations that have been processed through the conflict resolution mechanism:
+**Description**: Identifies when a driver might encounter traffic after a pit stop, suggesting adjustments to the pit window.
+**Implementation**: The rule checks if:
+- Car is running in a position behind 10th
+- Gap to the leader is more than 30 seconds
+- Current lap is within a valid strategic window
+**Response**: Recommends "adjust\_pit\_window" action with moderate confidence (0.7) and lower priority (1)
+## Strategic Windows and Thresholds
+The gap analysis system uses carefully defined thresholds based on F1 strategic principles and empirical data. These thresholds determine when various strategies become viable:
+| Strategy           | Gap Range       | Consistency Required | Confidence | Priority |
+| ------------------ | --------------- | -------------------- | ---------- | -------- |
+| Undercut           | < 2.0s          | ≥ 3 laps             | 0.85       | 2        |
+| Overcut            | 2.0-3.5s        | ≥ 4 laps             | 0.80       | 2        |
+| Defensive          | < 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
+| Traffic Management | > 30s to leader | N/A                  | 0.70       | 1        |
+**Race Phase Consideration**: The system also considers the race phase when evaluating strategies:
+- Early stint: Laps 6-26
+- Mid stint: Laps 27-48
+- Outside these ranges, certain strategies may be less effective
+## Integration with the Complete Strategy Engine
+The gap analysis rules are integrated with other rule systems in the `F1CompleteStrategyEngine`. This integrated engine ensures that gap-based recommendations work harmoniously with recommendations from other systems.
 ```
-Recommendation 1:
-  Action: pit_stop
-  Confidence: 0.85
-  Priority: 3
-  Explanation: Tire performance cliff detected. Model predicts 0.75s slowdown...
-Recommendation 2:
-  Action: defensive_pit
-  Confidence: 0.80
-  Priority: 2
-  Explanation: Defensive pit stop strongly recommended in mid stint...
 ```
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py522-639](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L522-L639)
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-## Integration with UI
-The Integrated Rule Engine is accessed from the Streamlit dashboard via components that call the `analyze_strategy` function or related utilities:
+### Conflict Resolution
+When conflicting recommendations arise from different rule systems, the `F1CompleteStrategyEngine._resolve_conflicts()` method resolves them based on:
+1. Priority level of recommendations
+2. Confidence scores
+3. Predefined conflict rules (e.g., can't extend stint and pit simultaneously)
+For example, if the gap analysis suggests an undercut but tire degradation rules suggest extending the stint, the engine will select the recommendation with higher priority and confidence.
+The engine also tracks which rule systems have been activated through the `active_systems` dictionary, which includes a key for `'gap'` that is set to `True` when gap rules fire.
+## Data Flow and Transformation
+The complete data flow for gap analysis, from raw timing data to strategic recommendations, follows this sequence:
 ```
 ```
-In the Streamlit dashboard, the "Run Strategy Analysis for All Drivers" button triggers the integrated rule engine for all drivers, generating comprehensive strategy recommendations that are displayed in the UI.
-- [scripts/app/components/strategy\_overview.py7-42](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py#L7-L42)
-## Best Practices for Extending the Rule Engine
-1. **Maintaining Rule System Separation**: Keep specialized rules in their respective classes to maintain modularity.
-2. **Naming Convention for Rules**: Use consistent prefixes for rule names (e.g., `high_degradation_*`) to ensure proper rule system tracking.
-3. **Consistent Recommendation Structure**: All recommendations should include `action`, `confidence`, `explanation`, and `priority` for proper conflict resolution.
-4. **Updating Conflict Pairs**: When adding new action types, update the `conflicting_pairs` list in `_resolve_conflicts` to define their relationships with existing actions.
-5. **Fact Validation**: Always validate facts before declaring them to the engine to avoid schema validation errors.
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py102-214](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py#L102-L214)
-- [scripts/IS\_agent/N06\_rule\_merging.ipynb147-264](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb#L147-L264)
-## Conclusion
-The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, providing a unified framework for evaluating diverse sources of race information and generating coherent strategy recommendations. By combining specialized rule systems with sophisticated conflict resolution, it enables comprehensive strategy analysis that considers tire degradation, lap times, gaps between cars, and radio communications. The modular architecture allows for easy extension with new rule systems while maintaining a consistent recommendation framework.
+The `transform_all_facts()` function in the rule merging module handles the conversion of various data sources into facts that can be processed by the rule engine:
+1. For gap data:
+   - Ensures gap consistency is calculated
+   - Transforms the data into a `GapFact` object
+   - Handles missing or null values with sensible defaults
+   - Integrates this with other facts from different systems
+## Example: Gap Analysis in Action
+To illustrate how the gap analysis system works in practice, let's consider a racing scenario:
+1. Driver #44 (Hamilton) is running 2.0 seconds behind Driver #1 (Verstappen) for 4 consecutive laps
+2. The system calculates gap metrics through `calculate_all_gaps()`
+3. Gap consistency is tracked through `calculate_gap_consistency()`
+4. The `GapFact` is created with:
+   - `gap_ahead = 2.0`
+   - `consistent_gap_ahead_laps = 4`
+   - `car_ahead = 1`
+5. The `F1GapRules` engine evaluates this fact
+6. The `strategic_overcut` rule triggers since the gap is 2.0 seconds and consistency is 4 laps
+7. A `StrategyRecommendation` for "perform\_overcut" is generated
+8. This is evaluated alongside other system recommendations in the `F1CompleteStrategyEngine`
+9. After conflict resolution, final recommendations are presented
+The system provides not just the recommendation but detailed explanations including the specific gap metrics that triggered the recommendation, giving the strategist insight into the reasoning.
+## Implementation Notes
+When implementing or extending the Gap Analysis Rules system, consider these key aspects:
+1. **Gap Thresholds**: The current thresholds (e.g., 2.0s for undercut, 3.5s for overcut) are based on general F1 principles but may need adjustment for specific tracks or conditions.
+2. **Consistency Requirements**: Rules require multiple consecutive laps within a threshold to avoid reacting to momentary fluctuations. These consistency counts (3-4 laps) can be tuned based on track characteristics.
+3. **Race Phase Consideration**: Different strategies are appropriate at different race phases. The system currently defines early stint (laps 6-26) and mid stint (laps 27-48), which may need adjustment for races with different lap counts.
+4. **Integration**: When implementing new rules, ensure they're properly detected in the `record_rule_fired()` method of `F1CompleteStrategyEngine` to accurately track rule system activation.
 ### On this page
-- [Integrated Rule Engine](#integrated-rule-engine.md)
-- [Architecture Overview](#architecture-overview.md)
-- [Fact Types and Knowledge Representation](#fact-types-and-knowledge-representation.md)
-- [Core Components](#core-components.md)
-- [F1CompleteStrategyEngine Class](#f1completestrategyengine-class.md)
-- [Active Systems Tracking](#active-systems-tracking.md)
-- [Conflict Resolution Mechanism](#conflict-resolution-mechanism.md)
-- [Conflict Resolution Process](#conflict-resolution-process.md)
-- [Conflicting Action Pairs](#conflicting-action-pairs.md)
-- [Fact Transformation Pipeline](#fact-transformation-pipeline.md)
-- [Complete Strategy Analysis Pipeline](#complete-strategy-analysis-pipeline.md)
-- [Example Usage](#example-usage.md)
-- [Integration with UI](#integration-with-ui.md)
-- [Best Practices for Extending the Rule Engine](#best-practices-for-extending-the-rule-engine.md)
-- [Conclusion](#conclusion.md)
+- [Gap Analysis Rules](#gap-analysis-rules.md)
+- [Overview](#overview.md)
+- [Key Concepts in F1 Strategy](#key-concepts-in-f1-strategy.md)
+- [Undercut vs. Overcut](#undercut-vs-overcut.md)
+- [Gap Data Processing](#gap-data-processing.md)
+- [1. Data Extraction](#1-data-extraction.md)
+- [2. Gap Calculation](#2-gap-calculation.md)
+- [3. Gap Consistency Analysis](#3-gap-consistency-analysis.md)
+- [Gap Analysis Rules](#gap-analysis-rules-1.md)
+- [1. Undercut Opportunity Rule](#1-undercut-opportunity-rule.md)
+- [2. Defensive Pit Stop Rule](#2-defensive-pit-stop-rule.md)
+- [3. Strategic Overcut Rule](#3-strategic-overcut-rule.md)
+- [4. Traffic Management Rule](#4-traffic-management-rule.md)
+- [Strategic Windows and Thresholds](#strategic-windows-and-thresholds.md)
+- [Integration with the Complete Strategy Engine](#integration-with-the-complete-strategy-engine.md)
+- [Conflict Resolution](#conflict-resolution.md)
+- [Data Flow and Transformation](#data-flow-and-transformation.md)
+- [Example: Gap Analysis in Action](#example-gap-analysis-in-action.md)
+- [Implementation Notes](#implementation-notes.md)
 
 ---
 
-# Integration Guide
+# API Reference
 
 [VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
 [powered by](https://devin.ai)
@@ -2496,148 +2515,164 @@ The Integrated Rule Engine is the cornerstone of the F1 Strategy Manager, provid
 - [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
 - [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
 - [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-# Integration Guide
+# API Reference
 Relevant source files
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
-- [scripts/app/app\_modules/agent/N01\_agent\_setup.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N01_agent_setup.py)
-- [scripts/app/app\_modules/agent/N02\_degradation\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N02_degradation_time_rules.py)
-- [scripts/app/app\_modules/agent/N03\_lap\_time\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N03_lap_time_rules.py)
-- [scripts/app/app\_modules/agent/N04\_nlp\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N04_nlp_rules.py)
-- [scripts/app/app\_modules/agent/N05\_gap\_rules.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N05_gap_rules.py)
-- [scripts/app/app\_modules/agent/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app_modules/agent/N06_rule_merging.py)
-- [scripts/app/components/strategy\_overview.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_overview.py)
-This guide provides detailed instructions on how to integrate new data sources, models, and rules into the F1 Strategy Manager system. It covers the step-by-step process for extending the system's capabilities while maintaining compatibility with the existing architecture.
-For a high-level overview of the system, see [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md). For API details of existing components, see [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md).
-## 1. System Architecture and Integration Points
-The F1 Strategy Manager follows a modular architecture that allows for easy integration of new components. Before adding new components, it's important to understand the existing architecture and key integration points.
+- [scripts/ML\_tyre\_pred/ML\_utils/N00\_model\_lap\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py)
+- [scripts/ML\_tyre\_pred/N00\_model\_lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/N00_model_lap_prediction.ipynb)
+- [scripts/app/app.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/app.py)
+- [scripts/app/components/degradation\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/degradation_view.py)
+- [scripts/app/utils/processing.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/processing.py)
+- [scripts/app/utils/visualization.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/visualization.py)
+- [scripts/lap\_prediction.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/lap_prediction.ipynb)
+This document provides a comprehensive reference for the programmatic interfaces available in the F1 Strategy Manager application. It covers the core APIs for data loading, processing, machine learning models, expert system integration, and visualization components.
+For information about extending the system with new data sources or rules, see [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md).
+## 1. Core API Structure
+The F1 Strategy Manager system is organized into several interconnected API layers that handle different aspects of F1 strategy analysis.
 ```
 ```
-## 2. Adding New Data Sources
-The first step in extending the system is to add new data sources and create transformation functions to convert the data into facts that the rule engine can process.
-### 2.1 Data Source Requirements
-New data sources should provide one or more of the following types of information:
-- Telemetry data (lap times, tire age, etc.)
-- Gap information between cars
-- Degradation predictions
-- Radio communications
-- Race status information
-### 2.2 Creating Transformation Functions
-You need to create a transformation function that converts your data into fact objects. Follow this pattern:
+## 2. Data Loading and Processing APIs
+### 2.1 Data Loading Functions
+The system provides functions to load race data, recommendations, and driver information.
 ```
 ```
-### 2.3 Implementation Steps
-1. Create a new loader function for your data source
-2. Create a transformation function that converts the data into facts
-3. Add your transformation function to `transform_all_facts()`
-Example of adding a new transformation function:
+These functions handle the acquisition of data from various sources, including CSV/parquet files.
+### 2.2 Data Processing Functions
+These functions transform raw data into formats suitable for analysis and visualization.
 ```
 ```
-Then, update the `transform_all_facts()` function to include your new transformation:
+Key processing functions:
+| Function                                               | Description                                                         | Parameters                                                    |
+| ------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `get_processed_race_data(driver_number=None)`          | Loads race data and applies fuel adjustment and degradation metrics | `driver_number`: Optional driver to filter for                |
+| `get_processed_recommendations(driver_number=None)`    | Loads and filters strategic recommendations                         | `driver_number`: Optional driver to filter for                |
+| `get_processed_gap_data(driver_number=None)`           | Loads and processes gap data with consistency metrics               | `driver_number`: Optional driver to filter for                |
+| `get_lap_time_predictions(race_data, model_path=None)` | Runs lap time prediction models                                     | `race_data`: Race telemetry, `model_path`: Path to model file |
+| `calculate_gap_consistency(gap_df)`                    | Calculates consistency of gaps between cars                         | `gap_df`: DataFrame with gap data                             |
+## 3. Machine Learning Model APIs
+### 3.1 Lap Time Prediction API
+The lap time prediction API provides functionality to predict lap times based on telemetry data.
 ```
 ```
-## 3. Creating Custom Fact Classes
-If your data doesn't fit into existing fact classes, you'll need to create a new fact class.
-### 3.1 Fact Class Requirements
-Fact classes must:
-- Inherit from `Fact` (from the Experta library)
-- Define fields using `Field` with appropriate types
-- Include docstrings explaining the purpose of the fact
-### 3.2 Implementation Example
+Main function:
 ```
 ```
-Add your new fact class to the appropriate module, ideally in `agent_setup.py` alongside the other fact classes.
-## 4. Creating Custom Rule Systems
-To add new strategy rules, you'll need to create a new rule system class.
-### 4.1 Rule System Architecture
+Parameters:
+- `input_data`: DataFrame or path to CSV with telemetry data
+- `model_path`: Path to the model file (defaults to project standard location)
+- `include_next_lap`: Whether to include prediction for the next lap
+Returns a DataFrame with lap time predictions and relevant metrics.
+Supporting functions:
+- `load_lap_prediction_model(model_path=None)`: Loads the XGBoost model
+- `validate_lap_data(input_data)`: Validates input telemetry data
+- `add_sequential_features(df)`: Adds features based on previous laps
+- `prepare_features_for_prediction(df, feature_names)`: Prepares model inputs
+- `format_lap_predictions(df, predictions)`: Formats prediction results
+### 3.2 Tire Degradation Prediction API
+Functions to predict tire degradation over time.
 ```
 ```
-### 4.2 Implementation Steps
-1. Create a new class that inherits from `F1StrategyEngine`
-2. Define rules using the `@Rule` decorator from Experta
-3. Implement methods that execute when rules are triggered
-Example of a custom rule system:
+## 4. Expert System API
+The expert system provides the strategic intelligence of the application through a rule-based engine.
+### 4.1 Class Hierarchy
 ```
 ```
-## 5. Integrating with the Complete Strategy Engine
-After creating your custom rule system, you need to integrate it with the `F1CompleteStrategyEngine`.
-### 5.1 Updating the Complete Strategy Engine
-1. Modify the class definition to include your rule system
-2. Update the `record_rule_fired` method to track your rule system
-3. Update the `active_systems` dictionary initialization
+### 4.2 Expert System Fact Classes
+These classes represent the knowledge used by the rule engine:
 ```
 ```
-### 5.2 Updating Conflict Resolution
-You may need to update the conflict resolution mechanism in `_resolve_conflicts` method if your new rules can potentially conflict with existing rules:
+### 4.3 Rule Engine API
+The `F1CompleteStrategyEngine` class is the main interface for generating strategy recommendations.
+Key methods:
+| Method                         | Description                                              | Parameters                |
+| ------------------------------ | -------------------------------------------------------- | ------------------------- |
+| `F1CompleteStrategyEngine()`   | Constructor for the integrated rule engine               | None                      |
+| `reset()`                      | Reinitializes the engine's working memory                | None                      |
+| `declare(fact)`                | Adds a fact to the knowledge base                        | `fact`: Fact object       |
+| `run()`                        | Executes all rules against the knowledge base            | None                      |
+| `get_recommendations()`        | Returns strategy recommendations with conflicts resolved | None                      |
+| `record_rule_fired(rule_name)` | Tracks which rules have fired                            | `rule_name`: Name of rule |
+### 4.4 Integrated Analysis Functions
+High-level functions for running the complete strategy analysis:
 ```
 ```
-## 6. Testing Integration
-Testing is crucial to ensure that your new components integrate properly with the system.
-### 6.1 Testing Transformation Functions
-Create test functions to verify that your transformation functions correctly convert data to facts:
+This function coordinates:
+1. Loading data from all sources
+2. Transforming data into facts for the rule engine
+3. Running the integrated engine with all rule systems
+4. Returning prioritized strategy recommendations
+Supporting functions:
+- `transform_all_facts()`: Converts data into expert system facts
+- `load_all_data()`: Loads data from various sources
+## 5. Visualization API
+The visualization module provides functions to create standardized visualizations for the various dashboards.
+### 5.1 Degradation Visualization Functions
 ```
 ```
-### 6.2 Testing Rule Activation
-Test that your rules are correctly activated when conditions are met:
+Key functions:
+| Function                                    | Description                                | Key Parameters                                        |
+| ------------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
+| `st_plot_degradation_rate()`                | Plots tire degradation rate                | `processed_race_data`, `driver_number`                |
+| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | `tire_deg_data`, `compound_names`, `compound_colors`  |
+| `st_plot_speed_vs_tire_age()`               | Shows sector speeds vs. tire age           | `processed_race_data`, `driver_number`, `compound_id` |
+| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation            | `processed_race_data`, `driver_number`                |
+### 5.2 Gap Analysis Visualization Functions
 ```
 ```
-### 6.3 Integration Testing
-Finally, test that your components work within the complete system:
+Key functions:
+| Function                           | Description                   | Key Parameters              |
+| ---------------------------------- | ----------------------------- | --------------------------- |
+| `st_plot_gap_evolution()`          | Shows gap evolution over time | `gap_data`, `driver_number` |
+| `st_plot_undercut_opportunities()` | Visualizes undercut windows   | `gap_data`, `driver_number` |
+| `st_plot_gap_consistency()`        | Shows consistency of gaps     | `gap_data`, `driver_number` |
+## 6. UI Component APIs
+The Streamlit dashboard components provide high-level interfaces for rendering different views.
 ```
 ```
-## 7. Complete Integration Flow
-The following diagram provides an end-to-end view of the integration process, from loading data to generating recommendations:
+Key rendering functions:
+| Function                         | Description                | File                                  |
+| -------------------------------- | -------------------------- | ------------------------------------- |
+| `render_overview()`              | Main dashboard overview    | `components/overview_view.py`         |
+| `render_degradation_view()`      | Tire degradation analysis  | `components/degradation_view.py`      |
+| `render_gap_analysis()`          | Gap analysis visualization | `components/gap_analysis_view.py`     |
+| `render_time_predictions_view()` | Lap time predictions       | `components/time_predictions_view.py` |
+| `render_radio_analysis()`        | Team radio analysis        | `components/radio_analysis_view.py`   |
+| `render_recommendations_view()`  | Strategy recommendations   | `components/recommendations_view.py`  |
+| `render_strategy_chat()`         | LLM-powered strategy chat  | `components/strategy_chat.py`         |
+## 7. Main Application Flow
+The main application flow in `app.py` coordinates all the APIs:
 ```
 ```
-## 8. Common Integration Issues and Solutions
-| Issue                          | Possible Cause                                   | Solution                                                                            |
-| ------------------------------ | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Rules not activating           | Missing or incorrectly formatted facts           | Verify fact structure with print statements, ensure all required fields are present |
-| Type errors in facts           | Incorrect data types in transformation functions | Add explicit type conversion in transformation functions (e.g., `int()`, `float()`) |
-| Recommendations not showing up | Conflicts being resolved against your rules      | Check conflict resolution, adjust priorities or confidence levels                   |
-| Integration exceptions         | Import path issues                               | Make sure your modules are in the Python path, use absolute imports                 |
-| Duplicate rules firing         | Multiple rule systems handling same condition    | Use more specific rule conditions, add mutual exclusion constraints                 |
-## 9. Best Practices for Integration
-1. **Follow Naming Conventions**: Use consistent prefixes for your rule methods (e.g., `weather_*` for weather rules)
-2. **Document Everything**: Add detailed docstrings to all new functions, methods, and classes
-3. **Handle Errors Gracefully**: Wrap transformation functions in try-except blocks to prevent failure cascades
-4. **Test Incrementally**: Test each component separately before full integration
-5. **Be Mindful of Performance**: Avoid expensive operations in rule conditions as they evaluate frequently
-6. **Maintain Backward Compatibility**: Don't modify existing fact structures, extend them instead
-7. **Use Debug Flags**: Add debug parameters to transformation functions for easier troubleshooting
-## Summary
-This integration guide provides the foundation for extending the F1 Strategy Manager with new data sources, models, and rules. By following the outlined steps and patterns, you can add new capabilities while maintaining compatibility with the existing system.
-The key steps for successful integration are:
-1. Create transformation functions for new data sources
-2. Define new fact classes if needed
-3. Implement a custom rule system
-4. Update the complete strategy engine
-5. Test each component and the complete integration
-For specific implementation details, refer to the existing modules which serve as excellent patterns to follow.
+## 8. Extending the System
+To extend the system with new capabilities:
+1. **Add new data sources**: Implement a data loader function and add to `utils/data_loader.py`
+2. **Add new processing**: Implement processing function in `utils/processing.py`
+3. **Add new models**: Create a prediction module following the pattern in `ML_tyre_pred/ML_utils/`
+4. **Add new rules**: Extend one of the rule classes or create a new rule class
+5. **Add new visualizations**: Add functions to `utils/visualization.py`
+6. **Add new UI components**: Create new component files in `components/`
+For detailed guidance on extending the system, see the [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md).
 ### On this page
-- [Integration Guide](#integration-guide.md)
-- [1. System Architecture and Integration Points](#1-system-architecture-and-integration-points.md)
-- [2. Adding New Data Sources](#2-adding-new-data-sources.md)
-- [2.1 Data Source Requirements](#21-data-source-requirements.md)
-- [2.2 Creating Transformation Functions](#22-creating-transformation-functions.md)
-- [2.3 Implementation Steps](#23-implementation-steps.md)
-- [3. Creating Custom Fact Classes](#3-creating-custom-fact-classes.md)
-- [3.1 Fact Class Requirements](#31-fact-class-requirements.md)
-- [3.2 Implementation Example](#32-implementation-example.md)
-- [4. Creating Custom Rule Systems](#4-creating-custom-rule-systems.md)
-- [4.1 Rule System Architecture](#41-rule-system-architecture.md)
-- [4.2 Implementation Steps](#42-implementation-steps.md)
-- [5. Integrating with the Complete Strategy Engine](#5-integrating-with-the-complete-strategy-engine.md)
-- [5.1 Updating the Complete Strategy Engine](#51-updating-the-complete-strategy-engine.md)
-- [5.2 Updating Conflict Resolution](#52-updating-conflict-resolution.md)
-- [6. Testing Integration](#6-testing-integration.md)
-- [6.1 Testing Transformation Functions](#61-testing-transformation-functions.md)
-- [6.2 Testing Rule Activation](#62-testing-rule-activation.md)
-- [6.3 Integration Testing](#63-integration-testing.md)
-- [7. Complete Integration Flow](#7-complete-integration-flow.md)
-- [8. Common Integration Issues and Solutions](#8-common-integration-issues-and-solutions.md)
-- [9. Best Practices for Integration](#9-best-practices-for-integration.md)
-- [Summary](#summary.md)
+- [API Reference](#api-reference.md)
+- [1. Core API Structure](#1-core-api-structure.md)
+- [2. Data Loading and Processing APIs](#2-data-loading-and-processing-apis.md)
+- [2.1 Data Loading Functions](#21-data-loading-functions.md)
+- [2.2 Data Processing Functions](#22-data-processing-functions.md)
+- [3. Machine Learning Model APIs](#3-machine-learning-model-apis.md)
+- [3.1 Lap Time Prediction API](#31-lap-time-prediction-api.md)
+- [3.2 Tire Degradation Prediction API](#32-tire-degradation-prediction-api.md)
+- [4. Expert System API](#4-expert-system-api.md)
+- [4.1 Class Hierarchy](#41-class-hierarchy.md)
+- [4.2 Expert System Fact Classes](#42-expert-system-fact-classes.md)
+- [4.3 Rule Engine API](#43-rule-engine-api.md)
+- [4.4 Integrated Analysis Functions](#44-integrated-analysis-functions.md)
+- [5. Visualization API](#5-visualization-api.md)
+- [5.1 Degradation Visualization Functions](#51-degradation-visualization-functions.md)
+- [5.2 Gap Analysis Visualization Functions](#52-gap-analysis-visualization-functions.md)
+- [6. UI Component APIs](#6-ui-component-apis.md)
+- [7. Main Application Flow](#7-main-application-flow.md)
+- [8. Extending the System](#8-extending-the-system.md)
 
 ---
 
