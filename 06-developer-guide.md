@@ -1,34 +1,4 @@
 # API Reference
-
-[VforVitorio/F1\_Strat\_Manager](https://github.com/VforVitorio/F1_Strat_Manager)
-[powered by](https://devin.ai)
-[Devin](https://devin.ai)
-- [Overview](VforVitorio/F1_Strat_Manager/1-overview.md)
-- [System Architecture](VforVitorio/F1_Strat_Manager/1.1-system-architecture.md)
-- [Installation and Setup](VforVitorio/F1_Strat_Manager/1.2-installation-and-setup.md)
-- [Streamlit Dashboard](VforVitorio/F1_Strat_Manager/2-streamlit-dashboard.md)
-- [Strategy Recommendations View](VforVitorio/F1_Strat_Manager/2.1-strategy-recommendations-view.md)
-- [Gap Analysis View](VforVitorio/F1_Strat_Manager/2.2-gap-analysis-view.md)
-- [Radio Analysis View](VforVitorio/F1_Strat_Manager/2.3-radio-analysis-view.md)
-- [Time Predictions View](VforVitorio/F1_Strat_Manager/2.4-time-predictions-view.md)
-- [Strategy Chat Interface](VforVitorio/F1_Strat_Manager/2.5-strategy-chat-interface.md)
-- [Machine Learning Models](VforVitorio/F1_Strat_Manager/3-machine-learning-models.md)
-- [Lap Time Prediction](VforVitorio/F1_Strat_Manager/3.1-lap-time-prediction.md)
-- [Tire Degradation Modeling](VforVitorio/F1_Strat_Manager/3.2-tire-degradation-modeling.md)
-- [Vision-based Gap Calculation](VforVitorio/F1_Strat_Manager/3.3-vision-based-gap-calculation.md)
-- [NLP Pipeline](VforVitorio/F1_Strat_Manager/4-nlp-pipeline.md)
-- [Radio Transcription](VforVitorio/F1_Strat_Manager/4.1-radio-transcription.md)
-- [Sentiment and Intent Analysis](VforVitorio/F1_Strat_Manager/4.2-sentiment-and-intent-analysis.md)
-- [Named Entity Recognition](VforVitorio/F1_Strat_Manager/4.3-named-entity-recognition.md)
-- [Expert System](VforVitorio/F1_Strat_Manager/5-expert-system.md)
-- [Degradation Rules](VforVitorio/F1_Strat_Manager/5.1-degradation-rules.md)
-- [Gap Analysis Rules](VforVitorio/F1_Strat_Manager/5.2-gap-analysis-rules.md)
-- [Radio Message Rules](VforVitorio/F1_Strat_Manager/5.3-radio-message-rules.md)
-- [Integrated Rule Engine](VforVitorio/F1_Strat_Manager/5.4-integrated-rule-engine.md)
-- [Developer Guide](VforVitorio/F1_Strat_Manager/6-developer-guide.md)
-- [API Reference](VforVitorio/F1_Strat_Manager/6.1-api-reference.md)
-- [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md)
-# API Reference
 Relevant source files
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
@@ -81,20 +51,6 @@ Supporting functions:
 - `validate_lap_data(input_data)`: Validates input telemetry data
 - `add_sequential_features(df)`: Adds features based on previous laps
 - `prepare_features_for_prediction(df, feature_names)`: Prepares model inputs
-- `format_lap_predictions(df, predictions)`: Formats prediction results
-### 3.2 Tire Degradation Prediction API
-Functions to predict tire degradation over time.
-```
-```
-## 4. Expert System API
-The expert system provides the strategic intelligence of the application through a rule-based engine.
-### 4.1 Class Hierarchy
-```
-```
-### 4.2 Expert System Fact Classes
-These classes represent the knowledge used by the rule engine:
-```
-```
 ### 4.3 Rule Engine API
 The `F1CompleteStrategyEngine` class is the main interface for generating strategy recommendations.
 Key methods:
@@ -166,23 +122,3 @@ To extend the system with new capabilities:
 5. **Add new visualizations**: Add functions to `utils/visualization.py`
 6. **Add new UI components**: Create new component files in `components/`
 For detailed guidance on extending the system, see the [Integration Guide](VforVitorio/F1_Strat_Manager/6.2-integration-guide.md).
-### On this page
-- [API Reference](#api-reference.md)
-- [1. Core API Structure](#1-core-api-structure.md)
-- [2. Data Loading and Processing APIs](#2-data-loading-and-processing-apis.md)
-- [2.1 Data Loading Functions](#21-data-loading-functions.md)
-- [2.2 Data Processing Functions](#22-data-processing-functions.md)
-- [3. Machine Learning Model APIs](#3-machine-learning-model-apis.md)
-- [3.1 Lap Time Prediction API](#31-lap-time-prediction-api.md)
-- [3.2 Tire Degradation Prediction API](#32-tire-degradation-prediction-api.md)
-- [4. Expert System API](#4-expert-system-api.md)
-- [4.1 Class Hierarchy](#41-class-hierarchy.md)
-- [4.2 Expert System Fact Classes](#42-expert-system-fact-classes.md)
-- [4.3 Rule Engine API](#43-rule-engine-api.md)
-- [4.4 Integrated Analysis Functions](#44-integrated-analysis-functions.md)
-- [5. Visualization API](#5-visualization-api.md)
-- [5.1 Degradation Visualization Functions](#51-degradation-visualization-functions.md)
-- [5.2 Gap Analysis Visualization Functions](#52-gap-analysis-visualization-functions.md)
-- [6. UI Component APIs](#6-ui-component-apis.md)
-- [7. Main Application Flow](#7-main-application-flow.md)
-- [8. Extending the System](#8-extending-the-system.md)
