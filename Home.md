@@ -6,6 +6,56 @@ It is generated through DeepWiki. To see the full documentation with all figures
 ## 📋 Complete Documentation
 - **[📖 Complete Documentation](f1-strat-manager-complete)** - Full system documentation with all sections organized hierarchically
 
+## 🖼️ System Diagrams
+The following SVG diagrams have been extracted directly from the DeepWiki interface:
+
+- **[🏗️ diagram-flowchart-18.svg](images/diagram-flowchart-18.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-flowchart-36.svg](images/diagram-flowchart-36.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-mermaid-29.svg](images/diagram-mermaid-29.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-1.svg](images/diagram-unknown-1.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-10.svg](images/diagram-unknown-10.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-11.svg](images/diagram-unknown-11.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-12.svg](images/diagram-unknown-12.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-13.svg](images/diagram-unknown-13.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-14.svg](images/diagram-unknown-14.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-15.svg](images/diagram-unknown-15.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-16.svg](images/diagram-unknown-16.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-17.svg](images/diagram-unknown-17.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-19.svg](images/diagram-unknown-19.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-2.svg](images/diagram-unknown-2.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-20.svg](images/diagram-unknown-20.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-21.svg](images/diagram-unknown-21.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-22.svg](images/diagram-unknown-22.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-23.svg](images/diagram-unknown-23.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-24.svg](images/diagram-unknown-24.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-25.svg](images/diagram-unknown-25.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-26.svg](images/diagram-unknown-26.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-27.svg](images/diagram-unknown-27.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-28.svg](images/diagram-unknown-28.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-3.svg](images/diagram-unknown-3.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-30.svg](images/diagram-unknown-30.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-31.svg](images/diagram-unknown-31.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-32.svg](images/diagram-unknown-32.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-33.svg](images/diagram-unknown-33.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-34.svg](images/diagram-unknown-34.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-35.svg](images/diagram-unknown-35.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-37.svg](images/diagram-unknown-37.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-38.svg](images/diagram-unknown-38.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-39.svg](images/diagram-unknown-39.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-4.svg](images/diagram-unknown-4.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-40.svg](images/diagram-unknown-40.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-41.svg](images/diagram-unknown-41.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-42.svg](images/diagram-unknown-42.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-43.svg](images/diagram-unknown-43.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-44.svg](images/diagram-unknown-44.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-45.svg](images/diagram-unknown-45.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-46.svg](images/diagram-unknown-46.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-5.svg](images/diagram-unknown-5.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-6.svg](images/diagram-unknown-6.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-7.svg](images/diagram-unknown-7.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-8.svg](images/diagram-unknown-8.svg)** - System diagram extracted from DeepWiki
+- **[🏗️ diagram-unknown-9.svg](images/diagram-unknown-9.svg)** - System diagram extracted from DeepWiki
+
 ## 🗂️ Documentation Structure
 
 ### 🔍 1. Overview
@@ -58,4 +108,5 @@ The F1 Strategy Manager is an integrated AI-powered system for Formula 1 race st
 ---
 
 *📝 This documentation is automatically generated and updated from the project's DeepWiki documentation.*
-*🖼️ Images and diagrams are included where available. If an image is missing, please check the [DeepWiki source](https://deepwiki.com/VforVitorio/F1_Strat_Manager).*
+*🖼️ Images and diagrams are included where available. SVG diagrams are extracted directly from the DeepWiki web interface.*
+*If a diagram is missing, please check the [DeepWiki source](https://deepwiki.com/VforVitorio/F1_Strat_Manager).*

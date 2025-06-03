@@ -1481,81 +1481,6 @@ Add repo
 
 # Documentation
 
-## Dashboard Architecture
-The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
-```
-```
-### Data Selection
-The sidebar also contains controls for data selection, allowing users to:
-- View race information (currently fixed to "Spain 2023")
-- Select a driver to analyze (from available drivers in the dataset)
-When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
-## Data Flow
-The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
-### Tire Analysis View
-The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
-1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
-2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
-3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
-The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
-### Gap Analysis View
-The Gap Analysis view examines the gaps between cars throughout the race. It includes:
-1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
-2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
-3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
-4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
-This view helps race engineers identify strategic opportunities based on car position.
-### Lap Time Predictions View
-This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
-- Visualization of predicted lap times
-- Comparison between actual and predicted performance
-- Fuel-adjusted lap time analysis
-The predictions are generated using XGBoost models trained on historical race data.
-### Team Radio Analysis View
-This view analyzes team radio communications for strategic insights, including:
-- Radio-based strategic recommendations
-- Radio message sentiment analysis
-- Key communications that might impact race strategy
-The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
-### Strategy Recommendations View
-This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
-- Confidence levels
-- Action types
-- Strategic urgency
-### Strategy Chat Interface
-A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
-- Provides conversational access to strategy insights
-- Explains reasoning behind recommendations
-- Allows exploration of alternative strategies
-## Data Visualization
-The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
-### Key Visualization Functions
-| Function                                    | Purpose                                    | Source                                                                                                              |
-| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
-| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
-| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
-| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
-| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
-| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
-Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
-## Integration with Other Subsystems
-The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
-```
-```
-## Performance Considerations
-The dashboard implements several performance optimizations:
-1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
-2. **Selective Data Loading**: Only data for the selected driver is processed when possible
-3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
-## Key Files and Functions
-The dashboard is implemented across several key files:
-| File                     | Purpose                                        |
-
----
-
-# Documentation
-
 ### System Components Diagram
 ```
 ```
@@ -1644,6 +1569,81 @@ Key steps in the data flow:
 3. **Analysis**: Machine learning models generate predictions and insights
 4. **Rule Evaluation**: The expert system applies rules to generate recommendations
 5. **Visualization**: The UI components render the processed data and recommendations
+
+---
+
+# Documentation
+
+## Dashboard Architecture
+The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
+```
+```
+### Data Selection
+The sidebar also contains controls for data selection, allowing users to:
+- View race information (currently fixed to "Spain 2023")
+- Select a driver to analyze (from available drivers in the dataset)
+When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
+## Data Flow
+The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
+### Tire Analysis View
+The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
+1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
+2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
+3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
+The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
+### Gap Analysis View
+The Gap Analysis view examines the gaps between cars throughout the race. It includes:
+1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
+2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
+3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
+4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
+This view helps race engineers identify strategic opportunities based on car position.
+### Lap Time Predictions View
+This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
+- Visualization of predicted lap times
+- Comparison between actual and predicted performance
+- Fuel-adjusted lap time analysis
+The predictions are generated using XGBoost models trained on historical race data.
+### Team Radio Analysis View
+This view analyzes team radio communications for strategic insights, including:
+- Radio-based strategic recommendations
+- Radio message sentiment analysis
+- Key communications that might impact race strategy
+The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
+### Strategy Recommendations View
+This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
+- Confidence levels
+- Action types
+- Strategic urgency
+### Strategy Chat Interface
+A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
+- Provides conversational access to strategy insights
+- Explains reasoning behind recommendations
+- Allows exploration of alternative strategies
+## Data Visualization
+The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
+### Key Visualization Functions
+| Function                                    | Purpose                                    | Source                                                                                                              |
+| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
+| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
+| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
+| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
+| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
+| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
+Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
+## Integration with Other Subsystems
+The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
+```
+```
+## Performance Considerations
+The dashboard implements several performance optimizations:
+1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
+2. **Selective Data Loading**: Only data for the selected driver is processed when possible
+3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
+## Key Files and Functions
+The dashboard is implemented across several key files:
+| File                     | Purpose                                        |
 
 ---
 
