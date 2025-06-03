@@ -1,5 +1,4 @@
 # /
-[powered by](https://devin.ai)
 [Devin](https://devin.ai)
 Add repo
 [microsoft/vscode](microsoft/vscode.md)

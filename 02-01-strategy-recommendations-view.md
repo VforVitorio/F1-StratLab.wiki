@@ -116,4 +116,3 @@ The styling follows a dark theme with consistent color coding for different acti
 | push\_strategy          | #33FFBD    |
 | perform\_overcut        | #BD33FF    |
 | consider\_pit           | #FF8833    |
-| adjust\_pit\_window     | #33FFC1    |

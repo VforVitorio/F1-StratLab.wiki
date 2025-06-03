@@ -75,4 +75,3 @@ The Strategy Chat Interface requires:
 1. A locally running Ollama service on port 11434
 2. Compatible LLM models with multimodal support (for image analysis)
 3. Streamlit for the web interface components
-If the Ollama service is unavailable, the interface will display appropriate error messages and fallback gracefully.

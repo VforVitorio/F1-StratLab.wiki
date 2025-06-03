@@ -77,4 +77,3 @@ This function accepts telemetry data as input and returns structured predictions
 ### Model Accuracy
 The XGBoost model achieves strong performance metrics:
 - Mean Absolute Error (MAE): 0.09 seconds
-- Handles various tire compounds and track conditions reliably

@@ -95,4 +95,3 @@ The structured entity information from the NER component is consumed by the F1 S
 ```
 ```
 The NER results inform strategic decisions such as:
-- When to pit based on weather changes mentioned in radio

@@ -111,4 +111,3 @@ The Radio Message Rules system has the following characteristics:
    - Relies on specific linguistic patterns and keywords
    - May miss nuanced or complex communications
 3. **Error Handling**:
-   - Confidence scores indicate rule certainty
