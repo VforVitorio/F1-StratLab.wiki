@@ -583,7 +583,6 @@ Key steps in the data flow:
 ---
 
 # /
-![Process Flow Diagram](images/diagram-flowchart-18.svg)
 [Devin](https://devin.ai)
 Add repo
 [microsoft/vscode](microsoft/vscode.md)
@@ -1482,62 +1481,6 @@ Add repo
 
 # Documentation
 
-### System Components Diagram
-```
-```
-### Data Flow Architecture
-```
-```
-## 2. Data Sources and Processing Pipeline
-The system integrates multiple data sources that are processed through specialized pipelines before being transformed into facts for the expert system.
-### Data Sources
-The F1 Strategy Manager relies on three primary data sources:
-1. **FastF1 API**: Provides official F1 telemetry data including lap times, tire usage, and driver position
-2. **OpenF1 API**: Provides team radio communications between drivers and engineers
-3. **Race Video Footage**: Used for visual gap calculation between cars
-### Processing Components
-```
-```
-### Class Hierarchy
-```
-```
-### Fact Classes Structure
-```
-```
-### Dashboard Component Structure
-```
-```
-### Data Processing Flow Within Dashboard
-```
-```
-## 5. Integration Points
-The system uses several integration mechanisms to connect components across different layers.
-### Session State Management
-Streamlit's session state is used to manage application state and data caching:
-```
-```
-### Fact Transformation and Rule Execution
-The integration between data processing and the expert system is managed through fact transformation:
-```
-```
-## 7. System Initialization Sequence
-The startup sequence of the application is managed through app.py, which initializes all the necessary components:
-```
-```
-## Summary
-The F1 Strategy Manager's architecture integrates multiple data sources and processing pipelines through a modular design centered around an expert system. The system:
-1. Collects data from FastF1, OpenF1, and race video
-2. Processes this data through specialized pipelines for gap calculation, radio analysis, lap time prediction, and tire degradation modeling
-3. Transforms processed data into facts for the rule engine
-4. Applies domain-specific rules through the F1CompleteStrategyEngine
-5. Resolves conflicts between competing strategy recommendations
-6. Presents the results through an interactive Streamlit dashboard
-This architecture enables the system to provide comprehensive strategy recommendations that take into account all aspects of Formula 1 racing, from tire wear to gap dynamics and team communications.
-
----
-
-# Documentation
-
 ## Purpose and Scope
 The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
 1. Analyze real-time race data from multiple sources
@@ -1645,6 +1588,62 @@ The dashboard implements several performance optimizations:
 ## Key Files and Functions
 The dashboard is implemented across several key files:
 | File                     | Purpose                                        |
+
+---
+
+# Documentation
+
+### System Components Diagram
+```
+```
+### Data Flow Architecture
+```
+```
+## 2. Data Sources and Processing Pipeline
+The system integrates multiple data sources that are processed through specialized pipelines before being transformed into facts for the expert system.
+### Data Sources
+The F1 Strategy Manager relies on three primary data sources:
+1. **FastF1 API**: Provides official F1 telemetry data including lap times, tire usage, and driver position
+2. **OpenF1 API**: Provides team radio communications between drivers and engineers
+3. **Race Video Footage**: Used for visual gap calculation between cars
+### Processing Components
+```
+```
+### Class Hierarchy
+```
+```
+### Fact Classes Structure
+```
+```
+### Dashboard Component Structure
+```
+```
+### Data Processing Flow Within Dashboard
+```
+```
+## 5. Integration Points
+The system uses several integration mechanisms to connect components across different layers.
+### Session State Management
+Streamlit's session state is used to manage application state and data caching:
+```
+```
+### Fact Transformation and Rule Execution
+The integration between data processing and the expert system is managed through fact transformation:
+```
+```
+## 7. System Initialization Sequence
+The startup sequence of the application is managed through app.py, which initializes all the necessary components:
+```
+```
+## Summary
+The F1 Strategy Manager's architecture integrates multiple data sources and processing pipelines through a modular design centered around an expert system. The system:
+1. Collects data from FastF1, OpenF1, and race video
+2. Processes this data through specialized pipelines for gap calculation, radio analysis, lap time prediction, and tire degradation modeling
+3. Transforms processed data into facts for the rule engine
+4. Applies domain-specific rules through the F1CompleteStrategyEngine
+5. Resolves conflicts between competing strategy recommendations
+6. Presents the results through an interactive Streamlit dashboard
+This architecture enables the system to provide comprehensive strategy recommendations that take into account all aspects of Formula 1 racing, from tire wear to gap dynamics and team communications.
 
 ---
 
