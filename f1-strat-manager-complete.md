@@ -583,6 +583,7 @@ Key steps in the data flow:
 ---
 
 # /
+![Process Flow Diagram](images/diagram-flowchart-18.svg)
 [Devin](https://devin.ai)
 Add repo
 [microsoft/vscode](microsoft/vscode.md)
