@@ -1,5 +1,4 @@
 # Strategy Recommendations View
-![SVG Diagram 1](images/size-3-1-3.svg)
 Relevant source files
 - [scripts/app/assets/style.css](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/assets/style.css)
 - [scripts/app/components/recommendations\_module/\_\_init\_\_.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/recommendations_module/__init__.py)

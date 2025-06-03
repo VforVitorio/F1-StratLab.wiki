@@ -2,8 +2,6 @@
 
 This document contains the complete documentation for the F1 Strategy Manager project, organized in a hierarchical structure.
 
-📊 **Visual Content Summary**: This documentation includes 0 images and 38 SVG diagrams extracted from DeepWiki.
-
 ## Table of Contents
 
 ### NLP Pipeline
@@ -32,7 +30,6 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 ---
 
 # Radio Message Rules
-![SVG Diagram 1](images/size-3-1-21.svg)
 Relevant source files
 - [scripts/IS\_agent/N03\_lap\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N03_lap_time_rules.ipynb)
 - [scripts/IS\_agent/N04\_nlp\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N04_nlp_rules.ipynb)
@@ -147,7 +144,6 @@ The Radio Message Rules system has the following characteristics:
 3. **Error Handling**:
 
 #### Sentiment and Intent Analysis
-![SVG Diagram 2](images/size-4-2-16.svg)
 Relevant source files
 - [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb)
 - [scripts/NLP\_radio\_processing/N02\_sentiment\_analysis\_vader.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N02_sentiment_analysis_vader.ipynb)
@@ -244,7 +240,6 @@ The overall prediction process is streamlined through the `analyze_radio_message
 - [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py343-411](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L343-L411)
 
 #### Named Entity Recognition
-![SVG Diagram 1](images/size-3-1-18.svg)
 Relevant source files
 - [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
 - [scripts/NLP\_radio\_processing/N05\_ner\_models.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N05_ner_models.ipynb)
@@ -345,7 +340,6 @@ The NER results inform strategic decisions such as:
 ---
 
 # Gap Analysis Rules
-![SVG Diagram 2](images/size-4-2-23.svg)
 Relevant source files
 - [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
 - [scripts/IS\_agent/N05\_gap\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N05_gap_rules.ipynb)
@@ -423,10 +417,10 @@ The `F1GapRules` class implements four key rules that trigger strategic recommen
 The gap analysis system uses carefully defined thresholds based on F1 strategic principles and empirical data. These thresholds determine when various strategies become viable:
 | Strategy           | Gap Range       | Consistency Required | Confidence | Priority |
 | ------------------ | --------------- | -------------------- | ---------- | -------- |
-| Undercut           | &lt; 2.0s          | ≥ 3 laps             | 0.85       | 2        |
+| Undercut           | < 2.0s          | ≥ 3 laps             | 0.85       | 2        |
 | Overcut            | 2.0-3.5s        | ≥ 4 laps             | 0.80       | 2        |
-| Defensive          | &lt; 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
-| Traffic Management | &gt; 30s to leader | N/A                  | 0.70       | 1        |
+| Defensive          | < 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
+| Traffic Management | > 30s to leader | N/A                  | 0.70       | 1        |
 **Race Phase Consideration**: The system also considers the race phase when evaluating strategies:
 - Early stint: Laps 6-26
 - Mid stint: Laps 27-48
@@ -477,7 +471,6 @@ When implementing or extending the Gap Analysis Rules system, consider these key
 ---
 
 # Integration Guide
-![SVG Diagram 1](images/size-3-1-26.svg)
 Relevant source files
 - [scripts/IS\_agent/N06\_rule\_merging.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N06_rule_merging.ipynb)
 - [scripts/IS\_agent/utils/N06\_rule\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/utils/N06_rule_merging.py)
@@ -609,7 +602,6 @@ Key steps in the data flow:
 
 # /
 [Devin](https://devin.ai)
-![SVG Diagram 1](images/size-3-1-1.svg)
 Add repo
 [microsoft/vscode](microsoft/vscode.md)
 [Visual Studio Code](microsoft/vscode.md)
@@ -633,7 +625,7 @@ Add repo
 [105.8k](langchain-ai/langchain.md)
 [expressjs/express](expressjs/express.md)
 [lodash/lodash](lodash/lodash.md)
-[A modern JavaScript utility library delivering modularity, performance, &amp; extras.](lodash/lodash.md)
+[A modern JavaScript utility library delivering modularity, performance, & extras.](lodash/lodash.md)
 [60.3k](lodash/lodash.md)
 [sqlite/sqlite](sqlite/sqlite.md)
 [Official Git mirror of the SQLite source tree](sqlite/sqlite.md)
@@ -990,7 +982,7 @@ Add repo
 [Models and examples built with TensorFlow](tensorflow/models.md)
 [77.5k](tensorflow/models.md)
 [doocs/advanced-java](doocs/advanced-java.md)
-[😮 Core Interview Questions &amp; Answers For Experienced Java(Backend) Developers | 互联网 Java 工程师进阶知识完全扫盲：涵盖高并发、分布式、高可用、微服务、海量数据处理等领域知识](doocs/advanced-java.md)
+[😮 Core Interview Questions & Answers For Experienced Java(Backend) Developers | 互联网 Java 工程师进阶知识完全扫盲：涵盖高并发、分布式、高可用、微服务、海量数据处理等领域知识](doocs/advanced-java.md)
 [77.5k](doocs/advanced-java.md)
 [spring-projects/spring-boot](spring-projects/spring-boot.md)
 [Spring Boot helps you to create Spring-powered, production-grade applications and services with absolute minimum fuss.](spring-projects/spring-boot.md)
@@ -1083,7 +1075,7 @@ Add repo
 [The Swift Programming Language](swiftlang/swift.md)
 [68.4k](swiftlang/swift.md)
 [binary-husky/gpt\_academic](binary-husky/gpt_academic.md)
-[为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&amp;函数插件，支持Python和C++等项目剖析&amp;自译解功能，PDF/LaTex论文翻译&amp;总结功能，支持并行问询多种LLM模型，支持chatglm3等本地模型。接入通义千问, deepseekcoder, 讯飞星火, 文心一言, llama2, rwkv, claude2, moss...](binary-husky/gpt_academic.md)
+[为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，PDF/LaTex论文翻译&总结功能，支持并行问询多种LLM模型，支持chatglm3等本地模型。接入通义千问, deepseekcoder, 讯飞星火, 文心一言, llama2, rwkv, claude2, moss...](binary-husky/gpt_academic.md)
 [68.2k](binary-husky/gpt_academic.md)
 [grafana/grafana](grafana/grafana.md)
 [The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more....](grafana/grafana.md)
@@ -1236,7 +1228,7 @@ Add repo
 [A C# port of shadowsocks](shadowsocks/shadowsocks-windows.md)
 [58.8k](shadowsocks/shadowsocks-windows.md)
 [localstack/localstack](localstack/localstack.md)
-[💻 A fully functional local AWS cloud stack. Develop and test your cloud &amp; Serverless apps offline](localstack/localstack.md)
+[💻 A fully functional local AWS cloud stack. Develop and test your cloud & Serverless apps offline](localstack/localstack.md)
 [58.6k](localstack/localstack.md)
 [alacritty/alacritty](alacritty/alacritty.md)
 [A cross-platform, OpenGL terminal emulator.](alacritty/alacritty.md)
@@ -1260,7 +1252,7 @@ Add repo
 [:crab: Small exercises to get you used to reading and writing Rust code!](rust-lang/rustlings.md)
 [57.7k](rust-lang/rustlings.md)
 [ryanoasis/nerd-fonts](ryanoasis/nerd-fonts.md)
-[Iconic font aggregator, collection, &amp; patcher. 3,600+ icons, 50+ patched fonts: Hack, Source Code Pro, more. Glyph collections: Font Awesome, Material Design Icons, Octicons, &amp; more](ryanoasis/nerd-fonts.md)
+[Iconic font aggregator, collection, & patcher. 3,600+ icons, 50+ patched fonts: Hack, Source Code Pro, more. Glyph collections: Font Awesome, Material Design Icons, Octicons, & more](ryanoasis/nerd-fonts.md)
 [57.3k](ryanoasis/nerd-fonts.md)
 [zed-industries/zed](zed-industries/zed.md)
 [Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.](zed-industries/zed.md)
@@ -1347,7 +1339,7 @@ Add repo
 [Deepfakes Software For All](deepfakes/faceswap.md)
 [53.7k](deepfakes/faceswap.md)
 [ultralytics/yolov5](ultralytics/yolov5.md)
-[YOLOv5 🚀 in PyTorch &gt; ONNX &gt; CoreML &gt; TFLite](ultralytics/yolov5.md)
+[YOLOv5 🚀 in PyTorch > ONNX > CoreML > TFLite](ultralytics/yolov5.md)
 [53.4k](ultralytics/yolov5.md)
 [FiloSottile/mkcert](FiloSottile/mkcert.md)
 [A simple zero-config tool to make locally trusted development certificates with any names you'd like.](FiloSottile/mkcert.md)
@@ -1502,7 +1494,43 @@ Add repo
 [go-gitea/gitea](go-gitea/gitea.md)
 [Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD](go-gitea/gitea.md)
 [48.2k](go-gitea/gitea.md)
-</canvas>
+
+---
+
+# Documentation
+
+## Purpose and Scope
+The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
+1. Analyze real-time race data from multiple sources
+## Key Components
+### Data Sources and Processing
+The system ingests and processes data from three primary sources:
+1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
+2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
+3. **Video Footage**: Raw race footage for gap calculation and position tracking
+Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
+| Function                          | Purpose                                                                 | Source File   |
+| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
+| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
+| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
+### Streamlit Interface
+The user interface is built with Streamlit and provides multiple specialized views:
+1. **Strategy Recommendations View**: Displays AI-powered recommendations
+2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
+3. **Radio Analysis View**: Shows insights from team radio communications
+4. **Time Predictions View**: Displays lap time predictions
+5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
+The UI components are organized in the `components` directory, with each view implemented as a separate module.
+## Data Flow
+The following diagram illustrates how data flows through the system from input sources to the user interface:
+```
+```
+Key steps in the data flow:
+1. **Data Acquisition**: Raw data is collected from multiple sources
+2. **Processing**: The `processing.py` module transforms raw data into standardized formats
+3. **Analysis**: Machine learning models generate predictions and insights
+4. **Rule Evaluation**: The expert system applies rules to generate recommendations
+5. **Visualization**: The UI components render the processed data and recommendations
 
 ---
 
@@ -1559,43 +1587,6 @@ The F1 Strategy Manager's architecture integrates multiple data sources and proc
 5. Resolves conflicts between competing strategy recommendations
 6. Presents the results through an interactive Streamlit dashboard
 This architecture enables the system to provide comprehensive strategy recommendations that take into account all aspects of Formula 1 racing, from tire wear to gap dynamics and team communications.
-
----
-
-# Documentation
-
-## Purpose and Scope
-The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
-1. Analyze real-time race data from multiple sources
-## Key Components
-### Data Sources and Processing
-The system ingests and processes data from three primary sources:
-1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
-2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
-3. **Video Footage**: Raw race footage for gap calculation and position tracking
-Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
-| Function                          | Purpose                                                                 | Source File   |
-| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
-| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
-| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
-### Streamlit Interface
-The user interface is built with Streamlit and provides multiple specialized views:
-1. **Strategy Recommendations View**: Displays AI-powered recommendations
-2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
-3. **Radio Analysis View**: Shows insights from team radio communications
-4. **Time Predictions View**: Displays lap time predictions
-5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
-The UI components are organized in the `components` directory, with each view implemented as a separate module.
-## Data Flow
-The following diagram illustrates how data flows through the system from input sources to the user interface:
-```
-```
-Key steps in the data flow:
-1. **Data Acquisition**: Raw data is collected from multiple sources
-2. **Processing**: The `processing.py` module transforms raw data into standardized formats
-3. **Analysis**: Machine learning models generate predictions and insights
-4. **Rule Evaluation**: The expert system applies rules to generate recommendations
-5. **Visualization**: The UI components render the processed data and recommendations
 
 ---
 
@@ -1731,7 +1722,7 @@ The machine learning models are evaluated on various metrics to ensure reliable 
 | --------------------------- | ------------------------- | ------------------------- |
 | XGBoost Lap Time Prediction | MAE, RMSE                 | MAE = 0.09s, RMSE = 0.15s |
 | TCN Tire Degradation        | Degradation Rate Accuracy | Within ±0.05s/lap         |
-| YOLOv8 Team Detection       | mAP50                     | &gt;90%                      |
+| YOLOv8 Team Detection       | mAP50                     | >90%                      |
 These metrics guide ongoing model improvements and help users understand the confidence level of strategy recommendations.
 
 ---
@@ -1811,18 +1802,18 @@ The NER model uses BIO (Beginning-Inside-Outside) tagging to identify multi-word
 - **O** tags mark words not part of any entity
 Example BIO tagging:
 ```
-"Max,"            -&gt; O
-"we've"           -&gt; B-SITUATION
-"currently"       -&gt; I-SITUATION
-"got"             -&gt; I-SITUATION
-"yellows"         -&gt; I-SITUATION
-"in"              -&gt; I-SITUATION
-"turn"            -&gt; I-SITUATION
-"7."              -&gt; I-SITUATION
-"Ferrari"         -&gt; B-INCIDENT
-"in"              -&gt; I-INCIDENT
-"the"             -&gt; I-INCIDENT
-"wall,"           -&gt; I-INCIDENT
+"Max,"            -> O
+"we've"           -> B-SITUATION
+"currently"       -> I-SITUATION
+"got"             -> I-SITUATION
+"yellows"         -> I-SITUATION
+"in"              -> I-SITUATION
+"turn"            -> I-SITUATION
+"7."              -> I-SITUATION
+"Ferrari"         -> B-INCIDENT
+"in"              -> I-INCIDENT
+"the"             -> I-INCIDENT
+"wall,"           -> I-INCIDENT
 ```
 ## Pipeline Integration
 The pipeline components are integrated into a unified analysis system that can process either audio or text input and produce standardized JSON output.

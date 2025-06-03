@@ -1,5 +1,4 @@
 # Strategy Chat Interface
-![SVG Diagram 1](images/size-3-1-12.svg)
 Relevant source files
 - [scripts/app/components/strategy\_chat.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/strategy_chat.py)
 - [scripts/app/utils/data\_loader.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/utils/data_loader.py)

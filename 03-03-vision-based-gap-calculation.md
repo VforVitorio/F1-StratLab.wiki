@@ -1,5 +1,4 @@
 # Vision-based Gap Calculation
-![SVG Diagram 1](images/size-3-1-13.svg)
 Relevant source files
 - [scripts/YOLO\_fine\_tune.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/YOLO_fine_tune.ipynb)
 - [scripts/gap\_calculation.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/gap_calculation.ipynb)

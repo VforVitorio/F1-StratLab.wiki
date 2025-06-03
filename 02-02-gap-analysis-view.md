@@ -1,5 +1,4 @@
 # Gap Analysis View
-![SVG Diagram 2](images/size-4-2-9.svg)
 Relevant source files
 - [scripts/app/components/competitive\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/competitive_analysis_view.py)
 - [scripts/app/components/gap\_analysis\_view.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/app/components/gap_analysis_view.py)

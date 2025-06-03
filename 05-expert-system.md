@@ -1,5 +1,4 @@
 # Gap Analysis Rules
-![SVG Diagram 2](images/size-4-2-23.svg)
 Relevant source files
 - [scripts/IS\_agent/N02\_degradation\_time\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N02_degradation_time_rules.ipynb)
 - [scripts/IS\_agent/N05\_gap\_rules.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/IS_agent/N05_gap_rules.ipynb)
@@ -77,10 +76,10 @@ The `F1GapRules` class implements four key rules that trigger strategic recommen
 The gap analysis system uses carefully defined thresholds based on F1 strategic principles and empirical data. These thresholds determine when various strategies become viable:
 | Strategy           | Gap Range       | Consistency Required | Confidence | Priority |
 | ------------------ | --------------- | -------------------- | ---------- | -------- |
-| Undercut           | &lt; 2.0s          | ≥ 3 laps             | 0.85       | 2        |
+| Undercut           | < 2.0s          | ≥ 3 laps             | 0.85       | 2        |
 | Overcut            | 2.0-3.5s        | ≥ 4 laps             | 0.80       | 2        |
-| Defensive          | &lt; 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
-| Traffic Management | &gt; 30s to leader | N/A                  | 0.70       | 1        |
+| Defensive          | < 2.0s behind   | ≥ 3 laps             | 0.80       | 2        |
+| Traffic Management | > 30s to leader | N/A                  | 0.70       | 1        |
 **Race Phase Consideration**: The system also considers the race phase when evaluating strategies:
 - Early stint: Laps 6-26
 - Mid stint: Laps 27-48
