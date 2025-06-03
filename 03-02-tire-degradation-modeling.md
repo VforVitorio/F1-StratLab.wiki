@@ -1,4 +1,5 @@
 # Tire Degradation Modeling
+![SVG Diagram 1](images/size-3-1-15.svg)
 Relevant source files
 - [scripts/ML\_tyre\_pred/ML\_utils/N01\_tire\_prediction.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N01_tire_prediction.py)
 - [scripts/ML\_tyre\_pred/ML\_utils/N02\_model\_tire\_predictions.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/ML_tyre_pred/ML_utils/N02_model_tire_predictions.py)

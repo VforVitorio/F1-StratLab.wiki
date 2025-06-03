@@ -1,4 +1,5 @@
 # Installation and Setup
+![SVG Diagram 1](images/size-3-1-5.svg)
 Relevant source files
 - [.gitignore](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/.gitignore)
 - [README.md](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/README.md)

@@ -1,6 +1,8 @@
 # Welcome to F1 Strategy Manager Wiki
 This wiki contains comprehensive documentation for the F1 Strategy Manager project, organized in a hierarchical structure for easy navigation. 
-It is generated through DeepWiki. To see the full documentation with all figures and interactive elements, please visit [DeepWiki](https://deepwiki.com/VforVitorio/F1_Strat_Manager).
+It is generated through DeepWiki and includes both textual content and visual diagrams (images and SVGs) extracted from the source documentation.
+
+**📖 Complete Documentation**: To see the full documentation with all figures and interactive elements, please visit [DeepWiki](https://deepwiki.com/VforVitorio/F1_Strat_Manager).
 ## 📋 Complete Documentation
 - **[📖 Complete Documentation](f1-strat-manager-complete)** - Full system documentation with all sections organized hierarchically
 ## 🗂️ Documentation Structure
@@ -42,6 +44,14 @@ The F1 Strategy Manager is an integrated AI-powered system for Formula 1 race st
 - **🎤 Natural Language Processing** - Radio communication analysis and insights
 - **⚙️ Rule-based Expert Systems** - Strategic recommendations based on F1 expertise
 - **📊 Interactive Streamlit Dashboard** - User-friendly web interface for real-time analysis
+## 🎨 Visual Content
+This documentation includes enhanced visual content extraction:
+- **📊 System Architecture Diagrams** - SVG diagrams showing component relationships
+- **🖼️ Screenshots and Images** - Interface examples and workflow illustrations
+- **📈 Charts and Graphs** - Performance metrics and analysis visualizations
+
+*Note: Visual content is automatically extracted from DeepWiki using advanced web scraping techniques to ensure all diagrams and images are preserved in the wiki.*
 ---
 *📝 This documentation is automatically generated and updated from the project's DeepWiki documentation.*
-*🖼️ Images and diagrams are included where available. If an image is missing, please check the [DeepWiki source](https://deepwiki.com/VforVitorio/F1_Strat_Manager).*
+*🎨 Images and SVG diagrams are included where available through enhanced extraction methods.*
+*If any visual content appears missing, please check the [DeepWiki source](https://deepwiki.com/VforVitorio/F1_Strat_Manager).*
