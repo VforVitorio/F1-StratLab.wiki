@@ -1481,6 +1481,43 @@ Add repo
 
 # Documentation
 
+## Purpose and Scope
+The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
+1. Analyze real-time race data from multiple sources
+## Key Components
+### Data Sources and Processing
+The system ingests and processes data from three primary sources:
+1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
+2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
+3. **Video Footage**: Raw race footage for gap calculation and position tracking
+Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
+| Function                          | Purpose                                                                 | Source File   |
+| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
+| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
+| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
+### Streamlit Interface
+The user interface is built with Streamlit and provides multiple specialized views:
+1. **Strategy Recommendations View**: Displays AI-powered recommendations
+2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
+3. **Radio Analysis View**: Shows insights from team radio communications
+4. **Time Predictions View**: Displays lap time predictions
+5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
+The UI components are organized in the `components` directory, with each view implemented as a separate module.
+## Data Flow
+The following diagram illustrates how data flows through the system from input sources to the user interface:
+```
+```
+Key steps in the data flow:
+1. **Data Acquisition**: Raw data is collected from multiple sources
+2. **Processing**: The `processing.py` module transforms raw data into standardized formats
+3. **Analysis**: Machine learning models generate predictions and insights
+4. **Rule Evaluation**: The expert system applies rules to generate recommendations
+5. **Visualization**: The UI components render the processed data and recommendations
+
+---
+
+# Documentation
+
 ### System Components Diagram
 ```
 ```
@@ -1537,38 +1574,63 @@ This architecture enables the system to provide comprehensive strategy recommend
 
 # Documentation
 
-## Purpose and Scope
-The F1 Strategy Manager combines telemetry data analysis, computer vision, natural language processing, and rule-based expert systems to:
-1. Analyze real-time race data from multiple sources
-## Key Components
-### Data Sources and Processing
-The system ingests and processes data from three primary sources:
-1. **Race Telemetry (FastF1)**: Lap times, sector data, tire information
-2. **Team Radio (OpenF1)**: Audio transcripts from driver-team communications
-3. **Video Footage**: Raw race footage for gap calculation and position tracking
-Data processing is managed through the `utils/processing.py` module, which contains functions for transforming raw data into analysis-ready formats:
-| Function                          | Purpose                                                                 | Source File   |
-| --------------------------------- | ----------------------------------------------------------------------- | ------------- |
-| `get_processed_race_data()`       | Transforms race telemetry with fuel adjustments and degradation metrics | processing.py |
-| `get_processed_gap_data()`        | Calculates gap consistency between cars                                 | processing.py |
-### Streamlit Interface
-The user interface is built with Streamlit and provides multiple specialized views:
-1. **Strategy Recommendations View**: Displays AI-powered recommendations
-2. **Gap Analysis View**: Visualizes gaps between cars and identifies strategic opportunities
-3. **Radio Analysis View**: Shows insights from team radio communications
-4. **Time Predictions View**: Displays lap time predictions
-5. **Tire Degradation View**: Analyzes tire wear patterns and performance impacts
-The UI components are organized in the `components` directory, with each view implemented as a separate module.
-## Data Flow
-The following diagram illustrates how data flows through the system from input sources to the user interface:
+## Model Architecture and Data Flow
+The machine learning subsystem follows a multi-stage pipeline pattern, where raw data is processed through feature engineering steps before being fed into specialized models. The outputs are then standardized for consumption by the expert system.
 ```
 ```
-Key steps in the data flow:
-1. **Data Acquisition**: Raw data is collected from multiple sources
-2. **Processing**: The `processing.py` module transforms raw data into standardized formats
-3. **Analysis**: Machine learning models generate predictions and insights
-4. **Rule Evaluation**: The expert system applies rules to generate recommendations
-5. **Visualization**: The UI components render the processed data and recommendations
+## Lap Time Prediction Model
+The lap time prediction component uses XGBoost to forecast lap times with high accuracy (MAE = 0.09s and RMSE = 0.15s). It takes into account multiple factors that influence lap performance including tire compound, tire age, fuel load, and track conditions.
+### Model Features and Implementation
+The XGBoost model processes a rich set of features derived from race telemetry:
+| Feature Category | Examples                                         | Notes                                  |
+| ---------------- | ------------------------------------------------ | -------------------------------------- |
+| Driver/Team      | `DriverNumber`, `TeamID`                         | Captures team-specific performance     |
+| Tire             | `CompoundID`, `TyreAge`                          | Critical for performance understanding |
+| Speed            | `SpeedI1`, `SpeedI2`, `SpeedFL`, `SpeedST`       | Speed at different track sectors       |
+| Sequential       | `Prev_LapTime`, `LapTime_Delta`, `LapTime_Trend` | Captures performance trends            |
+| Race Context     | `Position`, `FuelLoad`, `DRSUsed`                | Situational race factors               |
+The model handles sequential data by creating derived features that track changes between laps and performance trends:
+```
+```
+### Usage and Integration
+The lap time prediction model is exposed through a central `predict_lap_times()` function that handles the entire pipeline:
+1. Loading the trained model
+2. Validating input telemetry data
+3. Engineering sequential features
+4. Making predictions
+5. Formatting results for downstream use
+The function serves as the main interface between raw telemetry data and the expert system, providing both historical lap time analysis and future lap time forecasts.
+## Tire Degradation Model
+The tire degradation component uses Temporal Convolutional Networks (TCN) to model how tire performance decreases over time. The model captures the non-linear nature of tire degradation for different compounds.
+### Degradation Metrics and Analysis
+The system calculates several key degradation metrics from raw lap time data:
+| Metric                    | Description                          | Usage                       |
+| ------------------------- | ------------------------------------ | --------------------------- |
+| `TireDegAbsolute`         | Raw lap time increase from baseline  | Direct performance loss     |
+| `TireDegPercent`          | Percentage lap time increase         | Relative performance change |
+| `FuelAdjustedDegAbsolute` | Degradation with fuel effect removed | Isolates tire effects       |
+| `DegradationRate`         | Lap-to-lap change in performance     | Rate of performance loss    |
+These metrics are calculated using functions like `calculate_fuel_adjusted_metrics()` and `calculate_degradation_rate()`.
+```
+```
+### TCN Architecture and Implementation
+The Temporal Convolutional Network is specifically designed to handle sequence modeling problems. For tire degradation, it:
+1. Takes a window of previous lap performance data (typically 5 laps)
+2. Processes through convolutional layers with dilated filters
+3. Outputs predictions for future degradation (next 3-5 laps)
+This approach captures how tire performance evolves over time, allowing for more accurate pit stop planning.
+```
+```
+## Vision-based Gap Calculation
+The YOLOv8 computer vision model is used to identify teams from race footage, enabling gap calculation when telemetry data is unavailable or needs confirmation.
+## Performance and Accuracy Metrics
+The machine learning models are evaluated on various metrics to ensure reliable strategy recommendations:
+| Model                       | Key Metrics               | Performance               |
+| --------------------------- | ------------------------- | ------------------------- |
+| XGBoost Lap Time Prediction | MAE, RMSE                 | MAE = 0.09s, RMSE = 0.15s |
+| TCN Tire Degradation        | Degradation Rate Accuracy | Within ±0.05s/lap         |
+| YOLOv8 Team Detection       | mAP50                     | >90%                      |
+These metrics guide ongoing model improvements and help users understand the confidence level of strategy recommendations.
 
 ---
 
@@ -1644,68 +1706,6 @@ The dashboard implements several performance optimizations:
 ## Key Files and Functions
 The dashboard is implemented across several key files:
 | File                     | Purpose                                        |
-
----
-
-# Documentation
-
-## Model Architecture and Data Flow
-The machine learning subsystem follows a multi-stage pipeline pattern, where raw data is processed through feature engineering steps before being fed into specialized models. The outputs are then standardized for consumption by the expert system.
-```
-```
-## Lap Time Prediction Model
-The lap time prediction component uses XGBoost to forecast lap times with high accuracy (MAE = 0.09s and RMSE = 0.15s). It takes into account multiple factors that influence lap performance including tire compound, tire age, fuel load, and track conditions.
-### Model Features and Implementation
-The XGBoost model processes a rich set of features derived from race telemetry:
-| Feature Category | Examples                                         | Notes                                  |
-| ---------------- | ------------------------------------------------ | -------------------------------------- |
-| Driver/Team      | `DriverNumber`, `TeamID`                         | Captures team-specific performance     |
-| Tire             | `CompoundID`, `TyreAge`                          | Critical for performance understanding |
-| Speed            | `SpeedI1`, `SpeedI2`, `SpeedFL`, `SpeedST`       | Speed at different track sectors       |
-| Sequential       | `Prev_LapTime`, `LapTime_Delta`, `LapTime_Trend` | Captures performance trends            |
-| Race Context     | `Position`, `FuelLoad`, `DRSUsed`                | Situational race factors               |
-The model handles sequential data by creating derived features that track changes between laps and performance trends:
-```
-```
-### Usage and Integration
-The lap time prediction model is exposed through a central `predict_lap_times()` function that handles the entire pipeline:
-1. Loading the trained model
-2. Validating input telemetry data
-3. Engineering sequential features
-4. Making predictions
-5. Formatting results for downstream use
-The function serves as the main interface between raw telemetry data and the expert system, providing both historical lap time analysis and future lap time forecasts.
-## Tire Degradation Model
-The tire degradation component uses Temporal Convolutional Networks (TCN) to model how tire performance decreases over time. The model captures the non-linear nature of tire degradation for different compounds.
-### Degradation Metrics and Analysis
-The system calculates several key degradation metrics from raw lap time data:
-| Metric                    | Description                          | Usage                       |
-| ------------------------- | ------------------------------------ | --------------------------- |
-| `TireDegAbsolute`         | Raw lap time increase from baseline  | Direct performance loss     |
-| `TireDegPercent`          | Percentage lap time increase         | Relative performance change |
-| `FuelAdjustedDegAbsolute` | Degradation with fuel effect removed | Isolates tire effects       |
-| `DegradationRate`         | Lap-to-lap change in performance     | Rate of performance loss    |
-These metrics are calculated using functions like `calculate_fuel_adjusted_metrics()` and `calculate_degradation_rate()`.
-```
-```
-### TCN Architecture and Implementation
-The Temporal Convolutional Network is specifically designed to handle sequence modeling problems. For tire degradation, it:
-1. Takes a window of previous lap performance data (typically 5 laps)
-2. Processes through convolutional layers with dilated filters
-3. Outputs predictions for future degradation (next 3-5 laps)
-This approach captures how tire performance evolves over time, allowing for more accurate pit stop planning.
-```
-```
-## Vision-based Gap Calculation
-The YOLOv8 computer vision model is used to identify teams from race footage, enabling gap calculation when telemetry data is unavailable or needs confirmation.
-## Performance and Accuracy Metrics
-The machine learning models are evaluated on various metrics to ensure reliable strategy recommendations:
-| Model                       | Key Metrics               | Performance               |
-| --------------------------- | ------------------------- | ------------------------- |
-| XGBoost Lap Time Prediction | MAE, RMSE                 | MAE = 0.09s, RMSE = 0.15s |
-| TCN Tire Degradation        | Degradation Rate Accuracy | Within ±0.05s/lap         |
-| YOLOv8 Team Detection       | mAP50                     | >90%                      |
-These metrics guide ongoing model improvements and help users understand the confidence level of strategy recommendations.
 
 ---
 
