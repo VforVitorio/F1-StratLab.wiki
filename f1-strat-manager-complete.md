@@ -6,8 +6,8 @@ This document contains the complete documentation for the F1 Strategy Manager pr
 
 ### NLP Pipeline
 - **[NLP Pipeline](#nlp-pipeline)**
-  - [Sentiment and Intent Analysis](#sentiment-and-intent-analysis)
   - [Named Entity Recognition](#named-entity-recognition)
+  - [Sentiment and Intent Analysis](#sentiment-and-intent-analysis)
 
 ### Expert System
 - **[Expert System](#expert-system)**
@@ -143,102 +143,6 @@ The Radio Message Rules system has the following characteristics:
    - May miss nuanced or complex communications
 3. **Error Handling**:
 
-#### Sentiment and Intent Analysis
-Relevant source files
-- [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb)
-- [scripts/NLP\_radio\_processing/N02\_sentiment\_analysis\_vader.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N02_sentiment_analysis_vader.ipynb)
-- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
-- [scripts/NLP\_radio\_processing/images/The-RoBERTa-model-architecture.jpg](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/images/The-RoBERTa-model-architecture.jpg)
-#### Sentiment Analysis Model
-The system uses a fine-tuned RoBERTa-base model to classify radio messages into three sentiment categories: positive, neutral, and negative. This sentiment information helps the strategy engine understand the emotional context of communications, which can inform decisions about driver management and race approach.
-#### Model Architecture
-RoBERTa (Robustly Optimized BERT Pretraining Approach) was selected for its superior performance on sentiment analysis tasks and ability to understand domain-specific language like F1 radio communications.
-```
-```
-- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb46-86](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L46-L86)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py34-109](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py#L34-L109)
-#### Model Training
-The sentiment model was fine-tuned on a dataset of 530 manually labeled F1 radio messages with the following distribution:
-| Sentiment | Count | Percentage |
-| --------- | ----- | ---------- |
-| Neutral   | 379   | 71.5%      |
-| Negative  | 101   | 19.1%      |
-| Positive  | 50    | 9.4%       |
-The model was trained using a cross-entropy loss function with class weighting to handle the class imbalance. The training process involved:
-1. Splitting data into train (70%), validation (15%), and test (15%) sets
-2. Tokenizing with a maximum sequence length of 128 tokens
-3. Fine-tuning the pre-trained RoBERTa-base model
-4. Early stopping based on validation loss
-- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb202-211](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L202-L211)
-- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb303-337](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L303-L337)
-- [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb482-483](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb#L482-L483)
-#### Prediction Function
-The model uses the following function to predict sentiment from text:
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py243-289](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L243-L289)
-#### Intent Classification
-The intent classification model categorizes radio messages based on their communicative purpose, using a fine-tuned RoBERTa-large model.
-#### Intent Categories
-The system recognizes five distinct intent types:
-| Intent Type | Description                           | Example                        |
-| ----------- | ------------------------------------- | ------------------------------ |
-| INFORMATION | Factual updates about race conditions | "Hamilton is 2 seconds behind" |
-| PROBLEM     | Messages indicating issues            | "My left wing is broken"       |
-| ORDER       | Direct instructions to the driver     | "Box this lap for softs"       |
-| WARNING     | Alerts about potential issues         | "Watch your fuel consumption"  |
-| QUESTION    | Queries requiring driver input        | "How are the tyres feeling?"   |
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py90-116](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L90-L116)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py90-91](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L90-L91)
-#### Model Implementation
-The intent classifier uses the same architectural approach as the sentiment model but with RoBERTa-large as the base model for improved performance on this more complex task:
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py167-206](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L167-L206)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py296-340](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L296-L340)
-#### Integrated Radio Analysis Pipeline
-The system combines sentiment analysis, intent classification, and named entity recognition into a unified pipeline to extract comprehensive information from each radio message.
-#### Pipeline Architecture
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py343-411](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L343-L411)
-#### Output Format
-The pipeline generates a standardized JSON output containing the original message and complete analysis:
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py387-406](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L387-L406)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py61-76](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L61-L76)
-#### Integration with Strategy Engine
-The sentiment and intent analysis system feeds directly into the F1 Strategy Engine, providing critical context for strategic decision-making during races.
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py436-476](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L436-L476)
-#### Key Use Cases
-Radio analysis enhances strategic decision-making in several key ways:
-1. **Driver Mood Detection**: Sentiment analysis identifies driver stress or confidence levels, allowing appropriate strategy adjustments
-2. **Action Prioritization**: Intent classification distinguishes between urgent orders and routine information
-3. **Information Extraction**: Entity recognition pulls out specific information like track conditions or technical issues
-4. **Competitor Intelligence**: Analysis of team radio from other drivers can reveal strategy intentions
-- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py15-35](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L15-L35)
-#### Model Loading and Inference
-The system defines utility functions to load and run inference with the trained models:
-#### Model Loading
-The `load_sentiment_model()`, `load_intent_model()`, and `load_bert_ner_model()` functions handle model loading with appropriate configurations:
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py125-162](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L125-L162)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py169-206](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L169-L206)
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py213-238](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L213-L238)
-#### Prediction Process
-The overall prediction process is streamlined through the `analyze_radio_message()` function:
-```
-```
-- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py343-411](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L343-L411)
-
 #### Named Entity Recognition
 Relevant source files
 - [scripts/NLP\_radio\_processing/N04\_radio\_info.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N04_radio_info.ipynb)
@@ -336,6 +240,102 @@ The structured entity information from the NER component is consumed by the F1 S
 ```
 ```
 The NER results inform strategic decisions such as:
+
+#### Sentiment and Intent Analysis
+Relevant source files
+- [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb)
+- [scripts/NLP\_radio\_processing/N02\_sentiment\_analysis\_vader.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N02_sentiment_analysis_vader.ipynb)
+- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N05\_ner\_models.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N05_ner_models.py)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py)
+- [scripts/NLP\_radio\_processing/images/The-RoBERTa-model-architecture.jpg](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/images/The-RoBERTa-model-architecture.jpg)
+#### Sentiment Analysis Model
+The system uses a fine-tuned RoBERTa-base model to classify radio messages into three sentiment categories: positive, neutral, and negative. This sentiment information helps the strategy engine understand the emotional context of communications, which can inform decisions about driver management and race approach.
+#### Model Architecture
+RoBERTa (Robustly Optimized BERT Pretraining Approach) was selected for its superior performance on sentiment analysis tasks and ability to understand domain-specific language like F1 radio communications.
+```
+```
+- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb46-86](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L46-L86)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N03\_bert\_sentiment.py34-109](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N03_bert_sentiment.py#L34-L109)
+#### Model Training
+The sentiment model was fine-tuned on a dataset of 530 manually labeled F1 radio messages with the following distribution:
+| Sentiment | Count | Percentage |
+| --------- | ----- | ---------- |
+| Neutral   | 379   | 71.5%      |
+| Negative  | 101   | 19.1%      |
+| Positive  | 50    | 9.4%       |
+The model was trained using a cross-entropy loss function with class weighting to handle the class imbalance. The training process involved:
+1. Splitting data into train (70%), validation (15%), and test (15%) sets
+2. Tokenizing with a maximum sequence length of 128 tokens
+3. Fine-tuning the pre-trained RoBERTa-base model
+4. Early stopping based on validation loss
+- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb202-211](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L202-L211)
+- [scripts/NLP\_radio\_processing/N03\_bert\_sentiment.ipynb303-337](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N03_bert_sentiment.ipynb#L303-L337)
+- [scripts/NLP\_radio\_processing/N00\_data\_labeling.ipynb482-483](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/N00_data_labeling.ipynb#L482-L483)
+#### Prediction Function
+The model uses the following function to predict sentiment from text:
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py243-289](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L243-L289)
+#### Intent Classification
+The intent classification model categorizes radio messages based on their communicative purpose, using a fine-tuned RoBERTa-large model.
+#### Intent Categories
+The system recognizes five distinct intent types:
+| Intent Type | Description                           | Example                        |
+| ----------- | ------------------------------------- | ------------------------------ |
+| INFORMATION | Factual updates about race conditions | "Hamilton is 2 seconds behind" |
+| PROBLEM     | Messages indicating issues            | "My left wing is broken"       |
+| ORDER       | Direct instructions to the driver     | "Box this lap for softs"       |
+| WARNING     | Alerts about potential issues         | "Watch your fuel consumption"  |
+| QUESTION    | Queries requiring driver input        | "How are the tyres feeling?"   |
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py90-116](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L90-L116)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py90-91](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L90-L91)
+#### Model Implementation
+The intent classifier uses the same architectural approach as the sentiment model but with RoBERTa-large as the base model for improved performance on this more complex task:
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py167-206](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L167-L206)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py296-340](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L296-L340)
+#### Integrated Radio Analysis Pipeline
+The system combines sentiment analysis, intent classification, and named entity recognition into a unified pipeline to extract comprehensive information from each radio message.
+#### Pipeline Architecture
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py343-411](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L343-L411)
+#### Output Format
+The pipeline generates a standardized JSON output containing the original message and complete analysis:
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py387-406](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L387-L406)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py61-76](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L61-L76)
+#### Integration with Strategy Engine
+The sentiment and intent analysis system feeds directly into the F1 Strategy Engine, providing critical context for strategic decision-making during races.
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py436-476](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L436-L476)
+#### Key Use Cases
+Radio analysis enhances strategic decision-making in several key ways:
+1. **Driver Mood Detection**: Sentiment analysis identifies driver stress or confidence levels, allowing appropriate strategy adjustments
+2. **Action Prioritization**: Intent classification distinguishes between urgent orders and routine information
+3. **Information Extraction**: Entity recognition pulls out specific information like track conditions or technical issues
+4. **Competitor Intelligence**: Analysis of team radio from other drivers can reveal strategy intentions
+- [scripts/NLP\_radio\_processing/NLP\_utils/N04\_radio\_info.py15-35](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N04_radio_info.py#L15-L35)
+#### Model Loading and Inference
+The system defines utility functions to load and run inference with the trained models:
+#### Model Loading
+The `load_sentiment_model()`, `load_intent_model()`, and `load_bert_ner_model()` functions handle model loading with appropriate configurations:
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py125-162](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L125-L162)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py169-206](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L169-L206)
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py213-238](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L213-L238)
+#### Prediction Process
+The overall prediction process is streamlined through the `analyze_radio_message()` function:
+```
+```
+- [scripts/NLP\_radio\_processing/NLP\_utils/N06\_model\_merging.py343-411](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py#L343-L411)
 
 ---
 
@@ -1518,6 +1518,81 @@ Key steps in the data flow:
 
 # Documentation
 
+## Dashboard Architecture
+The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
+```
+```
+### Data Selection
+The sidebar also contains controls for data selection, allowing users to:
+- View race information (currently fixed to "Spain 2023")
+- Select a driver to analyze (from available drivers in the dataset)
+When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
+## Data Flow
+The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
+### Tire Analysis View
+The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
+1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
+2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
+3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
+The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
+### Gap Analysis View
+The Gap Analysis view examines the gaps between cars throughout the race. It includes:
+1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
+2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
+3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
+4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
+This view helps race engineers identify strategic opportunities based on car position.
+### Lap Time Predictions View
+This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
+- Visualization of predicted lap times
+- Comparison between actual and predicted performance
+- Fuel-adjusted lap time analysis
+The predictions are generated using XGBoost models trained on historical race data.
+### Team Radio Analysis View
+This view analyzes team radio communications for strategic insights, including:
+- Radio-based strategic recommendations
+- Radio message sentiment analysis
+- Key communications that might impact race strategy
+The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
+### Strategy Recommendations View
+This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
+- Confidence levels
+- Action types
+- Strategic urgency
+### Strategy Chat Interface
+A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
+- Provides conversational access to strategy insights
+- Explains reasoning behind recommendations
+- Allows exploration of alternative strategies
+## Data Visualization
+The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
+### Key Visualization Functions
+| Function                                    | Purpose                                    | Source                                                                                                              |
+| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
+| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
+| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
+| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
+| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
+| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
+Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
+## Integration with Other Subsystems
+The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
+```
+```
+## Performance Considerations
+The dashboard implements several performance optimizations:
+1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
+2. **Selective Data Loading**: Only data for the selected driver is processed when possible
+3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
+## Key Files and Functions
+The dashboard is implemented across several key files:
+| File                     | Purpose                                        |
+
+---
+
+# Documentation
+
 ### System Components Diagram
 ```
 ```
@@ -1631,81 +1706,6 @@ The machine learning models are evaluated on various metrics to ensure reliable 
 | TCN Tire Degradation        | Degradation Rate Accuracy | Within ±0.05s/lap         |
 | YOLOv8 Team Detection       | mAP50                     | >90%                      |
 These metrics guide ongoing model improvements and help users understand the confidence level of strategy recommendations.
-
----
-
-# Documentation
-
-## Dashboard Architecture
-The dashboard is built with Streamlit, a Python framework for creating data applications. It follows a modular design with separate components for each analysis view, connected through a central navigation system.
-```
-```
-### Data Selection
-The sidebar also contains controls for data selection, allowing users to:
-- View race information (currently fixed to "Spain 2023")
-- Select a driver to analyze (from available drivers in the dataset)
-When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
-## Data Flow
-The dashboard implements a data flow pattern that loads, processes, and visualizes race data and strategic recommendations. Data is cached in the Streamlit session state to improve performance when navigating between views.
-### Tire Analysis View
-The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
-1. **Degradation Rate Analysis**: Shows how quickly tire performance degrades over time
-2. **Fuel-Adjusted Analysis**: Compares raw vs. fuel-adjusted tire degradation
-3. **Speed Comparison**: Analyzes how sector speeds evolve as tires age
-The view uses specialized visualization functions such as `st_plot_degradation_rate()`, `st_plot_regular_vs_adjusted_degradation()`, and `st_plot_speed_vs_tire_age()`.
-### Gap Analysis View
-The Gap Analysis view examines the gaps between cars throughout the race. It includes:
-1. **Gap Evolution**: Shows how gaps to cars ahead and behind evolved during the race
-2. **Undercut Opportunities**: Visualizes windows where undercut or overcut strategies were possible
-3. **Gap Consistency**: Displays how consistently gaps were maintained over multiple laps
-4. **Strategic Insights**: Summarizes strategic opportunities identified from gap analysis
-This view helps race engineers identify strategic opportunities based on car position.
-### Lap Time Predictions View
-This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
-- Visualization of predicted lap times
-- Comparison between actual and predicted performance
-- Fuel-adjusted lap time analysis
-The predictions are generated using XGBoost models trained on historical race data.
-### Team Radio Analysis View
-This view analyzes team radio communications for strategic insights, including:
-- Radio-based strategic recommendations
-- Radio message sentiment analysis
-- Key communications that might impact race strategy
-The system identifies radio messages that could indicate important events (weather changes, strategic decisions by competitors, etc.).
-### Strategy Recommendations View
-This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
-- Confidence levels
-- Action types
-- Strategic urgency
-### Strategy Chat Interface
-A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
-- Provides conversational access to strategy insights
-- Explains reasoning behind recommendations
-- Allows exploration of alternative strategies
-## Data Visualization
-The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the `visualization.py` file.
-### Key Visualization Functions
-| Function                                    | Purpose                                    | Source                                                                                                              |
-| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `st_plot_degradation_rate()`                | Visualizes tire degradation rates          | [visualization.py227-257](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L227-L257) |
-| `st_plot_regular_vs_adjusted_degradation()` | Compares raw vs. fuel-adjusted degradation | [visualization.py76-158](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L76-L158)   |
-| `st_plot_gap_evolution()`                   | Shows gap evolution over time              | [visualization.py260-310](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L260-L310) |
-| `st_plot_undercut_opportunities()`          | Highlights strategic windows               | [visualization.py313-362](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L313-L362) |
-| `st_plot_gap_consistency()`                 | Visualizes gap consistency metrics         | [visualization.py365-399](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L365-L399) |
-| `st_plot_fuel_adjusted_degradation()`       | Shows fuel-adjusted degradation data       | [visualization.py161-191](https://github.com/VforVitorio/F1_Strat_Manager/blob/8615a97d/visualization.py#L161-L191) |
-Each visualization function takes processed data and creates interactive Plotly charts that engineers can explore within the dashboard.
-## Integration with Other Subsystems
-The dashboard integrates with multiple subsystems to provide a comprehensive strategy management platform:
-```
-```
-## Performance Considerations
-The dashboard implements several performance optimizations:
-1. **Session State Caching**: Data is loaded once and cached in session state to avoid redundant processing
-2. **Selective Data Loading**: Only data for the selected driver is processed when possible
-3. **Error Handling**: Robust error handling prevents dashboard crashes when data is missing or models fail
-## Key Files and Functions
-The dashboard is implemented across several key files:
-| File                     | Purpose                                        |
 
 ---
 
