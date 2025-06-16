@@ -2,45 +2,11 @@
 
 Interactive web interface for F1 strategy analysis
 
-## Streamlit Dashboard | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Streamlit Dashboard
 Relevant source files
 
@@ -61,7 +27,8 @@ Main Application
 app.py
 Main Dashboard Entry Point
 
-Session State
+## Session State
+
 Data Caching
 
 Navigation Sidebar
@@ -137,7 +104,8 @@ Data Selection
 
 The sidebar also contains controls for data selection, allowing users to:
 
-View race information (currently fixed to "Spain 2023")
+## View race information (currently fixed to "Spain 2023")
+
 Select a driver to analyze (from available drivers in the dataset)
 
 When a new driver is selected, the relevant data is reloaded and processed for the selected driver.
@@ -173,7 +141,8 @@ Data Loading Functions
 processing.py
 Data Processing Functions
 
-Session State
+## Session State
+
 Data Caching
 
 degradation_view.py
@@ -214,7 +183,8 @@ Overview View
 
 The Overview view provides a high-level summary of the race performance for the selected driver. It includes:
 
-Key metrics (average degradation, pit stops, final position)
+## Key metrics (average degradation, pit stops, final position)
+
 Lap time evolution chart with tire compound visualization
 Multi-driver lap time comparison
 
@@ -226,7 +196,8 @@ Tire Analysis View
 
 The Tire Analysis view focuses on tire performance and degradation throughout the race. It uses a tabbed interface to organize different analyses:
 
-Degradation Rate Analysis: Shows how quickly tire performance degrades over time
+## Degradation Rate Analysis: Shows how quickly tire performance degrades over time
+
 Fuel-Adjusted Analysis: Compares raw vs. fuel-adjusted tire degradation
 Speed Comparison: Analyzes how sector speeds evolve as tires age
 
@@ -243,9 +214,11 @@ Gap Analysis View
 
 The Gap Analysis view examines the gaps between cars throughout the race. It includes:
 
-Gap Evolution: Shows how gaps to cars ahead and behind evolved during the race
+## Gap Evolution: Shows how gaps to cars ahead and behind evolved during the race
+
 Undercut Opportunities: Visualizes windows where undercut or overcut strategies were possible
-Gap Consistency: Displays how consistently gaps were maintained over multiple laps
+## Gap Consistency: Displays how consistently gaps were maintained over multiple laps
+
 Strategic Insights: Summarizes strategic opportunities identified from gap analysis
 
 This view helps race engineers identify strategic opportunities based on car position.
@@ -261,7 +234,8 @@ Lap Time Predictions View
 
 This view displays predictions for future lap times based on machine learning models, helping teams anticipate performance changes. It provides:
 
-Visualization of predicted lap times
+## Visualization of predicted lap times
+
 Comparison between actual and predicted performance
 Fuel-adjusted lap time analysis
 
@@ -278,7 +252,8 @@ Team Radio Analysis View
 
 This view analyzes team radio communications for strategic insights, including:
 
-Radio-based strategic recommendations
+## Radio-based strategic recommendations
+
 Radio message sentiment analysis
 Key communications that might impact race strategy
 
@@ -292,7 +267,8 @@ Strategy Recommendations View
 
 This central view displays AI-generated strategy recommendations from the expert system. Engineers can review and filter recommendations based on:
 
-Confidence levels
+## Confidence levels
+
 Action types
 Strategic urgency
 
@@ -304,7 +280,8 @@ Strategy Chat Interface
 
 A unique feature allowing engineers to ask natural language questions about race strategy. This LLM-powered interface:
 
-Provides conversational access to strategy insights
+## Provides conversational access to strategy insights
+
 Explains reasoning behind recommendations
 Allows exploration of alternative strategies
 
@@ -316,7 +293,8 @@ Data Visualization
 
 The dashboard heavily uses interactive visualizations to present complex race data in an intuitive format. These visualizations are implemented using Plotly and are rendered through specialized functions in the visualization.py file.
 
-Key Visualization Functions
+## Key Visualization Functions
+
 Function	Purpose	Source
 st_plot_degradation_rate()	Visualizes tire degradation rates	
 visualization.py
@@ -374,10 +352,12 @@ get_lap_time_predictions()
 TCN Tire Degradation Model
 predict_tire_degradation()
 
-YOLOv8 Gap Calculation
+## YOLOv8 Gap Calculation
+
 Vision-based Gap Detection
 
-F1StrategyEngine
+## F1StrategyEngine
+
 Rule-based Expert System
 
 Strategy Recommendations
@@ -394,7 +374,8 @@ Performance Considerations
 
 The dashboard implements several performance optimizations:
 
-Session State Caching: Data is loaded once and cached in session state to avoid redundant processing
+## Session State Caching: Data is loaded once and cached in session state to avoid redundant processing
+
 Selective Data Loading: Only data for the selected driver is processed when possible
 Error Handling: Robust error handling prevents dashboard crashes when data is missing or models fail
 
@@ -426,47 +407,14 @@ Future enhancements may include additional views, more advanced visualizations, 
 
 ---
 
-## Strategy Recommendations View | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Strategy Recommendations View
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 The Strategy Recommendations View is the primary interface component within the Streamlit Dashboard for displaying and analyzing AI-generated F1 strategic recommendations. This component transforms raw recommendation data from the Expert System into an interactive visualization and analysis environment that enables race strategists to evaluate, compare, and understand optimal race strategies.
@@ -588,12 +536,14 @@ scripts/app/components/recommendations_view.py
 scripts/app/components/recommendations_view.py
 157-169
 
-Core Interface Components
+## Core Interface Components
+
 Statistical Overview Cards
 
 The interface begins with four statistical overview cards that provide immediate insight into the recommendation dataset. These cards are rendered using the render_stat_card() function and display:
 
-Metric	Description	Source Column
+## Metric	Description	Source Column
+
 Total Recommendations	Count of all recommendations	len(recommendations)
 Types of Actions	Unique action types	recommendations['action'].nunique()
 Average Confidence	Mean confidence score	recommendations['confidence'].mean()
@@ -624,7 +574,8 @@ scripts/app/components/recommendations_view.py
 
 Sorting Options: Four sorting modes implemented in filter_and_sort_recommendations():
 
-Lap (Ascending/Descending)
+## Lap (Ascending/Descending)
+
 Confidence (High to Low)
 Priority (High to Low)
 
@@ -643,9 +594,11 @@ Timeline Visualization
 
 The plot_recommendation_timeline() function creates an interactive scatter plot where:
 
-X-axis represents lap numbers
+## X-axis represents lap numbers
+
 Y-axis shows action types
-Marker size corresponds to confidence levels
+## Marker size corresponds to confidence levels
+
 Color coding differentiates action types using ACTION_COLORS mapping
 
 ACTION_COLORS Mapping
@@ -696,14 +649,17 @@ Detailed Recommendation Cards
 
 Individual recommendations are displayed using render_recommendation_card() which creates formatted cards containing:
 
-Header: Lap number and action type with color-coded border
+## Header: Lap number and action type with color-coded border
+
 Content: Explanation text and key metrics (confidence, priority, rule fired)
-Expandable Section: Additional information including tire compound and race phase
+## Expandable Section: Additional information including tire compound and race phase
+
 Simulation Feature: Mock what-if analysis showing potential time savings and position gains
 
 The component supports two viewing modes:
 
-Group by Action Type: Organizes cards in tabs by action type
+## Group by Action Type: Organizes cards in tabs by action type
+
 Chronological View: Displays cards in lap number order
 
 Sources: 
@@ -784,9 +740,11 @@ Strategy Generation Variants
 
 Three strategy variants are generated automatically:
 
-Strategy Type	Selection Logic	Priority Sorting
+## Strategy Type	Selection Logic	Priority Sorting
+
 Optimal	Balanced priority and confidence	["LapNumber", "priority", "confidence"] desc
-Aggressive	Highest priority actions first	["priority", "LapNumber", "confidence"] desc
+## Aggressive	Highest priority actions first	["priority", "LapNumber", "confidence"] desc
+
 Conservative	Lowest priority actions preferred	["priority", "LapNumber", "confidence"] asc
 
 Sources: 
@@ -802,19 +760,22 @@ The extract_strategy_features() function analyzes strategies across multiple dim
 
 Timing Metrics:
 
-First pit stop lap
+## First pit stop lap
+
 Number of pit stops
 Stint length analysis (shortest/longest)
 
 Action Analysis:
 
-Action type distribution
+## Action type distribution
+
 Chronological action sequence
 Total number of strategic actions
 
 Comparison Visualization:
 
-Action timeline overlay using plot_strategy_action_timeline()
+## Action timeline overlay using plot_strategy_action_timeline()
+
 Side-by-side metrics table using render_comparison_table()
 
 Sources: 
@@ -850,47 +811,14 @@ scripts/app/components/recommendations_view.py
 
 ---
 
-## Gap Analysis View | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Gap Analysis View
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 The Gap Analysis View is an interactive visualization component within the Streamlit Dashboard that displays time gaps between F1 cars and identifies strategic opportunities for undercuts and overcuts. This view processes real-time gap data to highlight tactical windows where pit stop timing can gain or defend track position.
@@ -939,7 +867,8 @@ scripts/IS_agent/utils/N05_gap_rules.py
 scripts/IS_agent/N05_gap_rules.ipynb
 323-471
 
-Data Processing Pipeline
+## Data Processing Pipeline
+
 Gap Calculation Engine
 
 The system calculates precise time gaps between cars at lap completion points using FastF1 telemetry data:
@@ -1007,7 +936,8 @@ scripts/IS_agent/utils/N01_agent_setup.py
 scripts/IS_agent/N05_gap_rules.ipynb
 139-149
 
-Strategic Analysis Engine
+## Strategic Analysis Engine
+
 Rule-Based Decision System
 
 The F1GapRules class implements four core strategic rules using the Experta framework:
@@ -1060,14 +990,17 @@ scripts/IS_agent/utils/N05_gap_rules.py
 scripts/IS_agent/N05_gap_rules.ipynb
 806-880
 
-Visualization Components
+## Visualization Components
+
 Interactive Chart Types
 
 The Gap Analysis View provides four specialized visualizations through tabbed interface:
 
-Tab	Function	Purpose
+## Tab	Function	Purpose
+
 Gap Evolution	st_plot_gap_evolution()	Time series of gaps to cars ahead/behind
-Undercut Opportunities	st_plot_undercut_opportunities()	Strategic zones with color-coded windows
+## Undercut Opportunities	st_plot_undercut_opportunities()	Strategic zones with color-coded windows
+
 Gap Consistency	st_plot_gap_consistency()	Bar chart of consistent lap counts
 Strategic Insights	Metrics and tables	Summary of opportunity statistics
 
@@ -1114,7 +1047,8 @@ scripts/app/utils/visualization.py
 scripts/app/components/gap_analysis_view.py
 15-140
 
-User Interface Implementation
+## User Interface Implementation
+
 Component Structure
 
 The render_gap_analysis() function orchestrates the complete gap analysis interface:
@@ -1207,45 +1141,11 @@ scripts/IS_agent/utils/N05_gap_rules.py
 
 ---
 
-## Radio Analysis View | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Radio Analysis View
 Relevant source files
 
@@ -1321,7 +1221,8 @@ scripts/NLP_radio_processing/N06_model_merging.ipynb
 scripts/app/components/radio_analysis_view.py
 24-39
 
-Multi-Model NLP Analysis
+## Multi-Model NLP Analysis
+
 Model Loading Architecture
 
 The system loads three specialized transformer models for comprehensive text analysis:
@@ -1491,7 +1392,8 @@ scripts/NLP_radio_processing/N06_model_merging.ipynb
 scripts/app/components/radio_analysis_view.py
 41-53
 
-Streamlit Interface Implementation
+## Streamlit Interface Implementation
+
 User Interface Components
 
 The render_radio_analysis_view() function provides the complete user interface:
@@ -1544,17 +1446,23 @@ User
 "transcribe_audio()"
 "Temporary Storage"
 "render_radio_analysis_view()"
-User
+## User
+
 Upload MP3 file
-Save to outputs/temp/
+## Save to outputs/temp/
+
 Display audio player
-Process audio file
+## Process audio file
+
 Return transcribed text
-Display transcription
+## Display transcription
+
 Analyze transcribed text
-Generate timestamped JSON
+## Generate timestamped JSON
+
 Return file path
-Display analysis results
+## Display analysis results
+
 Clean up temporary files
 
 The processing workflow ensures proper resource management and provides user feedback at each stage of the analysis pipeline.
@@ -1563,7 +1471,8 @@ Sources:
 scripts/app/components/radio_analysis_view.py
 23-59
 
-Configuration and Model Artifacts
+## Configuration and Model Artifacts
+
 Model Configuration
 
 The system uses a centralized configuration approach for model paths and label mappings:
@@ -1633,45 +1542,11 @@ scripts/app/utils/processing.py
 
 ---
 
-## Time Predictions View | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Time Predictions View
 Relevant source files
 
@@ -1684,9 +1559,11 @@ Purpose
 This component allows race strategists to:
 
 Visualize predicted vs. actual lap times for any driver
-Evaluate prediction accuracy through error metrics
+## Evaluate prediction accuracy through error metrics
+
 Identify laps with significant prediction errors
-Understand performance trends to inform strategy decisions
+## Understand performance trends to inform strategy decisions
+
 Component Architecture
 
 The Time Predictions View processes prediction data through a single main rendering function that produces multiple visualization components for the Streamlit dashboard.
@@ -1773,9 +1650,11 @@ A tabular display showing the 5 laps with the largest prediction errors, generat
 
 The table displays renamed columns for clarity:
 
-LapNumber → Lap
+## LapNumber → Lap
+
 LapTime → Real Lap Time
-PredictedLapTime → Predicted Lap Time
+## PredictedLapTime → Predicted Lap Time
+
 AbsError → Absolute Error
 # Code implementation
 top_errors = valid.sort_values('AbsError', ascending=False).head(5)
@@ -1807,9 +1686,11 @@ st.plotly_chart with use_container_width=True
 
 Chart specifications:
 
-Real Lap Time trace: color='deepskyblue', width=2, solid line, 4px markers
+## Real Lap Time trace: color='deepskyblue', width=2, solid line, 4px markers
+
 Predicted Lap Time trace: color='orange', width=2, dashed line, 4px markers
-Layout: plotly_dark template, 400px height, horizontal legend positioned above chart
+## Layout: plotly_dark template, 400px height, horizontal legend positioned above chart
+
 Axes: X-axis shows Lap Number, Y-axis shows Lap Time (s)
 
 Sources: 
@@ -1820,9 +1701,11 @@ Data Requirements
 
 For proper functioning, the Time Predictions View requires a DataFrame with the following columns:
 
-Column	Description	Type
+## Column	Description	Type
+
 DriverNumber	Car number of the driver	integer
-LapNumber	Sequential lap number	integer
+## LapNumber	Sequential lap number	integer
+
 LapTime	Actual recorded lap time	float (seconds)
 PredictedLapTime	Model-predicted lap time	float (seconds)
 
@@ -1895,7 +1778,8 @@ degradation_charts
 
 The report export system includes prediction visualizations in multiple sections:
 
-Predictions section: Main lap time prediction charts via prediction_charts parameter
+## Predictions section: Main lap time prediction charts via prediction_charts parameter
+
 Lap time charts: Additional lap time analysis via lap_time_charts parameter
 Export logic: Charts converted to base64 images for HTML embedding
 
@@ -1913,18 +1797,23 @@ Practical Usage
 
 When using the Time Predictions View:
 
-Select a driver from the dashboard
+## Select a driver from the dashboard
+
 The view automatically filters prediction data for that driver
-Review the MAE to assess overall prediction quality
+## Review the MAE to assess overall prediction quality
+
 Examine the top errors table to identify specific problematic laps
-Analyze the comparison chart to detect patterns or trends in performance
+## Analyze the comparison chart to detect patterns or trends in performance
+
 Use these insights to inform race strategy decisions
 
 The view is particularly valuable for:
 
-Validating the prediction model's reliability
+## Validating the prediction model's reliability
+
 Understanding how different race conditions affect performance
-Identifying unexpected performance changes that may require strategy adjustments
+## Identifying unexpected performance changes that may require strategy adjustments
+
 Providing data-driven support for strategic decisions
 
 Sources: 
@@ -1933,45 +1822,11 @@ scripts/app/components/time_predictions_view.py
 
 ---
 
-## Strategy Chat Interface | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Strategy Chat Interface
 Relevant source files
 
@@ -2036,15 +1891,20 @@ User
 "Input Handler"
 "Session State"
 "Streamlit UI"
-User
+## User
+
 Enter message or upload image
-Click "Send" button
+## Click "Send" button
+
 Call handle_user_input_streaming()
-Add user message to chat history
+## Add user message to chat history
+
 Stream request with messages and system prompt
-Stream response chunks
+## Stream response chunks
+
 Update display with each chunk
-Add complete assistant response to history
+## Add complete assistant response to history
+
 Update saved chats if necessary
 Display complete conversation
 
@@ -2060,7 +1920,8 @@ scripts/app/components/strategy_chat.py
 
 The Streamlit-based interface is divided into three main areas:
 
-Chat History Display: Shows the conversation history with user and assistant messages
+## Chat History Display: Shows the conversation history with user and assistant messages
+
 Message Input Area: Allows users to enter text messages and upload images
 Sidebar Management Panel: Provides chat session management and model configuration options
 
@@ -2128,9 +1989,11 @@ scripts/app/components/strategy_chat.py
 
 The chat interface is specialized for Formula 1 strategy assistance through a carefully crafted system prompt that defines its scope and capabilities:
 
-Race strategy analysis and recommendations
+## Race strategy analysis and recommendations
+
 Interpretation of F1 data visualizations (charts, tables, etc.)
-Historical race data, driver information, and technical context
+## Historical race data, driver information, and technical context
+
 Analysis of uploaded images including lap time charts, tire degradation graphs, and race statistics
 
 The system prompt directs the model to focus exclusively on F1-related topics and to use appropriate F1 terminology.
@@ -2143,7 +2006,8 @@ scripts/app/components/strategy_chat.py
 
 The interface supports multimodal interaction through image uploads, allowing users to:
 
-Upload charts, graphs, or other F1-related images
+## Upload charts, graphs, or other F1-related images
+
 Ask specific questions about the visuals
 Receive detailed analysis from the F1 strategy assistant
 
@@ -2160,9 +2024,11 @@ scripts/app/components/strategy_chat.py
 
 Users can manage multiple chat sessions through the sidebar interface:
 
-Create new chats with the "New chat" button
+## Create new chats with the "New chat" button
+
 Browse and load saved chat sessions
-Delete the current chat session
+## Delete the current chat session
+
 Automatically name chat sessions based on context or initial message
 
 This allows users to maintain separate conversations about different aspects of F1 strategy or different races.
@@ -2179,9 +2045,11 @@ scripts/app/components/strategy_chat.py
 
 Rather than waiting for the complete LLM response, the interface streams the response in chunks, providing a more interactive experience:
 
-User input is sent to the LLM via handle_user_input_streaming()
+## User input is sent to the LLM via handle_user_input_streaming()
+
 Response chunks are streamed back through stream_llm_response()
-The UI is updated in real-time as new chunks arrive
+## The UI is updated in real-time as new chunks arrive
+
 The complete response is added to chat history when streaming completes
 
 Sources: 
@@ -2223,9 +2091,11 @@ scripts/app/components/strategy_chat.py
 
 The chat interface follows a modern chat application design with:
 
-Right-aligned user messages with navy blue background
+## Right-aligned user messages with navy blue background
+
 Left-aligned assistant messages with gray background
-Support for both text and image content
+## Support for both text and image content
+
 Custom CSS styling for readability
 Racing-themed icons (🏎️ for user, 🏁 for assistant)
 
@@ -2237,7 +2107,8 @@ scripts/app/components/strategy_chat.py
 
 The Strategy Chat Interface requires:
 
-A locally running Ollama service on port 11434
+## A locally running Ollama service on port 11434
+
 Compatible LLM models with multimodal support (for image analysis)
 Streamlit for the web interface components
 

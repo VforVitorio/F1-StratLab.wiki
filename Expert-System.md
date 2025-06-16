@@ -2,45 +2,11 @@
 
 Rule-based decision engine for race strategy recommendations
 
-## Expert System | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Expert System
 Relevant source files
 
@@ -128,13 +94,17 @@ Knowledge Base Facts
 
 The Expert System operates on typed fact objects that represent different aspects of race state. Each fact class inherits from Experta's Fact base class and defines fields using the Field() constructor with type validation.
 
-Fact Class	Description	Primary Fields
+## Fact Class	Description	Primary Fields
+
 TelemetryFact	Car performance metrics	lap_time, predicted_lap_time, tire_age, compound_id, position, driver_number
-DegradationFact	Tire degradation analysis	degradation_rate, predicted_rates, fuel_adjusted_deg_percent
+## DegradationFact	Tire degradation analysis	degradation_rate, predicted_rates, fuel_adjusted_deg_percent
+
 GapFact	Inter-car gap analysis	gap_ahead, gap_behind, in_undercut_window, consistent_gap_ahead_laps
-RadioFact	NLP-processed team radio	sentiment, intent, entities
+## RadioFact	NLP-processed team radio	sentiment, intent, entities
+
 RaceStatusFact	Current race context	lap, total_laps, race_phase, track_status
-StrategyRecommendation	System output	action, confidence, explanation, priority, lap_issued
+## StrategyRecommendation	System output	action, confidence, explanation, priority, lap_issued
+
 Fact Schema Definition
 
 The fact objects serve as the working memory for the RETE algorithm, with rules pattern-matching against fact attributes to determine applicable strategic actions.
@@ -183,27 +153,34 @@ Strategic Gap Rules
 • defensive_pit_stop
 • strategic_overcut
 
-DegradationFact
-TelemetryFact
+## DegradationFact
 
 TelemetryFact
+
+## TelemetryFact
+
 RaceStatusFact
 
-RadioFact
+## RadioFact
+
 RaceStatusFact
 
-GapFact
+## GapFact
+
 RaceStatusFact
 
 StrategyRecommendation
 
 Each rule engine operates independently but can be combined in the F1CompleteStrategyEngine for comprehensive strategy analysis. The engines use pattern matching against fact attributes to determine when rules should fire and generate StrategyRecommendation facts.
 
-Rule System Architecture
+## Rule System Architecture
+
 Engine Class	Input Facts	Strategic Focus	Key Actions
-F1DegradationRules	DegradationFact, TelemetryFact	Tire management	pit_stop, extend_stint, prepare_pit
+## F1DegradationRules	DegradationFact, TelemetryFact	Tire management	pit_stop, extend_stint, prepare_pit
+
 F1LapTimeRules	TelemetryFact, RaceStatusFact	Performance optimization	push_strategy, recovery_push
-F1RadioRules	RadioFact, RaceStatusFact	Communication-driven decisions	prioritize_pit, prepare_rain_tires
+## F1RadioRules	RadioFact, RaceStatusFact	Communication-driven decisions	prioritize_pit, prepare_rain_tires
+
 F1GapRules	GapFact, RaceStatusFact	Positional strategy	perform_undercut, defensive_pit, perform_overcut
 
 Sources:
@@ -236,7 +213,8 @@ F1RadioRules
 
 F1GapRules
 
-F1CompleteStrategyEngine
+## F1CompleteStrategyEngine
+
 Multiple Inheritance
 
 active_systems: dict
@@ -257,7 +235,8 @@ Working memory population
 get_recommendations()
 Sorted by priority
 
-StrategyRecommendation[]
+## StrategyRecommendation[]
+
 Conflict-resolved
 
 Active System Tracking
@@ -374,20 +353,24 @@ facts dict
 engine.reset()
 declare(fact) for each fact
 engine.run()
-Evaluate all rules (RETE)
+## Evaluate all rules (RETE)
+
 Pattern matching
 StrategyRecommendation facts
 get_recommendations()
 _resolve_conflicts()
-Resolved recommendations
+## Resolved recommendations
+
 Sorted recommendations
 Data Source Integration
 
 The load_all_data() function handles multiple data sources:
 
-Data Source	Function	Output Type
+## Data Source	Function	Output Type
+
 Tire predictions	load_tire_predictions()	DataFrame with degradation rates
-Lap time predictions	predict_lap_times()	DataFrame with future lap times
+## Lap time predictions	predict_lap_times()	DataFrame with future lap times
+
 Gap analysis	CSV or calculated	DataFrame with inter-car gaps
 Radio messages	process_radio_message()	JSON path to NLP analysis
 
@@ -417,9 +400,11 @@ Standard Strategic Actions
 
 The system generates recommendations with these action types:
 
-Strategic Actions
+## Strategic Actions
+
 Pit Stop Actions
-Stint Management
+## Stint Management
+
 Positional Strategy
 Weather & Conditions
 pit_stop
@@ -487,9 +472,11 @@ Integration Points
 
 The Expert System integrates with other components through well-defined interfaces:
 
-ML Models: Consumes predictions via transform functions
+## ML Models: Consumes predictions via transform functions
+
 NLP Pipeline: Processes radio analysis JSON files
-Streamlit Dashboard: Provides strategic recommendations to UI
+## Streamlit Dashboard: Provides strategic recommendations to UI
+
 Data Processing: Uses utility functions for gap analysis and consistency calculations
 
 The modular design allows each rule system to be developed, tested, and maintained independently while providing a unified interface through the F1CompleteStrategyEngine.
@@ -512,10 +499,12 @@ RETE Algorithm
 
 Facts
 
-Discrimination Network
+## Discrimination Network
+
 Pre-compiled patterns
 
-Incremental Updates
+## Incremental Updates
+
 Only affected nodes
 
 Efficient Matching
@@ -524,7 +513,8 @@ Traditional Rule Evaluation
 
 Facts
 
-Evaluate All Rules
+## Evaluate All Rules
+
 O(n × m)
 
 Find Matches
@@ -533,9 +523,11 @@ Execution Cycle
 
 The Experta engine follows a standard recognize-act cycle:
 
-Match: Identify rules whose conditions match current facts
+## Match: Identify rules whose conditions match current facts
+
 Conflict Resolution: Select which rule to fire when multiple match
-Act: Execute the selected rule's action (declare new facts)
+## Act: Execute the selected rule's action (declare new facts)
+
 Repeat: Continue until no more rules can fire
 
 This cycle enables the Expert System to reason incrementally, building up strategic knowledge as new facts are declared and rules fire in response to changing race conditions.
@@ -566,9 +558,11 @@ Benefits of the Expert System Approach
 
 The Expert System offers several advantages for F1 strategy management:
 
-Explainability: Rules provide clear explanations for recommendations
+## Explainability: Rules provide clear explanations for recommendations
+
 Integration of Diverse Inputs: Combines numerical data with natural language information
-Domain Knowledge Encoding: Captures F1 strategic expertise in explicit rules
+## Domain Knowledge Encoding: Captures F1 strategic expertise in explicit rules
+
 Conflict Management: Resolves contradictory advice through principled prioritization
 Modularity: Specialized rule systems can be developed and maintained independently
 
@@ -581,47 +575,14 @@ scripts/IS_agent/N01_agent_setup.ipynb
 
 ---
 
-## Facts and Data Transformation | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Facts and Data Transformation
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document covers the core fact definitions and data transformation functions that form the foundation of the F1 Strategy Expert System. These components convert machine learning model outputs, telemetry data, and race information into structured facts that the rule engine can process to generate strategic recommendations.
@@ -698,13 +659,17 @@ Sources:
 scripts/IS_agent/utils/N01_agent_setup.py
 14-102
 
-Detailed Fact Definitions
+## Detailed Fact Definitions
+
 Fact Class	Purpose	Key Fields	Mandatory Fields
-TelemetryFact	Car performance data	lap_time, predicted_lap_time, tire_age, compound_id, position, driver_number	None
+## TelemetryFact	Car performance data	lap_time, predicted_lap_time, tire_age, compound_id, position, driver_number	None
+
 DegradationFact	Tire wear information	degradation_rate, predicted_rates, previous_rates, fuel_adjusted_deg_percent	None
-GapFact	Inter-car timing gaps	gap_ahead, gap_behind, in_undercut_window, in_drs_window, car_ahead, car_behind	driver_number
+## GapFact	Inter-car timing gaps	gap_ahead, gap_behind, in_undercut_window, in_drs_window, car_ahead, car_behind	driver_number
+
 RadioFact	Communication analysis	sentiment, intent, entities, timestamp	None
-RaceStatusFact	Race state information	lap, total_laps, race_phase, track_status	lap, total_laps
+## RaceStatusFact	Race state information	lap, total_laps, race_phase, track_status	lap, total_laps
+
 StrategyRecommendation	System outputs	action, confidence, explanation, priority, lap_issued	action, confidence, explanation, lap_issued
 
 Sources: 
@@ -798,9 +763,11 @@ scripts/IS_agent/utils/N01_agent_setup.py
 
 The function includes sophisticated lap filtering logic:
 
-Uses RaceLap column when available for direct lap matching
+## Uses RaceLap column when available for direct lap matching
+
 Falls back to CurrentTyreAge estimation for stint-based filtering
-Implements closest-match algorithm for data selection
+## Implements closest-match algorithm for data selection
+
 Handles edge cases with fallback to most recent data
 Radio Analysis Transformation
 
@@ -842,7 +809,8 @@ Gap Analysis Enhancement
 The gap transformation includes consistency tracking to identify persistent strategic opportunities through the calculate_gap_consistency() function.
 
 gaps_df
-GapToCarAhead
+## GapToCarAhead
+
 GapToCarBehind
 LapNumber
 
@@ -856,11 +824,13 @@ Initialize consistency counters:
 consistent_gap_ahead_laps = 1
 consistent_gap_behind_laps = 1
 
-For each driver:
+## For each driver:
+
 Sort by LapNumber
 Compare consecutive windows
 
-Update counters:
+## Update counters:
+
 If same window: increment
 If different window: reset to 1
 
@@ -904,7 +874,8 @@ Experta fact storage
 
 declare(fact)
 
-Field validation
+## Field validation
+
 Type checking
 
 Store in facts database
@@ -1034,45 +1005,11 @@ This race phase information enables the rule engine to apply different strategic
 
 ---
 
-## Degradation Rules | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Degradation Rules
 Relevant source files
 
@@ -1094,7 +1031,8 @@ Data Processing
 
 Input Data
 
-Raw Tire Data
+## Raw Tire Data
+
 CSV Files
 
 ML Tire Predictions
@@ -1224,7 +1162,8 @@ Threshold Determination
 
 The analyze_degradation_rate() function processes historical degradation data to establish rule thresholds:
 
-Metric	Value	Usage
+## Metric	Value	Usage
+
 High degradation threshold	0.3 s/lap	75th percentile of positive degradation rates
 Low degradation threshold	0.15 s/lap	25th percentile of positive degradation rates
 Rapid increase threshold	0.03 s/lap	Change over 3-lap window
@@ -1252,7 +1191,8 @@ stint_lengths + TyreAge
 Calculate previous_rates
 get_previous_rates(n=3)
 
-Convert integer columns
+## Convert integer columns
+
 Position, TyreAge, DriverNumber
 
 analyze_degradation_rate()
@@ -1295,9 +1235,11 @@ Multi-Driver Testing
 
 The test_multiple_drivers() function enables comparative analysis across multiple drivers:
 
-Function Component	Purpose
+## Function Component	Purpose
+
 Driver iteration	Test rules across all available drivers
-Fact correction	Adjust degradation_rate from predicted_rates[0] if needed
+## Fact correction	Adjust degradation_rate from predicted_rates[0] if needed
+
 Rule tracking	Monitor which rules fire for each driver
 Results storage	Collect recommendations and triggered rules
 
@@ -1315,13 +1257,15 @@ Degradation System
 
 Base Classes
 
-F1StrategyEngine
+## F1StrategyEngine
+
 Base rule engine functionality
 
 experta.KnowledgeEngine
 Core rule processing
 
-F1DegradationRules
+## F1DegradationRules
+
 Inherits from F1StrategyEngine
 
 record_rule_fired()
@@ -1330,10 +1274,12 @@ Track activated rules
 get_recommendations()
 Retrieve strategy suggestions
 
-F1CompleteStrategyEngine
+## F1CompleteStrategyEngine
+
 Multiple inheritance
 
-Conflict resolution
+## Conflict resolution
+
 Priority-based filtering
 
 Sources: 
@@ -1363,47 +1309,14 @@ scripts/IS_agent/utils/N01_agent_setup.py
 
 ---
 
-## Gap Analysis Rules | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Gap Analysis Rules
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document covers the gap analysis rules component of the F1 Strategy Manager's expert system. Gap analysis rules generate strategic recommendations based on time differences between cars during races, focusing on undercut opportunities, defensive strategies, overcut timing, and traffic management. These rules operate on GapFact objects and integrate with other strategy components through the F1CompleteStrategyEngine.
@@ -1465,7 +1378,8 @@ Strategic Rules Implementation
 
 The F1GapRules class implements four strategic rules using the Experta framework. Each rule uses @Rule decorators with pattern matching conditions and generates StrategyRecommendation objects with specific actions, confidence levels, and explanations.
 
-Rule Conditions and Actions Matrix
+## Rule Conditions and Actions Matrix
+
 Rule	Gap Condition	Consistency Requirement	Lap Window	Action	Confidence
 undercut_opportunity	gap_ahead < 2.0s	≥3 consecutive laps	6-26, 27-48	perform_undercut	0.85
 defensive_pit_stop	gap_behind < 2.0s	≥3 consecutive laps	6-26, 27-48	defensive_pit	0.80
@@ -1719,10 +1633,12 @@ Recommendation Filtering Strategy
 
 The system implements intelligent filtering to prevent excessive recommendations while preserving strategic insights:
 
-Filter Type	Purpose	Implementation
+## Filter Type	Purpose	Implementation
+
 Action Limits	Prevent spam	Max 3 undercut/defensive/overcut, max 5 traffic per driver per window
 Gap Change Detection	Focus on significant changes	Minimum 0.4s gap change between analyzed laps
-Strategic Sampling	Reduce computational load	Analyze every 4th lap plus window boundaries
+## Strategic Sampling	Reduce computational load	Analyze every 4th lap plus window boundaries
+
 Lap Windows	Focus strategic phases	Only analyze laps 6-26 (early) and 27-48 (mid)
 
 Sources: 
@@ -1734,47 +1650,14 @@ scripts/IS_agent/utils/N05_gap_rules.py
 
 ---
 
-## Radio Message Rules | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Radio Message Rules
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 The Radio Message Rules system processes Formula 1 team radio communications using Natural Language Processing (NLP) to generate strategic recommendations. This system transforms qualitative information from driver and team communications into actionable strategic insights that complement the quantitative data from telemetry and tire degradation analysis.
@@ -1895,7 +1778,8 @@ This rule detects when drivers report tire or grip-related problems and recommen
 
 Rule Conditions:
 
-RadioFact(sentiment="negative")
+## RadioFact(sentiment="negative")
+
 Entities containing 'grip', 'struggle', or TECHNICAL_ISSUE categories
 Active RaceStatusFact for lap context
 
@@ -1914,9 +1798,11 @@ def grip_issue_response(self, entities, lap):
 
 Generated Recommendation:
 
-Action: prioritize_pit
+## Action: prioritize_pit
+
 Confidence: 0.85
-Priority: 2 (Medium-high)
+## Priority: 2 (Medium-high)
+
 Explanation: Driver reports degradation issues with telemetry confirmation recommendation
 
 Sources: 
@@ -1932,7 +1818,8 @@ This rule responds to weather-related communications and recommends preparing fo
 
 Rule Conditions:
 
-Entities containing WEATHER categories or 'wet' in TRACK_CONDITION entities
+## Entities containing WEATHER categories or 'wet' in TRACK_CONDITION entities
+
 Active RaceStatusFact for lap context
 
 Rule Implementation:
@@ -1948,9 +1835,11 @@ def weather_information_adjustment(self, entities, lap):
 
 Generated Recommendation:
 
-Action: prepare_rain_tires
+## Action: prepare_rain_tires
+
 Confidence: 0.9
-Priority: 3 (High)
+## Priority: 3 (High)
+
 Explanation: Weather change detection with rain tire preparation strategy
 
 Sources: 
@@ -1966,7 +1855,8 @@ This rule identifies safety car deployments or yellow flag situations and recomm
 
 Rule Conditions:
 
-Entities containing 'safety' in INCIDENT categories or 'yellow' in SITUATION entities
+## Entities containing 'safety' in INCIDENT categories or 'yellow' in SITUATION entities
+
 Active RaceStatusFact for lap context
 
 Rule Implementation:
@@ -1982,9 +1872,11 @@ def incident_reaction(self, entities, lap):
 
 Generated Recommendation:
 
-Action: reevaluate_pit_window
+## Action: reevaluate_pit_window
+
 Confidence: 0.85
-Priority: 3 (High)
+## Priority: 3 (High)
+
 Explanation: Race incident detection with strategic pit opportunity identification
 
 Sources: 
@@ -1994,7 +1886,8 @@ scripts/IS_agent/N04_nlp_rules.ipynb
 scripts/IS_agent/utils/N04_nlp_rules.py
 101-125
 
-Data Transformation Pipeline
+## Data Transformation Pipeline
+
 NLP Analysis to RadioFact Conversion
 
 RadioFact Fields
@@ -2027,13 +1920,17 @@ timestamp
 
 NLP to RadioFact Transformation
 
-Entity Categories and Strategic Mapping
+## Entity Categories and Strategic Mapping
+
 Entity Category	Strategic Relevance	Triggering Rules
-TECHNICAL_ISSUE	Tire/car problems	Grip Issue Response
+## TECHNICAL_ISSUE	Tire/car problems	Grip Issue Response
+
 WEATHER	Weather changes	Weather Information Adjustment
-TRACK_CONDITION	Track surface changes	Weather Information Adjustment
+## TRACK_CONDITION	Track surface changes	Weather Information Adjustment
+
 INCIDENT	Safety car situations	Incident Reaction
-SITUATION	Race status changes	Incident Reaction
+## SITUATION	Race status changes	Incident Reaction
+
 PIT_CALL	Pit strategy context	All rules (contextual)
 
 Sources: 
@@ -2043,21 +1940,25 @@ scripts/IS_agent/N04_nlp_rules.ipynb
 scripts/IS_agent/utils/N01_agent_setup.py
 1-10
 
-Rule Testing and Validation
+## Rule Testing and Validation
+
 Test Framework
 
 The system includes comprehensive testing capabilities through the test_radio_rules() function, which processes real radio messages and validates rule activation.
 
 Test Scenarios:
 
-Scenario	Message Example	Expected Rule	Recommendation Action
+## Scenario	Message Example	Expected Rule	Recommendation Action
+
 Grip Issues	"I'm struggling with grip, rear feels terrible"	grip_issue_response	prioritize_pit
-Weather Change	"Rain starting at turn 4, track getting wet"	weather_information_adjustment	prepare_rain_tires
+## Weather Change	"Rain starting at turn 4, track getting wet"	weather_information_adjustment	prepare_rain_tires
+
 Safety Car	"Safety car deployed, box box box"	incident_reaction	reevaluate_pit_window
 
 Testing Results:
 
-Total Rules Tested: 3
+## Total Rules Tested: 3
+
 Rules Successfully Triggered: 3/3 (100%)
 All test scenarios generate appropriate strategic recommendations
 
@@ -2068,14 +1969,17 @@ scripts/IS_agent/N04_nlp_rules.ipynb
 scripts/IS_agent/N04_nlp_rules.ipynb
 877-888
 
-Integration Points
+## Integration Points
+
 Expert System Integration
 
 The Radio Message Rules integrate with the broader expert system through:
 
-Fact Sharing: RadioFact objects work alongside TelemetryFact, DegradationFact, and RaceStatusFact
+## Fact Sharing: RadioFact objects work alongside TelemetryFact, DegradationFact, and RaceStatusFact
+
 Recommendation Synthesis: Generated StrategyRecommendation objects merge with recommendations from other rule engines
-Conflict Resolution: Priority levels coordinate with other strategic recommendations
+## Conflict Resolution: Priority levels coordinate with other strategic recommendations
+
 NLP Pipeline Dependencies
 
 The system requires:
@@ -2093,45 +1997,11 @@ scripts/IS_agent/N04_nlp_rules.ipynb
 
 ---
 
-## Integrated Rule Engine | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Integrated Rule Engine
 Relevant source files
 
@@ -2265,14 +2135,16 @@ scripts/app/app_modules/agent/N06_rule_merging.py
 238-431
 scripts/IS_agent/N06_rule_merging.ipynb
 513-680
-Core Components
+## Core Components
+
 F1CompleteStrategyEngine Class
 
 The F1CompleteStrategyEngine class is the central component that inherits from all specialized rule engines and adds conflict resolution capabilities.
 
 Key features:
 
-Multiple Inheritance: Inherits all rules from specialized engines
+## Multiple Inheritance: Inherits all rules from specialized engines
+
 Active Systems Tracking: Monitors which rule systems have fired rules
 Enhanced Recommendation Processing: Adds conflict resolution to recommendations
 
@@ -2300,7 +2172,8 @@ Active Systems Tracking
 
 The integrated engine tracks which specialized rule systems have fired rules. This information is valuable for:
 
-Debugging which parts of the system are active
+## Debugging which parts of the system are active
+
 Providing context for recommendations
 Understanding the basis for strategic decisions
 
@@ -2451,9 +2324,11 @@ Complete Strategy Analysis Pipeline
 
 The analyze_strategy function provides an end-to-end pipeline for F1 strategy analysis. It integrates all components of the system:
 
-Data Loading: Loads data from various sources
+## Data Loading: Loads data from various sources
+
 Fact Transformation: Converts data into facts for the rule engine
-Rule Execution: Runs the integrated rule engine
+## Rule Execution: Runs the integrated rule engine
+
 Recommendation Generation: Produces prioritized strategy recommendations
 
 Result Processing

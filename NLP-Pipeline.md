@@ -2,45 +2,11 @@
 
 Radio transcription, sentiment analysis, and entity recognition
 
-## NLP Pipeline | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 NLP Pipeline
 Relevant source files
 
@@ -125,11 +91,13 @@ BertForTokenClassification
 Sentiment:
 positive|neutral|negative
 
-Intent:
+## Intent:
+
 INFORMATION|PROBLEM|ORDER
 WARNING|QUESTION
 
-Entities:
+## Entities:
+
 ACTION|SITUATION|INCIDENT
 STRATEGY_INSTRUCTION|etc.
 
@@ -150,9 +118,11 @@ Audio Transcription
 
 The pipeline supports direct audio input through Whisper-based transcription:
 
-Component	Implementation	Purpose
+## Component	Implementation	Purpose
+
 Model	Whisper "turbo"	Convert MP3 radio files to text
-Function	transcribe_audio()	Audio processing entry point
+## Function	transcribe_audio()	Audio processing entry point
+
 Input Format	MP3 files	Team radio recordings
 Output	Raw text string	Transcribed message content
 
@@ -169,9 +139,11 @@ Sentiment Analysis
 
 Sentiment analysis uses a fine-tuned RoBERTa-base model to classify radio message emotional tone:
 
-Model Configuration
+## Model Configuration
+
 Base Model: roberta-base
-Training Data: 530 labeled F1 radio messages
+## Training Data: 530 labeled F1 radio messages
+
 Classes: positive (0), neutral (1), negative (2)
 Performance: 87.50% test accuracy, 87.46% weighted F1-score
 Implementation Details
@@ -209,13 +181,17 @@ Intent Classification
 
 Intent classification identifies the purpose of radio communications using a fine-tuned RoBERTa-large model:
 
-Intent Categories
+## Intent Categories
+
 Intent	Description	Example
-INFORMATION	Factual updates about race conditions	"Hamilton is 2 seconds behind"
+## INFORMATION	Factual updates about race conditions	"Hamilton is 2 seconds behind"
+
 PROBLEM	Driver-reported issues	"Losing grip on the rear"
-ORDER	Direct instructions requiring action	"Box this lap"
+## ORDER	Direct instructions requiring action	"Box this lap"
+
 WARNING	Alerts about potential issues	"Watch your fuel consumption"
-QUESTION	Queries requiring driver input	"How are the tyres feeling?"
+## QUESTION	Queries requiring driver input	"How are the tyres feeling?"
+
 Implementation
 
 The predict_intent() function uses the same tokenization approach as sentiment analysis but with RoBERTa-large for improved contextual understanding of F1-specific terminology.
@@ -231,17 +207,23 @@ Named Entity Recognition
 
 The NER system extracts F1-specific entities using a fine-tuned BERT-large model with BIO tagging:
 
-Entity Types
+## Entity Types
+
 Entity	Description	Example Phrases
-ACTION	Direct commands or actions	"follow my instruction"
+## ACTION	Direct commands or actions	"follow my instruction"
+
 SITUATION	Racing context descriptions	"yellows in turn 7"
-INCIDENT	Accidents or on-track events	"Ferrari in the wall"
+## INCIDENT	Accidents or on-track events	"Ferrari in the wall"
+
 STRATEGY_INSTRUCTION	Strategic directives	"Plan B"
-POSITION_CHANGE	References to overtakes	"Hamilton catching up"
+## POSITION_CHANGE	References to overtakes	"Hamilton catching up"
+
 PIT_CALL	Specific pit stop calls	"Box this lap"
-TRACK_CONDITION	Track state mentions	"DRS enabled"
+## TRACK_CONDITION	Track state mentions	"DRS enabled"
+
 TECHNICAL_ISSUE	Mechanical problems	"brake failure"
-WEATHER	Weather conditions	"rain incoming"
+## WEATHER	Weather conditions	"rain incoming"
+
 BIO Tagging Format
 
 The system converts character-level entity spans to token-level BIO (Beginning-Inside-Outside) format:
@@ -279,11 +261,14 @@ Integrated Pipeline
 
 The analyze_radio_message() function orchestrates all three models to produce comprehensive analysis:
 
-Processing Flow
+## Processing Flow
+
 Model Loading: Load all three pre-trained models using configuration paths
-Parallel Processing: Execute sentiment, intent, and NER analysis independently
+## Parallel Processing: Execute sentiment, intent, and NER analysis independently
+
 Result Aggregation: Combine outputs into structured JSON format
-File Output: Save timestamped analysis results
+## File Output: Save timestamped analysis results
+
 JSON Output Format
 {
   "message": "Box this lap for softs, Hamilton is catching up",
@@ -317,47 +302,14 @@ scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py
 
 ---
 
-## Radio Transcription | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Radio Transcription
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document provides a technical overview of the Radio Transcription component within the F1 Strategy Manager's NLP pipeline. The system is responsible for converting Formula 1 team radio audio messages into text transcriptions, which serve as the foundation for downstream NLP analysis including sentiment analysis, intent classification, and named entity recognition (for more information on these components, see Sentiment and Intent Analysis and Named Entity Recognition).
@@ -428,7 +380,8 @@ RoBERTa Models
 N03_ner_analysis.ipynb
 BERT NER
 
-Intent Classification
+## Intent Classification
+
 Pipeline Integration
 
 Sources: 
@@ -501,7 +454,8 @@ Sources:
 scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 92-139
 
-Whisper Transcription Process
+## Whisper Transcription Process
+
 Model Selection
 
 The system uses OpenAI's Whisper model for audio transcription. The implementation allows for different model sizes to be selected based on available computational resources and accuracy requirements.
@@ -521,7 +475,8 @@ Sources:
 scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 59-74
 
-Transcription Process
+## Transcription Process
+
 Transcription Implementation Details
 
 The transcribe_audio_files() function in 
@@ -546,13 +501,17 @@ Transcription Workflow
 "librosa.get_duration(y=audio, sr=sr)"
 "librosa.load(file_path, sr=16000, mono=True)"
 "audio_files list"
-Process each audio file
+## Process each audio file
+
 Calculate duration
-Pass audio array
+## Pass audio array
+
 Extract segments
-Combine full text
+## Combine full text
+
 Build results list
-Export structured data
+## Export structured data
+
 Key Implementation Parameters
 Parameter	Value	Purpose
 sr=16000	16kHz sampling rate	Whisper's expected input format
@@ -579,7 +538,8 @@ scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 217-235
 
-Performance Optimizations
+## Performance Optimizations
+
 GPU Acceleration
 
 The system is designed to utilize GPU acceleration through PyTorch's CUDA support. Before processing, it verifies CUDA availability and selects the appropriate device.
@@ -597,7 +557,8 @@ Mixed Precision
 
 To optimize GPU memory usage, the system employs FP16 (half-precision) when running on GPU. This is implemented via the fp16=torch.cuda.is_available() parameter in the Whisper transcription call, which:
 
-Reduces VRAM requirements by approximately 50%
+## Reduces VRAM requirements by approximately 50%
+
 Speeds up computation with minimal impact on transcription quality
 Allows for larger batch sizes or models on the same hardware
 
@@ -608,7 +569,8 @@ scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 223
 
-Output Format and Integration
+## Output Format and Integration
+
 Transcription Output Structure
 
 The transcribe_audio_files() function outputs to outputs/week4/radios_raw.csv with this exact structure:
@@ -647,19 +609,24 @@ Manual sentiment labeling
 radio_labeled_data.csv
 Sentiment labels applied
 
-RoBERTa sentiment model
+## RoBERTa sentiment model
+
 Positive/Negative/Neutral
 
-BERT NER model
+## BERT NER model
+
 F1-specific entities
 
-Intent classification
+## Intent classification
+
 Strategy-relevant intents
 
-RadioFact instances
+## RadioFact instances
+
 Structured radio data
 
-F1RadioRules engine
+## F1RadioRules engine
+
 Strategy recommendations
 
 Integration with Expert System
@@ -696,9 +663,11 @@ Processing Time: Transcribing large volumes of audio files can be time-consuming
 
 Potential enhancements could include:
 
-Fine-tuning the Whisper model on F1-specific audio data
+## Fine-tuning the Whisper model on F1-specific audio data
+
 Implementing post-processing to correct common F1 terminology errors
-Adding batch processing for parallel transcription of multiple files
+## Adding batch processing for parallel transcription of multiple files
+
 Creating a custom vocabulary for F1-specific terms and driver/team names
 
 Sources: 
@@ -707,45 +676,11 @@ scripts/NLP_radio_processing/N01_radio_transcription.ipynb
 
 ---
 
-## Sentiment and Intent Analysis | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Sentiment and Intent Analysis
 Relevant source files
 
@@ -824,12 +759,14 @@ scripts/NLP_radio_processing/N03_bert_sentiment.ipynb
 166-175
 scripts/NLP_radio_processing/N03_bert_sentiment.ipynb
 284-292
-Dataset and Training Configuration
+## Dataset and Training Configuration
+
 Dataset Distribution
 
 The model was trained on 530 manually labeled F1 radio messages from radio_labeled_data.csv:
 
-Sentiment	Label	Count	Percentage
+## Sentiment	Label	Count	Percentage
+
 Positive	0	50	9.4%
 Neutral	1	379	71.5%
 Negative	2	101	19.1%
@@ -876,9 +813,11 @@ test: 80 samples
 
 Key training parameters:
 
-Epochs: 6
+## Epochs: 6
+
 Learning rate: 2e-5
-Batch size: 16
+## Batch size: 16
+
 Max sequence length: 128 tokens
 Class weights: [3.5333, 0.4667, 1.7418] for [positive, neutral, negative]
 
@@ -964,7 +903,8 @@ VADER Results Analysis
 
 VADER analysis of the F1 radio dataset revealed significant limitations for motorsport communications:
 
-Sentiment	Count	Percentage
+## Sentiment	Count	Percentage
+
 Positive	231	43.67%
 Neutral	175	33.08%
 Negative	123	23.25%
@@ -973,7 +913,8 @@ VADER Limitations in F1 Context
 Key observations from VADER analysis indicate domain-specific challenges:
 
 Overestimation of Positive Sentiment: 43.67% positive classification seems high for primarily technical communications
-Misclassification of Technical Terms: Racing terminology like "push now" registers as positive encouragement rather than neutral instruction
+## Misclassification of Technical Terms: Racing terminology like "push now" registers as positive encouragement rather than neutral instruction
+
 Context Insensitivity: Acknowledgments like "copy that, understood" classified as positive instead of neutral
 
 These limitations motivated the development of the domain-specific RoBERTa model for more accurate F1 radio sentiment analysis.
@@ -984,7 +925,8 @@ scripts/NLP_radio_processing/N02_sentiment_analysis_vader.ipynb
 585-591
 scripts/NLP_radio_processing/N02_sentiment_analysis_vader.ipynb
 598-617
-Model Performance and Comparison
+## Model Performance and Comparison
+
 Training Metrics
 
 The RoBERTa sentiment model demonstrates effective learning with decreasing training loss over epochs:
@@ -1176,45 +1118,11 @@ scripts/NLP_radio_processing/NLP_utils/N06_model_merging.py
 
 ---
 
-## Named Entity Recognition | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Named Entity Recognition
 Relevant source files
 
@@ -1265,15 +1173,20 @@ F1-Specific Entity Types
 
 The system recognizes nine specialized entity types tailored for Formula 1 racing contexts:
 
-Entity Type	Description	Example Phrases
+## Entity Type	Description	Example Phrases
+
 ACTION	Direct commands or actions	"Box this lap", "Push now", "Keep to your protocol"
-SITUATION	Racing context descriptions	"We've got yellows in turn 7", "Expecting aborted start"
+## SITUATION	Racing context descriptions	"We've got yellows in turn 7", "Expecting aborted start"
+
 INCIDENT	Accidents or on-track events	"Ferrari in the wall", "Charles stopped"
-STRATEGY_INSTRUCTION	Strategic directives	"Plan B", "Target plus 5 on tyre management"
+## STRATEGY_INSTRUCTION	Strategic directives	"Plan B", "Target plus 5 on tyre management"
+
 POSITION_CHANGE	Overtakes or position references	"Hamilton is catching up", "You're P4"
-PIT_CALL	Specific pit stop calls	"Box for softs", "Stay out"
+## PIT_CALL	Specific pit stop calls	"Box for softs", "Stay out"
+
 TRACK_CONDITION	Track state mentions	"DRS enabled", "Track is drying"
-TECHNICAL_ISSUE	Mechanical problems	"Losing grip on rear", "My tires are dead"
+## TECHNICAL_ISSUE	Mechanical problems	"Losing grip on rear", "My tires are dead"
+
 WEATHER	Weather conditions	"Rain expected", "Track is wet"
 
 Sources: 
@@ -1320,7 +1233,8 @@ BIO Tagging Example for Multi-Token Entity
 
 The tagging format includes:
 
-B-{ENTITY}: Beginning of an entity
+## B-{ENTITY}: Beginning of an entity
+
 I-{ENTITY}: Inside/continuation of an entity
 O: Outside any entity (not part of named entities)
 
@@ -1333,7 +1247,8 @@ scripts/NLP_radio_processing/N05_ner_models.ipynb
 scripts/NLP_radio_processing/N05_ner_models.ipynb
 608-659
 
-Model Architecture and Training
+## Model Architecture and Training
+
 Core Model Components
 
 The NER system is built on BertForTokenClassification with the following configuration:
@@ -1368,9 +1283,11 @@ BertConfig (19 labels)
 
 NER Model Training Pipeline
 
-Key Training Features
+## Key Training Features
+
 Class Weighting: Uses compute_class_weight('balanced') to handle entity class imbalance
-Custom Dataset: F1RadioNERDataset class handles tokenization and label alignment
+## Custom Dataset: F1RadioNERDataset class handles tokenization and label alignment
+
 Gradient Clipping: Prevents exploding gradients with torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
 Learning Rate Scheduling: Linear warmup with decay using get_linear_schedule_with_warmup()
 
@@ -1381,19 +1298,23 @@ scripts/NLP_radio_processing/N05_ner_models.ipynb
 scripts/NLP_radio_processing/N05_ner_models.ipynb
 1149-1248
 
-Data Processing Pipeline
+## Data Processing Pipeline
+
 Text to BIO Conversion
 
 The create_ner_tags() function converts character-based entity spans to token-based BIO tags:
 
-Character-to-Word Mapping: Maps character positions to word indices
+## Character-to-Word Mapping: Maps character positions to word indices
+
 Entity Span Processing: Converts entity character spans to word-level tags
-BIO Tag Assignment: Assigns B-tags to entity starts, I-tags to continuations
+## BIO Tag Assignment: Assigns B-tags to entity starts, I-tags to continuations
+
 Dataset Preparation
 
 The prepare_datasets() function creates train/validation/test splits:
 
-Training: 319 examples (80%)
+## Training: 319 examples (80%)
+
 Validation: 40 examples (10%)
 Test: 40 examples (10%)
 
@@ -1404,7 +1325,8 @@ scripts/NLP_radio_processing/N05_ner_models.ipynb
 scripts/NLP_radio_processing/N05_ner_models.ipynb
 692-737
 
-Model Loading and Prediction
+## Model Loading and Prediction
+
 Model Loading Function
 
 The load_bert_ner_model() function initializes the trained NER model:
@@ -1431,7 +1353,8 @@ Integration with NLP Pipeline
 
 The NER system integrates with the broader radio analysis pipeline through the analyze_radio_message() function, which combines:
 
-Sentiment Analysis: predict_sentiment() using RoBERTa-base
+## Sentiment Analysis: predict_sentiment() using RoBERTa-base
+
 Intent Classification: predict_intent() using RoBERTa-large
 Entity Recognition: analyze_f1_radio() using BERT-large
 
@@ -1458,45 +1381,11 @@ scripts/NLP_radio_processing/N04_radio_info.ipynb
 
 ---
 
-## Integrated NLP Pipeline | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Integrated NLP Pipeline
 Relevant source files
 
@@ -1580,7 +1469,8 @@ load_intent_model()
 
 load_bert_ner_model()
 
-Model Specifications
+## Model Specifications
+
 Model Type	Base Architecture	Fine-tuned Weights	Output Classes
 Sentiment	roberta-base	best_roberta_sentiment_model.pt	positive, negative, neutral
 Intent	roberta-large	best_roberta_large_intent_model.pt	INFORMATION, PROBLEM, ORDER, WARNING, QUESTION
@@ -1616,7 +1506,8 @@ radio_message + intent_model
 {"intent": "ORDER", "confidence": 92.1}
 radio_message + ner_model
 {"ACTION": ["box this lap"], "STRATEGY_INSTRUCTION": ["for softs"]}
-Structured response dictionary
+## Structured response dictionary
+
 JSON file path with timestamp
 
 Sources: 

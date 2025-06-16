@@ -2,47 +2,14 @@
 
 Technical architecture, installation and setup procedures
 
-## System Architecture | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 System Architecture
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document provides a detailed technical overview of the F1 Strategy Manager's modular architecture, covering the integration of data pipelines, machine learning models, expert systems, and application interfaces. The architecture supports real-time F1 race strategy analysis through AI-powered decision making.
@@ -63,46 +30,58 @@ Data Processing Layer
 
 External Data Sources
 
-FastF1 API
+## FastF1 API
+
 Race Telemetry
 
-OpenF1 API
+## OpenF1 API
+
 Team Radios
 
-Roboflow
+## Roboflow
+
 Annotated Videos
 
-YouTube
+## YouTube
+
 Race Footage
 
 extract_radios.ipynb
 gap_calculation.ipynb
 N01_radio_transcription.ipynb
 
-XGBoost Models
+## XGBoost Models
+
 TCN/LSTM Models
-YOLO Models
+## YOLO Models
+
 NLP Pipeline
 
-TelemetryFact
+## TelemetryFact
+
 DegradationFact
-GapFact
+## GapFact
+
 RadioFact
 RaceStatusFact
 
-F1CompleteStrategyEngine
+## F1CompleteStrategyEngine
+
 Multiple Rule Systems
 
-Conflict Resolution
+## Conflict Resolution
+
 Recommendation Ranking
 
 main.py
 Streamlit Dashboard
 
-Strategy Chat
+## Strategy Chat
+
 LLM Integration
 
-Sources: 
+## Sources: 
+
 README.md
 19-68
  
@@ -117,19 +96,24 @@ Fact Definitions
 
 Expert System Framework
 
-F1CompleteStrategyEngine
+## F1CompleteStrategyEngine
+
 Multiple Inheritance
 
-F1DegradationRules
+## F1DegradationRules
+
 Tire Strategy
 
-F1LapTimeRules
+## F1LapTimeRules
+
 Performance Analysis
 
-F1RadioRules
+## F1RadioRules
+
 Communication Analysis
 
-F1GapRules
+## F1GapRules
+
 Position Strategy
 
 TelemetryFact
@@ -183,16 +167,20 @@ ML Prediction Layer
 
 Raw Data Ingestion
 
-Race CSV
+## Race CSV
+
 Telemetry Data
 
-MP3 Files
+## MP3 Files
+
 Team Radio
 
-MP4 Files
+## MP4 Files
+
 Race Footage
 
-Gap CSV
+## Gap CSV
+
 Position Data
 
 load_tire_predictions()
@@ -201,7 +189,8 @@ N02_model_tire_predictions
 predict_lap_times()
 N00_model_lap_prediction
 
-YOLO Inference
+## YOLO Inference
+
 Car Detection
 
 analyze_radio_message()
@@ -237,7 +226,8 @@ Conflict Resolution
 
 Rule System Inheritance
 
-F1StrategyEngine
+## F1StrategyEngine
+
 KnowledgeEngine
 
 F1DegradationRules
@@ -256,7 +246,8 @@ F1GapRules
 undercut_opportunity
 defensive_pit_stop
 
-F1CompleteStrategyEngine
+## F1CompleteStrategyEngine
+
 Unified Rule System
 
 action_groups
@@ -273,7 +264,8 @@ StrategyRecommendation
 action, confidence
 explanation, priority
 
-Sorted by Priority
+## Sorted by Priority
+
 Conflict-Free Results
 
 Sources: 
@@ -287,7 +279,8 @@ Code Organization and Module Structure
 
 The codebase follows a hierarchical organization with clear separation of concerns across different functional domains.
 
-Module Hierarchy
+## Module Hierarchy
+
 Module Path	Primary Classes/Functions	Responsibility
 scripts/app/app_modules/agent/	F1CompleteStrategyEngine, transform_all_facts	Expert system integration
 scripts/app/app_modules/agent/N01_agent_setup.py	TelemetryFact, DegradationFact, GapFact	Core fact definitions
@@ -314,13 +307,16 @@ Processing Layer
 
 Data Layer
 
-CSV Files
+## CSV Files
+
 Race Data
 
-JSON Files
+## JSON Files
+
 Radio Analysis
 
-PKL/PT Files
+## PKL/PT Files
+
 Trained Models
 
 load_tire_predictions()
@@ -337,13 +333,15 @@ Working Memory
 @Rule decorators
 Pattern Matching
 
-StrategyRecommendation
+## StrategyRecommendation
+
 Facts Generation
 
 st.sidebar, st.columns
 User Interface
 
-Strategy displays
+## Strategy displays
+
 Visualization
 
 Sources: 
@@ -357,45 +355,11 @@ The architecture ensures modularity through clear interfaces between components,
 
 ---
 
-## Installation and Setup | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Installation and Setup
 Relevant source files
 
@@ -405,14 +369,18 @@ System Requirements
 
 Before installing the F1 Strategy Manager, ensure your system meets the following requirements:
 
-Component	Requirement
+## Component	Requirement
+
 Python	3.10 or higher
-GPU	CUDA-compatible (for local training and video inference)
+## GPU	CUDA-compatible (for local training and video inference)
+
 Storage	At least 5GB of free space for code, dependencies, and models
-Memory	Minimum 8GB RAM (16GB recommended)
+## Memory	Minimum 8GB RAM (16GB recommended)
+
 OS	Windows, Linux, or macOS
 
-Sources: 
+## Sources: 
+
 README.md
 53-57
 
@@ -436,7 +404,8 @@ Download Models (if needed)
 
 Run Application
 
-Creating a Virtual Environment
+## Creating a Virtual Environment
+
 Clone the repository:
 git clone https://github.com/VforVitorio/F1_Strat_Manager.git
 cd F1_Strat_Manager
@@ -450,7 +419,8 @@ venv\Scripts\activate
 # Activate on Linux/macOS
 source venv/bin/activate
 
-Sources: 
+## Sources: 
+
 README.md
 75-88
 
@@ -508,7 +478,8 @@ pip install -r requirements.txt
 
 The requirements.txt file contains all necessary packages, including version specifications for compatibility.
 
-Sources: 
+## Sources: 
+
 README.md
 60-72
  
@@ -527,7 +498,8 @@ transformers, whisper	NLP processing	Radio Analysis Pipeline
 streamlit	Web interface	User Interface
 experta	Rule-based expert system	Strategy Engine
 
-Sources: 
+## Sources: 
+
 README.md
 30-42
 
@@ -539,7 +511,8 @@ streamlit run app/main.py
 
 The application will start and open in your default web browser. If it doesn't open automatically, access it at http://localhost:8501.
 
-Sources: 
+## Sources: 
+
 README.md
 98-100
 
@@ -571,7 +544,8 @@ NLP Pipeline
 
 Expert System
 
-Sources: 
+## Sources: 
+
 README.md
 43-49
 
@@ -599,13 +573,17 @@ FastF1 cache location: The system uses FastF1's built-in caching, which defaults
 
 GPU settings: If you have multiple GPUs, you might want to specify which one to use by setting the CUDA_VISIBLE_DEVICES environment variable.
 
-Troubleshooting
+## Troubleshooting
+
 Common Issues
-Issue	Solution
+## Issue	Solution
+
 Missing dependencies	Run pip install -r requirements.txt again
-CUDA/GPU errors	Ensure you have compatible NVIDIA drivers installed
+## CUDA/GPU errors	Ensure you have compatible NVIDIA drivers installed
+
 Model file missing	Download required model files or check paths
-Memory errors	Reduce batch sizes or use a machine with more RAM
+## Memory errors	Reduce batch sizes or use a machine with more RAM
+
 Checking Installation
 
 To verify that all components are correctly installed, run:
@@ -616,47 +594,14 @@ If this command executes without errors, the core dependencies are correctly ins
 
 ---
 
-## Documentation Workflow | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Documentation Workflow
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document covers the automated documentation synchronization system that maintains the F1 Strategy Manager's GitHub Wiki by fetching content from DeepWiki and processing it into structured markdown files. The system uses GitHub Actions to automatically update the wiki whenever changes are pushed to the main branch.
@@ -903,7 +848,8 @@ Wiki Organization
 
 The processed content is organized into a hierarchical wiki structure with consistent naming conventions and cross-references:
 
-File Naming Convention
+## File Naming Convention
+
 Pattern	Purpose	Example
 01-*.md	Overview section	01-overview.md
 02-*.md	Streamlit Dashboard	02-streamlit-dashboard.md
@@ -932,11 +878,14 @@ Hierarchical Table of Contents
 
 Project Overview
 
+## Unsupported markdown: list
+
 Unsupported markdown: list
+## Unsupported markdown: list
+
 Unsupported markdown: list
-Unsupported markdown: list
-Unsupported markdown: list
-Unsupported markdown: list
+## Unsupported markdown: list
+
 Unsupported markdown: list
 
 DeepWiki Link

@@ -2,45 +2,11 @@
 
 AI models for lap time prediction, tire degradation, and gap calculation
 
-## Machine Learning Models | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Machine Learning Models
 Relevant source files
 
@@ -50,7 +16,8 @@ Overview of Machine Learning Components
 
 The F1 Strategy Manager leverages multiple specialized machine learning models to handle different aspects of race strategy prediction:
 
-Lap Time Prediction (XGBoost) - Forecasts expected lap times based on numerous race factors
+## Lap Time Prediction (XGBoost) - Forecasts expected lap times based on numerous race factors
+
 Tire Degradation Modeling (TCN) - Predicts tire performance decline over race stints
 Vision-based Gap Calculation (YOLOv8) - Uses computer vision to identify cars and calculate gaps
 
@@ -70,13 +37,16 @@ Telemetry Stream
 
 Race Video Feed
 
-XGBoost
+## XGBoost
+
 Lap Time Prediction
 
-TCN
+## TCN
+
 Tire Degradation Model
 
-YOLOv8
+## YOLOv8
+
 Computer Vision Model
 
 Lap Time Predictions
@@ -129,18 +99,22 @@ format_lap_predictions()
 
 calculate_degradation_rate()
 
-Race
+## Race
+
 Telemetry
 Data
 
-Facts for
+## Facts for
+
 Expert System
 
-Tire
+## Tire
+
 Performance
 Data
 
-Video
+## Video
+
 Frames
 
 Sources: 
@@ -158,11 +132,14 @@ Model Features and Implementation
 
 The XGBoost model processes a rich set of features derived from race telemetry:
 
-Feature Category	Examples	Notes
+## Feature Category	Examples	Notes
+
 Driver/Team	DriverNumber, TeamID	Captures team-specific performance
-Tire	CompoundID, TyreAge	Critical for performance understanding
+## Tire	CompoundID, TyreAge	Critical for performance understanding
+
 Speed	SpeedI1, SpeedI2, SpeedFL, SpeedST	Speed at different track sectors
-Sequential	Prev_LapTime, LapTime_Delta, LapTime_Trend	Captures performance trends
+## Sequential	Prev_LapTime, LapTime_Delta, LapTime_Trend	Captures performance trends
+
 Race Context	Position, FuelLoad, DRSUsed	Situational race factors
 
 The model handles sequential data by creating derived features that track changes between laps and performance trends:
@@ -182,16 +159,20 @@ add_sequential_features()
 Feature Preparation
 prepare_features_for_prediction()
 
-XGBoost Model
+## XGBoost Model
+
 Predict Lap Time
 
-Previous Lap Metrics
+## Previous Lap Metrics
+
 Prev_LapTime, Prev_SpeedI1, etc.
 
-Delta Features
+## Delta Features
+
 LapTime_Delta, SpeedI1_Delta, etc.
 
-Trend Features
+## Trend Features
+
 LapTime_Trend
 
 Sources: 
@@ -205,9 +186,11 @@ Usage and Integration
 
 The lap time prediction model is exposed through a central predict_lap_times() function that handles the entire pipeline:
 
-Loading the trained model
+## Loading the trained model
+
 Validating input telemetry data
-Engineering sequential features
+## Engineering sequential features
+
 Making predictions
 Formatting results for downstream use
 
@@ -225,9 +208,11 @@ Degradation Metrics and Analysis
 
 The system calculates several key degradation metrics from raw lap time data:
 
-Metric	Description	Usage
+## Metric	Description	Usage
+
 TireDegAbsolute	Raw lap time increase from baseline	Direct performance loss
-TireDegPercent	Percentage lap time increase	Relative performance change
+## TireDegPercent	Percentage lap time increase	Relative performance change
+
 FuelAdjustedDegAbsolute	Degradation with fuel effect removed	Isolates tire effects
 DegradationRate	Lap-to-lap change in performance	Rate of performance loss
 
@@ -253,10 +238,12 @@ FuelAdjustedDegAbsolute
 
 DegradationRate
 
-TCN Model
+## TCN Model
+
 Predict Future Degradation
 
-Stint Strategy
+## Stint Strategy
+
 Optimization
 
 Sources: 
@@ -267,7 +254,8 @@ TCN Architecture and Implementation
 
 The Temporal Convolutional Network is specifically designed to handle sequence modeling problems. For tire degradation, it:
 
-Takes a window of previous lap performance data (typically 5 laps)
+## Takes a window of previous lap performance data (typically 5 laps)
+
 Processes through convolutional layers with dilated filters
 Outputs predictions for future degradation (next 3-5 laps)
 
@@ -280,16 +268,20 @@ TCN Model Structure
 Input: 5-lap Window
 [tire_age, lap_time, speeds, etc.]
 
-Conv Layer 1
+## Conv Layer 1
+
 Dilation=1
 
-Conv Layer 2
+## Conv Layer 2
+
 Dilation=2
 
-Conv Layer 3
+## Conv Layer 3
+
 Dilation=4
 
-Output: Future Degradation
+## Output: Future Degradation
+
 Predictions for Next 3-5 Laps
 
 Tire age
@@ -314,14 +306,17 @@ YOLOv8 Implementation
 
 The system uses YOLOv8, a state-of-the-art object detection model that achieves over 90% mAP50 on team identification tasks. This model:
 
-Takes video frames as input
+## Takes video frames as input
+
 Detects F1 cars in the frame
-Identifies the team/driver through livery recognition
+## Identifies the team/driver through livery recognition
+
 Calculates spatial relationships between detected cars
 
 This provides an independent source of gap data that complements telemetry-based calculations.
 
-Sources: 
+## Sources: 
+
 README.md
 34-35
 
@@ -399,7 +394,8 @@ F1StrategyEngine
 
 These facts trigger rules in the expert system, which then generates strategic recommendations based on the combined insights from all models.
 
-Sources: 
+## Sources: 
+
 README.md
 38-42
 
@@ -407,14 +403,16 @@ Performance and Accuracy Metrics
 
 The machine learning models are evaluated on various metrics to ensure reliable strategy recommendations:
 
-Model	Key Metrics	Performance
+## Model	Key Metrics	Performance
+
 XGBoost Lap Time Prediction	MAE, RMSE	MAE = 0.09s, RMSE = 0.15s
 TCN Tire Degradation	Degradation Rate Accuracy	Within ±0.05s/lap
 YOLOv8 Team Detection	mAP50	>90%
 
 These metrics guide ongoing model improvements and help users understand the confidence level of strategy recommendations.
 
-Sources: 
+## Sources: 
+
 README.md
 33-35
  
@@ -425,9 +423,11 @@ Future Model Enhancements
 
 The machine learning subsystem is designed for extensibility, with plans for:
 
-Enhanced weather impact modeling
+## Enhanced weather impact modeling
+
 Driver-specific performance modeling
-Circuit-specific optimization models
+## Circuit-specific optimization models
+
 Expanded vision-based analytics
 
 These enhancements will continue to improve the accuracy and scope of the strategy recommendations.
@@ -438,47 +438,14 @@ scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 
 ---
 
-## Lap Time Prediction | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Lap Time Prediction
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 The Lap Time Prediction system is a core component of the F1 Strategy Manager that estimates future lap times for drivers based on historical telemetry data, tire conditions, and other race factors. These predictions enable strategic decision-making, particularly for pit stop timing and race pace management.
@@ -524,12 +491,14 @@ scripts/lap_prediction.ipynb
 scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 15-22
 
-Data Pipeline
+## Data Pipeline
+
 Data Sources
 
 The prediction system loads data from preprocessed parquet files containing comprehensive race telemetry:
 
-Data Source	File	Description	Key Fields
+## Data Source	File	Description	Key Fields
+
 Laps	Spain_2023_laps.parquet	Individual lap telemetry	LapTime, Compound, TyreLife, SpeedI1, SpeedI2, SpeedFL, SpeedST, Position
 Weather	Spain_2023_weather.parquet	Environmental conditions	AirTemp, TrackTemp, Humidity, Pressure, WindSpeed, WindDirection
 Intervals	Spain_2023_openf1_intervals.parquet	Gap and position data	gap_to_leader, interval_in_seconds, undercut_window, drs_window
@@ -548,9 +517,11 @@ Data Validation and Processing
 
 The modular prediction system in N00_model_lap_prediction.py implements a structured pipeline for data processing:
 
-Input Validation: validate_lap_data() checks for required columns and correct data types
+## Input Validation: validate_lap_data() checks for required columns and correct data types
+
 Data Type Conversion: Ensures numerical values are properly formatted for speed measurements
-Missing Value Handling: Adds LapNumber and placeholder LapTime columns when missing
+## Missing Value Handling: Adds LapNumber and placeholder LapTime columns when missing
+
 Sequential Feature Creation: add_sequential_features() generates time-series relationships
 
 Required Input Columns: DriverNumber, Stint, CompoundID, TyreAge, SpeedI1, SpeedI2, SpeedFL, SpeedST, Position
@@ -568,16 +539,20 @@ Required Input Columns: DriverNumber, Stint, CompoundID, TyreAge, SpeedI1, Speed
 "validate_lap_data()"
 "InputData"
 "Check required columns
-Validate data types
+## Validate data types
+
 Add LapNumber if missing"
 "Create Prev_* columns
-Calculate *_Delta features
+## Calculate *_Delta features
+
 Generate LapTime_Trend"
 "Align with model.feature_names_in_
-Handle missing/extra columns
+## Handle missing/extra columns
+
 Correct column order"
 "Calculate RMSE/MAE metrics
-Add PredictedLapTime column
+## Add PredictedLapTime column
+
 Generate next lap prediction"
 "Raw telemetry CSV/DataFrame"
 "Validated DataFrame"
@@ -593,14 +568,17 @@ scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 150-228
 
-Model Architecture
+## Model Architecture
+
 XGBoost Model
 
 The lap time prediction system utilizes an XGBoost regression model, which was selected for its:
 
-High accuracy on time-series data
+## High accuracy on time-series data
+
 Robustness to outliers
-Ability to capture non-linear relationships
+## Ability to capture non-linear relationships
+
 Fast prediction speed for real-time strategy decisions
 
 The model is trained on historical race data and achieves a Mean Absolute Error (MAE) of approximately 0.09 seconds, making it reliable for strategic decision-making.
@@ -613,15 +591,20 @@ Feature Engineering
 
 The add_sequential_features() function creates time-series features essential for accurate lap time prediction:
 
-Core Features
+## Core Features
+
 CompoundID: Tire compound mapping (1=SOFT, 2=MEDIUM, 3=HARD, 4=INTERMEDIATE, 5=WET)
-TyreAge: Number of laps on current tire set
+## TyreAge: Number of laps on current tire set
+
 Position: Current race position
-Speed Measurements: SpeedI1, SpeedI2, SpeedFL, SpeedST at track sectors
+## Speed Measurements: SpeedI1, SpeedI2, SpeedFL, SpeedST at track sectors
+
 Sequential Features (Generated)
-Previous Lap Values: Prev_LapTime, Prev_SpeedI1, Prev_SpeedI2, Prev_SpeedFL, Prev_SpeedST, Prev_TyreAge
+## Previous Lap Values: Prev_LapTime, Prev_SpeedI1, Prev_SpeedI2, Prev_SpeedFL, Prev_SpeedST, Prev_TyreAge
+
 Delta Features: LapTime_Delta, SpeedI1_Delta, SpeedI2_Delta, SpeedFL_Delta, SpeedST_Delta
-Trend Analysis: LapTime_Trend (second derivative for pace trajectory)
+## Trend Analysis: LapTime_Trend (second derivative for pace trajectory)
+
 Feature Processing Details
 
 No
@@ -661,7 +644,8 @@ scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 150-228
 
-Prediction Process
+## Prediction Process
+
 Model Loading and Initialization
 
 The load_lap_prediction_model() function handles model initialization and feature extraction:
@@ -844,14 +828,17 @@ Sources:
 scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 405-406
 
-Implementation Structure
+## Implementation Structure
+
 Main Training Notebook
 
 The scripts/lap_prediction.ipynb notebook provides the complete training and evaluation pipeline:
 
-Data Loading: Uses load_all_data() to process Spain 2023 Grand Prix data from parquet files
+## Data Loading: Uses load_all_data() to process Spain 2023 Grand Prix data from parquet files
+
 Feature Engineering: Creates sequential features with 5-lap windows for time-series analysis
-Model Training: Implements XGBoost with GridSearchCV for hyperparameter optimization
+## Model Training: Implements XGBoost with GridSearchCV for hyperparameter optimization
+
 Evaluation: Generates comprehensive performance metrics and visualizations
 Model Persistence: Saves trained model to outputs/week3/xgb_sequential_model.pkl
 Modular Prediction Interface
@@ -879,15 +866,18 @@ scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 scripts/ML_tyre_pred/ML_utils/N00_model_lap_prediction.py
 359-406
 
-Performance and Limitations
+## Performance and Limitations
+
 Model Accuracy
 
 The XGBoost model achieves strong performance metrics:
 
 Mean Absolute Error (MAE): 0.09 seconds
-Handles various tire compounds and track conditions reliably
+## Handles various tire compounds and track conditions reliably
+
 Limitations
-Requires at least two previous laps to generate sequential features
+## Requires at least two previous laps to generate sequential features
+
 Performance may degrade in highly unusual race conditions
 Dependent on the quality and completeness of telemetry data
 
@@ -897,47 +887,14 @@ scripts/lap_prediction.ipynb
 
 ---
 
-## Tire Degradation Modeling | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Tire Degradation Modeling
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document details the tire degradation modeling subsystem of the F1 Strategy Manager. The system uses LSTM and TCN (Temporal Convolutional Network) models to predict how tire performance deteriorates over successive laps in a Formula 1 race. This capability is critical for optimal pit stop strategy planning and feeds directly into the expert system's rule engine.
@@ -950,14 +907,17 @@ Sources:
 scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 7-42
 
-Core Concepts
+## Core Concepts
+
 Tire Degradation in Formula 1
 
 Tire degradation in Formula 1 racing refers to the progressive loss of tire performance over the course of a stint. This degradation is reflected in increasing lap times as tires wear out. The degradation pattern is not strictly linear and depends on multiple factors:
 
-Tire compound (Soft=1, Medium=2, Hard=3)
+## Tire compound (Soft=1, Medium=2, Hard=3)
+
 Track conditions (temperature, surface)
-Driving style
+## Driving style
+
 Fuel load
 
 The system models this complex relationship using sequence-based machine learning techniques (LSTM and TCN) that can capture non-linear patterns in sequential lap data.
@@ -966,9 +926,11 @@ Implementation Approach
 
 The tire degradation prediction system implements the following approach:
 
-Sequence Length: 5 laps (input) → predict next 3-5 laps
+## Sequence Length: 5 laps (input) → predict next 3-5 laps
+
 Features: Tire age, compound, lap time trends, fuel load
-Target: Derived degradation metric or direct lap time prediction
+## Target: Derived degradation metric or direct lap time prediction
+
 Models: LSTM network for primary predictions, XGBoost with quantile regression for uncertainty estimation
 
 Sources: 
@@ -1006,13 +968,16 @@ Data Processing Pipeline
 
 The tire degradation modeling system follows a sophisticated data processing pipeline that transforms raw telemetry data into prediction-ready inputs.
 
-Data Pipeline Diagram
+## Data Pipeline Diagram
+
 Unsupported markdown: list
-Unsupported markdown: list
+## Unsupported markdown: list
+
 Unsupported markdown: list
 Unsupported markdown: list
 
-Raw Telemetry Data
+## Raw Telemetry Data
+
 CSV Files
 
 Load Sequential Data
@@ -1024,7 +989,8 @@ Fuel effect removal
 calculate_degradation_rate()
 Rate calculations
 
-Sequential Feature Engineering
+## Sequential Feature Engineering
+
 Previous lap features, deltas, trends
 
 Plotting Functions
@@ -1046,17 +1012,23 @@ Required Input Data
 
 The tire degradation model requires specific telemetry data for each lap:
 
-Column Name	Description	Purpose
+## Column Name	Description	Purpose
+
 LapTime	Time taken to complete the lap	Primary performance metric
-CompoundID	Tire compound (1=Soft, 2=Medium, 3=Hard)	Determines degradation pattern
+## CompoundID	Tire compound (1=Soft, 2=Medium, 3=Hard)	Determines degradation pattern
+
 TyreAge	Number of laps tire has completed	Primary predictor of degradation
-Stint	Current stint number	Tracks tire changes
+## Stint	Current stint number	Tracks tire changes
+
 SpeedI1, SpeedI2, SpeedFL, SpeedST	Speed at various track sectors	Additional performance indicators
-FuelLoad	Estimated fuel load (normalized)	Used in fuel adjustment
+## FuelLoad	Estimated fuel load (normalized)	Used in fuel adjustment
+
 Position	Current race position	Race context
-DriverNumber	Driver's race number	Identifies the driver
+## DriverNumber	Driver's race number	Identifies the driver
+
 LapsSincePitStop	Laps since last pit stop	Alternative tire age metric
-DRSUsed	DRS usage indicator	Performance modifier
+## DRSUsed	DRS usage indicator	Performance modifier
+
 TeamID	Team identifier	Team-specific patterns
 
 The system also generates derived sequential features including Prev_LapTime, LapTime_Delta, speed deltas, and LapTime_Trend for enhanced predictive capability.
@@ -1069,35 +1041,44 @@ Degradation Metrics Calculation
 
 The calculate_fuel_adjusted_metrics() function calculates several key metrics to quantify tire degradation:
 
-FuelAdjustedLapTime: Actual lap time with fuel effect added back
+## FuelAdjustedLapTime: Actual lap time with fuel effect added back
+
 FuelAdjustedDegAbsolute: Absolute degradation compared to baseline
-FuelAdjustedDegPercent: Percentage degradation compared to baseline
+## FuelAdjustedDegPercent: Percentage degradation compared to baseline
+
 DegradationRate: Rate of change in lap time from one lap to the next
 Fuel Adjustment Process
 
-Input Data:
+## Input Data:
+
 LapTime, TyreAge, CompoundID
 
-Establish Baseline:
+## Establish Baseline:
+
 TyreAge=1 or minimum available
 
-Calculate:
+## Calculate:
+
 LapsFromBaseline = TyreAge - baseline_tire_age
 
-Calculate Fuel Effect:
+## Calculate Fuel Effect:
+
 FuelEffect = LapsFromBaseline * 0.055
 
-Calculate:
+## Calculate:
+
 FuelAdjustedLapTime = LapTime + FuelEffect
 
-Calculate Degradation Metrics:
+## Calculate Degradation Metrics:
+
 FuelAdjustedDegAbsolute
 FuelAdjustedDegPercent
 
 calculate_degradation_rate():
 DegradationRate per tire age
 
-Output:
+## Output:
+
 Enhanced data with degradation metrics
 
 Sources: 
@@ -1108,7 +1089,8 @@ Sequential Feature Engineering
 
 The system treats tire degradation as a sequential problem using historical lap data. The sequential dataset includes:
 
-Previous lap features: Prev_LapTime, Prev_SpeedI1, Prev_SpeedI2, Prev_SpeedFL, Prev_SpeedST, Prev_TyreAge
+## Previous lap features: Prev_LapTime, Prev_SpeedI1, Prev_SpeedI2, Prev_SpeedFL, Prev_SpeedST, Prev_TyreAge
+
 Delta features: LapTime_Delta, SpeedI1_Delta, SpeedI2_Delta, SpeedFL_Delta, SpeedST_Delta
 Trend features: LapTime_Trend
 
@@ -1118,7 +1100,8 @@ Sources:
 scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 1000-1004
 
-Model Architecture
+## Model Architecture
+
 LSTM and TCN Models
 
 The tire degradation prediction system implements both LSTM (Long Short-Term Memory) and TCN (Temporal Convolutional Network) architectures for capturing temporal patterns in tire degradation data.
@@ -1143,7 +1126,8 @@ regularization
 Dense Layer
 output_size predictions
 
-Output:
+## Output:
+
 Next 3-5 lap predictions
 
 TCN Architecture
@@ -1154,19 +1138,24 @@ Input Sequence
 1D Convolutional Layers
 Dilated convolutions
 
-Residual Connections
+## Residual Connections
+
 Skip connections
 
-ReLU Activation
+## ReLU Activation
+
 Non-linear transforms
 
-Global Pooling
+## Global Pooling
+
 Temporal aggregation
 
-Dense Layers
+## Dense Layers
+
 Final predictions
 
-Output:
+## Output:
+
 Degradation predictions
 
 Sources: 
@@ -1179,21 +1168,25 @@ The system uses PyTorch for neural network implementation:
 
 LSTM Implementation:
 
-Multi-layer LSTM with dropout regularization
+## Multi-layer LSTM with dropout regularization
+
 Handles variable sequence lengths
 Outputs predictions for multiple future laps
 
 TCN Implementation:
 
 1D convolutional layers with dilated convolutions
-Residual connections for gradient flow
+## Residual connections for gradient flow
+
 Temporal pooling for sequence aggregation
 
 Training Approach:
 
-Sequence length: 5 laps (input) → predict next 3-5 laps
+## Sequence length: 5 laps (input) → predict next 3-5 laps
+
 Features include tire age, compound, lap time trends, fuel load
-Both direct lap time prediction and derived degradation metrics
+## Both direct lap time prediction and derived degradation metrics
+
 Alternative Modeling Approach
 
 The system also implements XGBoost with quantile regression for uncertainty estimation, providing confidence bounds around degradation predictions (10th, 50th, 90th percentiles).
@@ -1202,7 +1195,8 @@ Sources:
 scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 24-41
 
-Model Training and Evaluation
+## Model Training and Evaluation
+
 Training Process
 
 The system trains both LSTM and TCN models using PyTorch:
@@ -1210,19 +1204,24 @@ The system trains both LSTM and TCN models using PyTorch:
 Sequential Lap Data
 5-lap windows
 
-Data Preprocessing
+## Data Preprocessing
+
 Normalization & Feature Engineering
 
-LSTM Model Training
+## LSTM Model Training
+
 PyTorch implementation
 
-TCN Model Training
+## TCN Model Training
+
 Temporal convolutions
 
-XGBoost Training
+## XGBoost Training
+
 Quantile regression
 
-Model Evaluation
+## Model Evaluation
+
 MAE, RMSE metrics
 
 Model Persistence
@@ -1232,16 +1231,19 @@ Model Outputs Directory
 
 The trained models are saved to ../../outputs/week5/models/ with the following structure:
 
-LSTM models for tire degradation prediction
+## LSTM models for tire degradation prediction
+
 TCN models for sequence modeling
-XGBoost models for uncertainty quantification
+## XGBoost models for uncertainty quantification
+
 Model metadata and training statistics
 
 Sources: 
 scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 91-92
 
-Visualization and Analysis
+## Visualization and Analysis
+
 Degradation Analysis Functions
 
 The system provides comprehensive visualization capabilities through utility functions:
@@ -1269,7 +1271,8 @@ Percentage degradation
 plot_degradation_rate()
 Rate of degradation
 
-Key Visualization Functions
+## Key Visualization Functions
+
 Function	Purpose	Output
 plot_lap_time_deltas()	Shows lap time changes by tire age	Line plots by compound
 plot_speed_vs_tire_age()	Sector speed degradation analysis	Speed trends over tire life
@@ -1289,7 +1292,8 @@ The tire degradation predictions are integrated into the F1 Strategy Engine thro
 
 System Integration Diagram
 
-FastF1 Telemetry Data
+## FastF1 Telemetry Data
+
 CSV lap data
 
 calculate_fuel_adjusted_metrics()
@@ -1301,34 +1305,42 @@ torch.nn.LSTM
 TCN Model
 1D Convolutions
 
-XGBoost Model
+## XGBoost Model
+
 Quantile regression
 
-DegradationFact
+## DegradationFact
+
 Expert system facts
 
-F1StrategyEngine
+## F1StrategyEngine
+
 Experta-based rules
 
-F1DegradationRules
+## F1DegradationRules
+
 Tire-specific rules
 
-Strategy Recommendations
+## Strategy Recommendations
+
 Pit stop timing
 
 Integration with Expert System
 
 The tire degradation predictions feed into the expert system to trigger rules like:
 
-High Degradation Pit Stop: When degradation exceeds thresholds
+## High Degradation Pit Stop: When degradation exceeds thresholds
+
 Performance Cliff Detection: Detecting imminent severe performance drops
 Comparative Strategy Evaluation: Assessing different compound choices
 
 The output includes:
 
-Predicted degradation rates for next 3-5 laps
+## Predicted degradation rates for next 3-5 laps
+
 Uncertainty bounds (10th, 50th, 90th percentiles)
-Compound-specific degradation patterns
+## Compound-specific degradation patterns
+
 Fuel-adjusted performance metrics
 
 These predictions serve as input facts for the F1DegradationRules component in the expert system.
@@ -1343,54 +1355,22 @@ The tire degradation modeling subsystem provides crucial strategic intelligence 
 
 Key strengths of the system include:
 
-Fuel-adjusted metrics that isolate true tire degradation
+## Fuel-adjusted metrics that isolate true tire degradation
+
 Compound-specific modeling that accounts for different degradation patterns
-Ensemble approach that combines general and specialized knowledge
+## Ensemble approach that combines general and specialized knowledge
+
 Integration with expert system for actionable strategy recommendations
 
 This module represents a critical component in the F1 Strategy Manager's ability to provide data-driven strategy recommendations.
 
 ---
 
-## Vision-based Gap Calculation | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Vision-based Gap Calculation
 Relevant source files
 
@@ -1402,11 +1382,14 @@ System Overview
 
 The vision-based gap calculation system processes F1 race video footage to extract structured gap data between competing cars. It combines computer vision techniques with domain-specific knowledge of F1 racing to provide accurate measurements that feed into the broader strategy analysis pipeline.
 
-Core Capabilities
+## Core Capabilities
+
 Real-time Car Detection: Uses fine-tuned YOLO models to detect and classify F1 cars by team
-Gap Measurement: Calculates both distance (meters) and time (seconds) gaps between consecutive vehicles
+## Gap Measurement: Calculates both distance (meters) and time (seconds) gaps between consecutive vehicles
+
 Object Tracking: Maintains consistent car identification across video frames
-Data Extraction: Exports structured CSV data for integration with the expert system
+## Data Extraction: Exports structured CSV data for integration with the expert system
+
 Interactive Visualization: Provides real-time overlay with gap measurements and team identification
 
 Sources: 
@@ -1428,7 +1411,8 @@ Detection Pipeline
 
 Input Sources
 
-F1 Race Video
+## F1 Race Video
+
 MP4 Files
 
 YOLO Model Weights
@@ -1437,19 +1421,24 @@ yolo11n.pt
 
 cv2.VideoCapture
 
-Frame Processing
+## Frame Processing
+
 Resize & Normalize
 
-YOLO Model Inference
+## YOLO Model Inference
+
 Car Detection
 
-Object ID Assignment
+## Object ID Assignment
+
 Track Consistency
 
-Team Classification
+## Team Classification
+
 Confidence Thresholds
 
-Classification History
+## Classification History
+
 Stabilization
 
 calculate_gap()
@@ -1461,13 +1450,16 @@ Car Dimensions
 300km/h Reference
 83.33 m/s
 
-Real-time Visualization
+## Real-time Visualization
+
 OpenCV Display
 
-CSV Data Export
+## CSV Data Export
+
 Structured Gap Data
 
-Expert System
+## Expert System
+
 Gap-based Rules
 
 Sources: 
@@ -1484,9 +1476,11 @@ YOLO Model Configuration
 
 The system uses fine-tuned YOLO models specifically trained for F1 car detection and team classification. The models achieve high accuracy in detecting cars while maintaining real-time performance.
 
-Model Loading and Device Configuration
+## Model Loading and Device Configuration
+
 Configuration	Value	Purpose
-DEVICE	'cuda:0' or 'cpu'	GPU acceleration when available
+## DEVICE	'cuda:0' or 'cpu'	GPU acceleration when available
+
 FRAME_WIDTH	1280	Processing resolution for balance of speed/accuracy
 CAR_LENGTH_METERS	5.63	Real F1 car length for scale calculation
 GAP_DETECTION_THRESHOLD	0.25	Low threshold to maximize car detections
@@ -1502,18 +1496,22 @@ Model Architecture
 Input Frame
 1280x720
 
-YOLOv8 Backbone
+## YOLOv8 Backbone
+
 Feature Extraction
 
-Feature Pyramid
+## Feature Pyramid
+
 Multi-scale Detection
 
 Detection Head
 10 F1 Teams + Background
 
-Ferrari, Mercedes, Red Bull
+## Ferrari, Mercedes, Red Bull
+
 McLaren, Aston Martin
-Alpine, Williams, Haas
+## Alpine, Williams, Haas
+
 Kick Sauber, Racing Bulls
 
 mAP50: 0.815
@@ -1542,9 +1540,11 @@ Distance and Time Conversion
 
 The calculate_gap() function implements the mathematical conversion from pixel space to physical measurements:
 
-Parameter	Formula	Purpose
+## Parameter	Formula	Purpose
+
 Pixel Distance	np.hypot(cx2 - cx1, cy2 - cy1)	Euclidean distance between car centers
-Scale Factor	CAR_LENGTH_METERS / avg_width	Pixels-to-meters conversion
+## Scale Factor	CAR_LENGTH_METERS / avg_width	Pixels-to-meters conversion
+
 Physical Distance	pixel_distance * scale	Distance in meters
 Time Gap	physical_distance / 83.33	Time at 300km/h reference speed
 
@@ -1592,11 +1592,14 @@ Object Tracking and Classification
 
 The system maintains consistent object identification across video frames to enable accurate gap tracking over time. This involves both spatial tracking and team classification stabilization.
 
-Tracking Algorithm
+## Tracking Algorithm
+
 Component	Method	Purpose
-ID Assignment	Distance-based matching	Link detections across frames
+## ID Assignment	Distance-based matching	Link detections across frames
+
 Classification History	Rolling 5-frame buffer	Stabilize team identification
-Confidence Thresholds	Team-specific values	Handle model uncertainty
+## Confidence Thresholds	Team-specific values	Handle model uncertainty
+
 Spatial Tracking	100-pixel proximity threshold	Associate objects between frames
 
 The tracking system uses team-specific confidence thresholds to handle the varying detection reliability across different F1 teams:
@@ -1624,11 +1627,14 @@ Real-time Processing
 
 The real-time pipeline provides interactive visualization with the following capabilities:
 
-Feature	Controls	Functionality
+## Feature	Controls	Functionality
+
 Threshold Adjustment	+ / - keys	Modify detection sensitivity
-Video Navigation	d key	Skip forward 10 seconds
+## Video Navigation	d key	Skip forward 10 seconds
+
 Exit Control	q key	Terminate processing
-Visual Feedback	Color-coded boxes	Team identification confidence
+## Visual Feedback	Color-coded boxes	Team identification confidence
+
 Batch Data Extraction
 
 The batch processing system samples video at configurable intervals (default 10 seconds) to extract structured gap data:
@@ -1681,7 +1687,8 @@ Data Output Format
 
 The system exports gap measurements in a structured CSV format designed for integration with the expert system and further analysis.
 
-CSV Schema
+## CSV Schema
+
 Column	Data Type	Description	Example
 frame	Integer	Video frame number	1245
 timestamp	Float	Time in seconds from video start	62.25
@@ -1695,9 +1702,11 @@ Integration Points
 
 The CSV output integrates with the broader F1 Strategy Manager system through several pathways:
 
-Expert System Facts: Gap data transforms into GapFact objects for rule evaluation
+## Expert System Facts: Gap data transforms into GapFact objects for rule evaluation
+
 Strategic Analysis: Time gaps inform undercut/overcut opportunity detection
-Dashboard Visualization: Real-time gap trends in the Streamlit interface
+## Dashboard Visualization: Real-time gap trends in the Streamlit interface
+
 Historical Analysis: Long-term gap pattern analysis for strategy optimization
 
 Sources: 
@@ -1711,17 +1720,21 @@ Performance Characteristics
 
 The system achieves real-time processing performance suitable for live race analysis while maintaining accuracy for strategic decision-making.
 
-Computational Requirements
+## Computational Requirements
+
 Metric	GPU (CUDA)	CPU Only	Notes
-Inference Time	~36ms/frame	~150ms/frame	YOLOv8 model performance
+## Inference Time	~36ms/frame	~150ms/frame	YOLOv8 model performance
+
 Processing FPS	~25-30 FPS	~6-8 FPS	Including visualization overhead
-Memory Usage	~2GB VRAM	~1GB RAM	Model and frame buffers
+## Memory Usage	~2GB VRAM	~1GB RAM	Model and frame buffers
+
 Detection Accuracy	mAP50: 0.815	Same	Model-dependent, not hardware
 Accuracy Metrics
 
 The YOLO model performance varies significantly by F1 team due to livery distinctiveness:
 
-Team	mAP50	Precision	Recall	Notes
+## Team	mAP50	Precision	Recall	Notes
+
 Haas	0.995	High	High	Distinctive white livery
 Racing Bulls	0.995	High	High	Clear visual features
 Mercedes	0.995	High	High	Silver distinctive
@@ -1755,9 +1768,11 @@ class_colors = {                # Team-specific visualization
 # Physical constants
 CAR_LENGTH_METERS = 5.63        # F1 car reference dimension
 speed_mps = 83.33               # 300km/h reference speed
-Deployment Considerations
+## Deployment Considerations
+
 GPU Acceleration: Strongly recommended for real-time processing
-Model Weights: Requires access to trained YOLO checkpoint files
+## Model Weights: Requires access to trained YOLO checkpoint files
+
 Video Input: Supports standard MP4 formats with configurable resolution
 Output Storage: Configurable CSV export with automatic directory creation
 

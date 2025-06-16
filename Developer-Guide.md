@@ -2,45 +2,11 @@
 
 Development environment, utilities, and deployment instructions
 
-## Developer Guide | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Developer Guide
 Relevant source files
 
@@ -470,45 +436,11 @@ scripts/app/components/radio_analysis_view.py
 
 ---
 
-## Data Processing Utilities | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Data Processing Utilities
 Relevant source files
 
@@ -576,7 +508,8 @@ Race Data Processing Pipeline
 
 The race data processing pipeline transforms raw telemetry data into analysis-ready formats with calculated metrics for strategic decision-making.
 
-Primary Processing Functions
+## Primary Processing Functions
+
 Function	Purpose	Key Transformations
 get_processed_race_data()	Main race data processing	Adds lap numbers, fuel adjustment, degradation rates
 add_race_lap_column()	Lap number calculation	Converts tire age to actual race lap numbers
@@ -653,7 +586,8 @@ overcut_opportunity
 
 defensive_needed
 
-Strategic Window Thresholds
+## Strategic Window Thresholds
+
 Window Type	Threshold	Consistency Requirement
 Undercut Opportunity	Gap < 2.0 seconds	≥3 consecutive laps
 Overcut Opportunity	2.0s ≤ Gap < 3.5s	≥3 consecutive laps
@@ -727,13 +661,17 @@ Visualization Data Preparation
 
 The prepare_visualization_data() function orchestrates the loading and transformation of all data sources into a unified structure for dashboard consumption.
 
-Data Preparation Orchestration
+## Data Preparation Orchestration
+
 Data Type	Source Function	Purpose
-Race Data	get_processed_race_data()	Core telemetry with calculated metrics
+## Race Data	get_processed_race_data()	Core telemetry with calculated metrics
+
 Recommendations	get_processed_recommendations()	Strategic recommendations from expert system
-Tire Predictions	get_tire_degradation_predictions()	ML-based tire degradation forecasts
+## Tire Predictions	get_tire_degradation_predictions()	ML-based tire degradation forecasts
+
 Lap Predictions	get_lap_time_predictions()	ML-based lap time forecasts
-Gap Data	get_gap_data_with_consistency()	Strategic opportunity analysis
+## Gap Data	get_gap_data_with_consistency()	Strategic opportunity analysis
+
 Output Data Structure
 
 The function returns a dictionary with standardized keys for consumption by visualization components:
@@ -750,7 +688,8 @@ Sources:
 scripts/app/utils/processing.py
 401-428
 
-File Organization and Dependencies
+## File Organization and Dependencies
+
 Module Structure
 
 The processing utilities follow a hierarchical import structure with path resolution for cross-module dependencies:
@@ -812,47 +751,14 @@ scripts/app/components/radio_analysis_view.py
 
 ---
 
-## Model Artifacts and Deployment | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Model Artifacts and Deployment
-Relevant source files
+## Relevant source files
+
 Purpose and Scope
 
 This document covers the trained machine learning model artifacts, their organization, and deployment considerations within the F1 Strategy Manager system. Model artifacts include serialized models, weights files, and associated metadata required for inference in the production environment.
@@ -884,13 +790,16 @@ best_roberta_sentiment_model.pt
 best_bert_ner_model.pt
 best_intent_classification_model.pt
 
-Model Loading
+## Model Loading
+
 Initialization
 
-Prediction Engine
+## Prediction Engine
+
 Batch & Real-time
 
-Expert System
+## Expert System
+
 Fact Generation
 
 Streamlit Dashboard
@@ -918,22 +827,27 @@ Model Outputs
 
 tire_degradation_models/
 
-TCN Models
+## TCN Models
+
 Temporal Convolutional Networks
 
-LSTM Models
+## LSTM Models
+
 Long Short-Term Memory
 
-Compound-Specific
+## Compound-Specific
+
 Soft/Medium/Hard variants
 
 Degradation Rate
 per lap
 
-Uncertainty Quantification
+## Uncertainty Quantification
+
 Confidence intervals
 
-Stint Performance
+## Stint Performance
+
 Multi-lap forecasting
 
 The tire degradation artifacts support compound-specific modeling with uncertainty quantification for strategic decision-making under varying track conditions.
@@ -954,20 +868,24 @@ Integration
 
 Vision Pipeline
 
-Video Frames
+## Video Frames
+
 Race Footage
 
 YOLO Detection
 model_anti_alpine.pt
 yolo11n.pt
 
-Gap Calculation
+## Gap Calculation
+
 Time & Distance
 
-GapFact Generation
+## GapFact Generation
+
 Expert System
 
-Gap Analysis Rules
+## Gap Analysis Rules
+
 Undercut/Overcut detection
 
 Sources: Computer vision system references, YOLO model specifications
@@ -997,104 +915,86 @@ Initialization Phase
 
 Application Startup
 
-Model Registry
+## Model Registry
+
 Configuration
 
-Artifact Loader
+## Artifact Loader
+
 File System Access
 
-XGBoost Instance
+## XGBoost Instance
+
 Lap Time Predictor
 
-Tire Model Instances
+## Tire Model Instances
+
 TCN/LSTM variants
 
-YOLO Instance
+## YOLO Instance
+
 Computer Vision
 
-NLP Model Instances
+## NLP Model Instances
+
 RoBERTa/BERT pipeline
 
-Prediction Service
+## Prediction Service
+
 Unified Interface
 
-Batch Processor
+## Batch Processor
+
 Historical Analysis
 
-Real-time Processor
+## Real-time Processor
+
 Live Strategy
 
 Sources: Application architecture, model loading patterns
 
-Deployment Considerations
+## Deployment Considerations
+
 Memory Management
 
 Model artifacts require careful memory management due to the diverse model types and sizes:
 
-XGBoost models: Lightweight, fast loading (~10MB)
+## XGBoost models: Lightweight, fast loading (~10MB)
+
 Tire degradation models: Multiple instances for different compounds (~50MB total)
-YOLO weights: Larger computer vision models (~100MB+)
+## YOLO weights: Larger computer vision models (~100MB+)
+
 NLP models: Transformer-based models with significant memory footprint (~500MB+)
 Performance Optimization
 
 The deployment strategy prioritizes inference speed through:
 
-Model pre-loading: All models initialized at startup
+## Model pre-loading: All models initialized at startup
+
 Batch processing: Computer vision models process video frames in batches
-Caching: Prediction results cached for repeated queries
+## Caching: Prediction results cached for repeated queries
+
 Lazy evaluation: NLP models only activated when radio analysis is requested
 Scalability Patterns
 
 The artifact management system supports horizontal scaling through:
 
-Model versioning: Artifact files include version metadata
+## Model versioning: Artifact files include version metadata
+
 Hot-swapping: Models can be updated without full application restart
-Distributed inference: Models can be deployed across multiple instances
+## Distributed inference: Models can be deployed across multiple instances
+
 Resource allocation: Memory and compute resources allocated based on usage patterns
 
 Sources: Deployment architecture, performance optimization strategies
 
 ---
 
-## Development Environment | VforVitorio/F1_Strat_Manager
+## Data Processing Utilities
 
-DeepWiki
-
-VforVitorio/F1_Strat_Manager
-
-Try DeepWiki for private repos in
-Devin
-Share
-Last indexed: 13 June 2025 (0638ba)
-Overview
-System Architecture
-Installation and Setup
-Documentation Workflow
-Streamlit Dashboard
-Strategy Recommendations View
-Gap Analysis View
-Radio Analysis View
-Time Predictions View
-Strategy Chat Interface
-Machine Learning Models
-Lap Time Prediction
-Tire Degradation Modeling
-Vision-based Gap Calculation
-NLP Pipeline
-Radio Transcription
-Sentiment and Intent Analysis
-Named Entity Recognition
-Integrated NLP Pipeline
-Expert System
-Facts and Data Transformation
-Degradation Rules
-Gap Analysis Rules
-Radio Message Rules
-Integrated Rule Engine
-Developer Guide
-Data Processing Utilities
 Model Artifacts and Deployment
-Development Environment
+## Development Environment
+
 Development Environment
 Relevant source files
 
@@ -1180,9 +1080,11 @@ Data File Associations
 
 The configuration specifically handles data-intensive file formats commonly used in the F1 analysis pipeline:
 
-Parquet files: Associated with jupyter-data-wrangler for efficient telemetry data exploration
+## Parquet files: Associated with jupyter-data-wrangler for efficient telemetry data exploration
+
 Excel files: Set to default handling for race data imports
-Markdown files: Configured for enhanced preview capabilities
+## Markdown files: Configured for enhanced preview capabilities
+
 Version Control Integration
 
 Git-related files are configured with default associations to ensure proper version control workflow integration across the various data science and application development components.
@@ -1239,17 +1141,21 @@ Multi-Modal Development Support
 
 The VS Code configuration accommodates the diverse development activities within the project:
 
-Data Analysis: Jupyter Data Wrangler integration for parquet file exploration
+## Data Analysis: Jupyter Data Wrangler integration for parquet file exploration
+
 ML Development: Standard Python environment for model development
-Documentation: Enhanced markdown preview for technical documentation
+## Documentation: Enhanced markdown preview for technical documentation
+
 AI Assistance: Local LLM integration for development support
 Local Development Stack
 
 The development environment emphasizes local-first development with offline capabilities:
 
-Local LLM: LM Studio integration eliminates dependency on external AI services
+## Local LLM: LM Studio integration eliminates dependency on external AI services
+
 Data Processing: Local handling of telemetry and race data files
-Model Development: Local training and inference capabilities
+## Model Development: Local training and inference capabilities
+
 Documentation: Local markdown rendering and preview
 
 This setup aligns with the project's architecture that includes local model inference and expert system execution, ensuring developers can work effectively in offline environments while maintaining full system functionality.
