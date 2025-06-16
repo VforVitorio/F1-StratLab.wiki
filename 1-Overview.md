@@ -1416,7 +1416,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
@@ -1475,7 +1475,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
@@ -1533,7 +1533,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
@@ -1591,7 +1591,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
@@ -1732,7 +1732,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
@@ -1763,7 +1763,7 @@ F1_Strat_Manager
 
 VforVitorio
 Update README.md
-b0bb19f
+2aa58d6
  · 
 ## History
 
@@ -1774,7 +1774,7 @@ Preview
 ## Code
 
 Blame
-125 lines (85 loc) · 3.37 KB
+142 lines (93 loc) · 3.83 KB
 Raw
 🏎️ F1 Strategy Manager
 
@@ -1783,6 +1783,16 @@ Revolutionizing strategic decision-making in Formula 1 through AI-powered models
 🚀 Project Overview
 
 In Formula 1, strategic decisions must be made within seconds while considering complex, dynamic variables like weather, tire wear, track position, and fuel. The F1 Strategy Manager project proposes a solution by integrating advanced predictive models and expert systems to support real-time strategy recommendations.
+
+Warning
+
+Documentation & Wiki
+
+This repository has a wiki generated automatically with GitHub Actions, based on DeepWiki.
+
+However, the documentation on the DeepWiki page is much better structured and highly recommended for obtaining clearer and more navigable information about the project.
+
+👉 Access the full documentation here: https://deepwiki.com/VforVitorio/F1_Strat_Manager
 
 🧠 Main Objective
 
@@ -2320,7 +2330,7 @@ Fork 0
 ## Code
 
 Issues
-4
+3
 ## Pull requests
 
 Discussions
