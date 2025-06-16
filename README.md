@@ -25,7 +25,7 @@ This documentation is automatically generated from the project's DeepWiki reposi
     ## Status
     Automatic content extraction encountered an issue. The repository documentation may need to be accessed manually.
 
-    **Error**: page.waitForTimeout is not a function
+    **Error**: page.awaitForDelay is not a function
 ---
 
 ## Links & Resources
