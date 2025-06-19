@@ -2,8 +2,57 @@
 
 Project overview, system architecture, and installation procedures
 
-## 1 1 System Architecture
+## # System Architecture
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -357,8 +406,57 @@ The architecture ensures modularity through clear interfaces between components,
 
 ---
 
-## 1 2 Installation And Setup
+## # Installation and Setup
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -598,8 +696,57 @@ If this command executes without errors, the core dependencies are correctly ins
 
 ---
 
-## 1 3 Documentation Workflow
+## # Documentation Workflow
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -982,7 +1129,7 @@ DeepWiki
 
 VforVitorio/F1_Strat_Manager
 
-## Try DeepWiki for private repos in
+## Get free private DeepWikis with
 
 Devin
 ## Share
@@ -2373,14 +2520,10 @@ committed
 🐛 Fix Python EOF syntax error in workflow
 VforVitorio
 committed
-·
-0 / 1
 a3a1da1
 🔧 Fix wiki update workflow - Force complete refresh and better change detection
 VforVitorio
 committed
-·
-0 / 1
 88cdf34
 readding the wiki
 VforVitorio
@@ -2403,14 +2546,10 @@ committed
 readding the wiki
 VforVitorio
 committed
-·
-0 / 1
 502fb1f
 readding the wiki
 VforVitorio
 committed
-·
-0 / 1
 bd11b57
 stable version
 VforVitorio
@@ -2557,8 +2696,99 @@ Next
 
 ---
 
-## Deepwiki Raw
+## F1 Strategy Manager - Complete Documentation
 
+> AI-Powered Formula 1 Race Strategy Analysis and Decision Support System
+
+## Table of Contents
+
+- [Commits ·  · GitHub](#commits-0638ba56)
+- [](#1-overview)
+- [System Architecture |](#1-1-system-architecture)
+- [Installation and Setup |](#1-2-installation-and-setup)
+- [Documentation Workflow |](#1-3-documentation-workflow)
+- [Streamlit Dashboard |](#2-streamlit-dashboard)
+- [Strategy Recommendations View |](#2-1-strategy-recommendations-view)
+- [Gap Analysis View |](#2-2-gap-analysis-view)
+- [Radio Analysis View |](#2-3-radio-analysis-view)
+- [Time Predictions View |](#2-4-time-predictions-view)
+- [Strategy Chat Interface |](#2-5-strategy-chat-interface)
+- [Machine Learning Models |](#3-machine-learning-models)
+- [Lap Time Prediction |](#3-1-lap-time-prediction)
+- [Tire Degradation Modeling |](#3-2-tire-degradation-modeling)
+- [Vision-based Gap Calculation |](#3-3-vision-based-gap-calculation)
+- [NLP Pipeline |](#4-nlp-pipeline)
+- [Radio Transcription |](#4-1-radio-transcription)
+- [Sentiment and Intent Analysis |](#4-2-sentiment-and-intent-analysis)
+- [Named Entity Recognition |](#4-3-named-entity-recognition)
+- [Integrated NLP Pipeline |](#4-4-integrated-nlp-pipeline)
+- [Expert System |](#5-expert-system)
+- [Facts and Data Transformation |](#5-1-facts-and-data-transformation)
+- [Degradation Rules |](#5-2-degradation-rules)
+- [Gap Analysis Rules |](#5-3-gap-analysis-rules)
+- [Radio Message Rules |](#5-4-radio-message-rules)
+- [Integrated Rule Engine |](#5-5-integrated-rule-engine)
+- [Developer Guide |](#6-developer-guide)
+- [Data Processing Utilities |](#6-1-data-processing-utilities)
+- [Model Artifacts and Deployment |](#6-2-model-artifacts-and-deployment)
+- [Development Environment |](#6-3-development-environment)
+- [F1_Strat_Manager/README.md at 0638ba56ff6c91480d16cf4baa086363605f7c18 ·  · GitHub](#blob-0638ba56-readme-md)
+- [F1_Strat_Manager/documents/F1-Strat-Manager_presentation.pdf at 0638ba56ff6c91480d16cf4baa086363605f7c18 ·  · GitHub](#blob-0638ba56-documents-f1-strat-manager-presentation-pdf)
+- [F1_Strat_Manager/documents/F1_Strategy_Manager_AI.pdf at 0638ba56ff6c91480d16cf4baa086363605f7c18 ·  · GitHub](#blob-0638ba56-documents-f1-strategy-manager-ai-pdf)
+- [F1_Strat_Manager/documents/banner/f1_strat_manager_banner.jpeg at 0638ba56ff6c91480d16cf4baa086363605f7c18 ·  · GitHub](#blob-0638ba56-documents-banner-f1-strat-manager-banner-jpeg)
+- [F1_Strat_Manager/README.md at main ·  · GitHub](#blob-main-readme-md)
+
+---
+
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment

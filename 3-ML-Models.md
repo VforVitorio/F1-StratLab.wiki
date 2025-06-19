@@ -2,8 +2,57 @@
 
 AI models for lap time prediction, tire degradation, and gap calculation
 
-## 3 1 Lap Time Prediction
+## # Lap Time Prediction
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -453,8 +502,57 @@ scripts/lap_prediction.ipynb
 
 ---
 
-## 3 2 Tire Degradation Modeling
+## # Tire Degradation Modeling
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -934,8 +1032,57 @@ This module represents a critical component in the F1 Strategy Manager's ability
 
 ---
 
-## 3 3 Vision Based Gap Calculation
+## # Vision-based Gap Calculation
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -1355,8 +1502,57 @@ scripts/gap_calculation.ipynb
 
 ---
 
-## 3 Machine Learning Models
+## # Machine Learning Models
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -1793,8 +1989,57 @@ scripts/ML_tyre_pred/N01_tire_prediction.ipynb
 
 ---
 
-## 5 3 Gap Analysis Rules
+## # Gap Analysis Rules
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment
@@ -2136,8 +2381,57 @@ scripts/IS_agent/utils/N05_gap_rules.py
 
 ---
 
-## 6 2 Model Artifacts And Deployment
+## # Model Artifacts and Deployment
 
+DeepWiki
+
+VforVitorio/F1_Strat_Manager
+
+## Get free private DeepWikis with
+
+Devin
+## Share
+
+Last indexed: 13 June 2025 (0638ba)
+## Overview
+
+System Architecture
+## Installation and Setup
+
+Documentation Workflow
+## Streamlit Dashboard
+
+Strategy Recommendations View
+## Gap Analysis View
+
+Radio Analysis View
+## Time Predictions View
+
+Strategy Chat Interface
+## Machine Learning Models
+
+Lap Time Prediction
+## Tire Degradation Modeling
+
+Vision-based Gap Calculation
+## NLP Pipeline
+
+Radio Transcription
+## Sentiment and Intent Analysis
+
+Named Entity Recognition
+## Integrated NLP Pipeline
+
+Expert System
+## Facts and Data Transformation
+
+Degradation Rules
+## Gap Analysis Rules
+
+Radio Message Rules
+## Integrated Rule Engine
+
+Developer Guide
 ## Data Processing Utilities
 
 Model Artifacts and Deployment

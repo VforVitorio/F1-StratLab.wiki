@@ -30,7 +30,7 @@ DeepWiki
 
 VforVitorio/F1_Strat_Manager
 
-## Try DeepWiki for private repos in
+## Get free private DeepWikis with
 
 Devin
 ## Share
