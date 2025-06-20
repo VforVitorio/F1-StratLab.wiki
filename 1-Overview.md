@@ -1909,8 +1909,8 @@ F1_Strat_Manager
 ## Latest commit
 
 VforVitorio
-Update README.md
-2aa58d6
+added docs section in readme
+c1099ae
  · 
 ## History
 
@@ -1921,7 +1921,7 @@ Preview
 ## Code
 
 Blame
-142 lines (93 loc) · 3.83 KB
+149 lines (99 loc) · 3.91 KB
 Raw
 🏎️ F1 Strategy Manager
 
@@ -1930,6 +1930,8 @@ Revolutionizing strategic decision-making in Formula 1 through AI-powered models
 🚀 Project Overview
 
 In Formula 1, strategic decisions must be made within seconds while considering complex, dynamic variables like weather, tire wear, track position, and fuel. The F1 Strategy Manager project proposes a solution by integrating advanced predictive models and expert systems to support real-time strategy recommendations.
+
+📚 Docs
 
 Warning
 
