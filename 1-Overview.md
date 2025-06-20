@@ -1909,8 +1909,8 @@ F1_Strat_Manager
 ## Latest commit
 
 VforVitorio
-added docs section in readme
-c1099ae
+Update README.md
+48ccb78
  · 
 ## History
 
@@ -1921,7 +1921,7 @@ Preview
 ## Code
 
 Blame
-149 lines (99 loc) · 3.91 KB
+151 lines (101 loc) · 4.13 KB
 Raw
 🏎️ F1 Strategy Manager
 
@@ -1973,6 +1973,10 @@ XGBoost : Lap time prediction with MAE = 0.09s and RMSE = 0.15s
 ## TCN (Temporal Convolutional Networks) : For tire degradation modeling
 
 YOLOv8 : Team identification from race footage with >90% mAP50
+
+⚠️ This section is no longer updated. Further development continues in an independent repository, now using YOLOv12.
+See: VforVitorio/F1_AI_team_detection
+
 Whisper Turbo + BERT : NLP pipeline for radio communication analysis
 🧠 Expert System
 Developed using the Experta framework.
